@@ -45,6 +45,9 @@ loguru>=0.6.0
 python-dotenv>=0.19.0
 tqdm>=4.64.0
 
+# DSPy框架用于智能提示词优化
+dspy-ai>=2.4.0
+
 # 其他工具（可选）
 colorama>=0.4.4
 json5>=0.9.0

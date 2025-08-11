@@ -9,10 +9,22 @@ import asyncio
 import aiohttp
 import json
 import logging
+import time
 from typing import Dict, Any, Optional
 from abc import ABC, abstractmethod
 
+# 配置详细日志
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('llm_client.log', encoding='utf-8'),
+        logging.StreamHandler()
+    ]
+)
+
 logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)  # 设置为DEBUG级别获取更多信息
 
 
 class BaseLLMClient(ABC):
@@ -37,7 +49,13 @@ class DeepSeekClient(BaseLLMClient):
         self.base_url = base_url
         self.model = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
         
+        logger.info(f"🔧 初始化DeepSeek客户端")
+        logger.info(f"   - API端点: {self.base_url}")
+        logger.info(f"   - 模型: {self.model}")
+        logger.info(f"   - API Key: {'已配置' if self.api_key else '未配置'}")
+        
         if not self.api_key:
+            logger.error("❌ DeepSeek API Key未配置")
             raise ValueError("DeepSeek API key is required. Set DEEPSEEK_API_KEY environment variable.")
     
     async def generate_text(self, prompt: str, **kwargs) -> str:
@@ -50,6 +68,9 @@ class DeepSeekClient(BaseLLMClient):
     
     async def _call_api(self, prompt: str, **kwargs) -> str:
         """调用DeepSeek API"""
+        start_time = time.time()
+        request_url = f"{self.base_url}/chat/completions"
+        
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json"
@@ -65,24 +86,90 @@ class DeepSeekClient(BaseLLMClient):
             "stream": False
         }
         
+        logger.info(f"🚀 发起DeepSeek API请求")
+        logger.info(f"   - URL: {request_url}")
+        logger.info(f"   - 模型: {self.model}")
+        logger.info(f"   - 提示词长度: {len(prompt)} 字符")
+        logger.info(f"   - max_tokens: {payload['max_tokens']}")
+        logger.info(f"   - temperature: {payload['temperature']}")
+        logger.info(f"📝 完整提示词内容:")
+        logger.info(f"{'='*80}")
+        logger.info(f"{prompt}")
+        logger.info(f"{'='*80}")
+        
         try:
-            async with aiohttp.ClientSession() as session:
+            # 创建带有详细配置的ClientSession
+            connector = aiohttp.TCPConnector(
+                limit=100,
+                limit_per_host=30,
+                ttl_dns_cache=300,
+                use_dns_cache=True,
+            )
+            
+            timeout = aiohttp.ClientTimeout(
+                total=300,      # 总超时时间增加到5分钟
+                connect=60,     # 连接超时时间增加到1分钟
+                sock_read=240   # 读取超时时间增加到4分钟
+            )
+            
+            async with aiohttp.ClientSession(
+                connector=connector,
+                timeout=timeout
+            ) as session:
+                logger.debug("🔗 开始建立连接...")
+                
                 async with session.post(
-                    f"{self.base_url}/chat/completions",
+                    request_url,
                     headers=headers,
-                    json=payload,
-                    timeout=aiohttp.ClientTimeout(total=60)
+                    json=payload
                 ) as response:
+                    elapsed_time = time.time() - start_time
+                    logger.info(f"📡 收到响应 - 状态码: {response.status}, 耗时: {elapsed_time:.2f}秒")
+                    
                     if response.status == 200:
                         result = await response.json()
-                        return result["choices"][0]["message"]["content"].strip()
+                        content = result["choices"][0]["message"]["content"].strip()
+                        
+                        # 记录成功信息
+                        logger.info(f"✅ API调用成功")
+                        logger.info(f"   - 响应长度: {len(content)} 字符")
+                        logger.info(f"   - 总耗时: {elapsed_time:.2f}秒")
+                        logger.info(f"📄 完整响应内容:")
+                        logger.info(f"{'='*80}")
+                        logger.info(f"{content}")
+                        logger.info(f"{'='*80}")
+                        
+                        return content
                     else:
                         error_text = await response.text()
-                        logger.error(f"DeepSeek API error {response.status}: {error_text}")
-                        raise Exception(f"DeepSeek API error: {response.status}")
+                        logger.error(f"❌ DeepSeek API错误 - 状态码: {response.status}")
+                        logger.error(f"   - 错误内容: {error_text}")
+                        logger.error(f"   - 请求耗时: {elapsed_time:.2f}秒")
+                        raise Exception(f"DeepSeek API error: {response.status} - {error_text}")
+                        
+        except asyncio.TimeoutError as e:
+            elapsed_time = time.time() - start_time
+            logger.error(f"⏱️ DeepSeek API请求超时")
+            logger.error(f"   - 超时时间: {elapsed_time:.2f}秒")
+            logger.error(f"   - 错误详情: {e}")
+            raise Exception(f"DeepSeek API timeout after {elapsed_time:.2f}s")
+            
+        except aiohttp.ClientConnectorError as e:
+            elapsed_time = time.time() - start_time
+            logger.error(f"🔌 DeepSeek API连接错误")
+            logger.error(f"   - 连接失败时间: {elapsed_time:.2f}秒")
+            logger.error(f"   - 错误类型: {type(e).__name__}")
+            logger.error(f"   - 错误详情: {e}")
+            logger.error(f"   - 可能原因: 网络连接问题、代理设置、DNS解析失败")
+            raise Exception(f"DeepSeek API connection failed: {e}")
+            
         except Exception as e:
-            logger.error(f"DeepSeek API call failed: {e}")
-            raise
+            elapsed_time = time.time() - start_time
+            logger.error(f"💥 DeepSeek API调用异常")
+            logger.error(f"   - 异常时间: {elapsed_time:.2f}秒")
+            logger.error(f"   - 异常类型: {type(e).__name__}")
+            logger.error(f"   - 异常详情: {e}")
+            raise Exception(f"DeepSeek API call failed: {e}")
 
 
 class OpenAIClient(BaseLLMClient):
@@ -327,7 +414,40 @@ class MockLLMClient(BaseLLMClient):
 # 便捷函数
 def get_llm_client(provider: str = None) -> BaseLLMClient:
     """获取LLM客户端的便捷函数"""
-    return LLMClientFactory.create_client(provider)
+    if provider is None:
+        provider = os.getenv("LLM_PROVIDER", "deepseek").lower()
+    
+    logger.info(f"🎯 创建LLM客户端")
+    logger.info(f"   - 提供商: {provider}")
+    logger.info(f"   - 环境变量LLM_PROVIDER: {os.getenv('LLM_PROVIDER', '未设置')}")
+    
+    # 检查相关环境变量
+    env_vars = {
+        "deepseek": ["DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL"],
+        "openai": ["OPENAI_API_KEY", "OPENAI_BASE_URL"],
+        "qwen": ["QWEN_API_KEY", "QWEN_BASE_URL"],
+        "claude": ["CLAUDE_API_KEY", "CLAUDE_BASE_URL"]
+    }
+    
+    if provider in env_vars:
+        logger.info(f"   - 检查{provider.upper()}环境变量:")
+        for var in env_vars[provider]:
+            value = os.getenv(var)
+            if value:
+                if "API_KEY" in var:
+                    logger.info(f"     ✅ {var}: {'*' * 8}...{value[-4:] if len(value) > 4 else '****'}")
+                else:
+                    logger.info(f"     ✅ {var}: {value}")
+            else:
+                logger.warning(f"     ⚠️  {var}: 未设置")
+    
+    try:
+        client = LLMClientFactory.create_client(provider)
+        logger.info(f"✅ {provider.upper()}客户端创建成功")
+        return client
+    except Exception as e:
+        logger.error(f"❌ {provider.upper()}客户端创建失败: {e}")
+        raise
 
 
 async def test_llm_client():

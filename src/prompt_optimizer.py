@@ -127,15 +127,29 @@ class PromptOptimizer:
         Returns:
             优化后的提示词和本次迭代的平均得分
         """
+        logger.info(f"🔧 开始提示词优化迭代")
+        logger.info(f"📝 当前提示词长度: {len(current_prompt)} 字符")
+        logger.info(f"📊 处理样本数量: {len(training_data)} 个")
+        
         # 生成报告
-        generated_reports = await generator.generate_batch(current_prompt, training_data)
+        logger.info(f"📝 步骤2.1: 使用当前提示词生成报告...")
+        # 提取input_data部分传递给生成器
+        batch_input_data = [data.get('input_data', {}) for data in training_data]
+        generated_reports = await generator.generate_batch(current_prompt, batch_input_data)
+        logger.info(f"✅ 报告生成完成，生成了 {len(generated_reports)} 个报告")
         
         # 评估报告
+        logger.info(f"📊 步骤2.2: 评估生成的报告...")
         scores = evaluator.evaluate_batch(generated_reports, 
                                         [data['template'] for data in training_data])
         
         # 计算平均得分
         avg_score = np.mean([s['total_score'] for s in scores])
+        logger.info(f"📊 评估完成，平均得分: {avg_score:.3f}")
+        
+        # 显示详细得分
+        for i, score in enumerate(scores):
+            logger.info(f"   样本{i+1}: 总分={score['total_score']:.3f}, 系统性={score['systemic_thinking']:.3f}, 多维度={score['multi_dimensional_integration']:.3f}, 投资洞察={score['investment_insight']:.3f}")
         
         # 分析改进领域
         improvement_areas = self._aggregate_improvement_areas(scores)
@@ -173,7 +187,7 @@ class PromptOptimizer:
             scored = []
             for p in population:
                 # 用小批次进行评估（减少开销）
-                batch_inputs = [x["input_data"] for x in training_batch]
+                batch_inputs = [x.get("input_data", {}) for x in training_batch]
                 template_reports = [x.get(template_key, x.get("target_output", "")) for x in training_batch]
 
                 # 生成与评分（取平均分）

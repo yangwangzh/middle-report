@@ -7,6 +7,7 @@
 import asyncio
 import logging
 import numpy as np
+import re
 from typing import List, Dict, Any
 
 logger = logging.getLogger(__name__)
@@ -129,26 +130,30 @@ class MacroAnalysisGenerator:
         """
         try:
             formatted_prompt = prompt
-            # 1) 若存在 agent_reports，拼装 agent_bundle 并支持子键替换
-            agent_bundle = ""
-            agent_reports = data.get("agent_reports") if isinstance(data, dict) else None
-            if isinstance(agent_reports, dict):
-                sections = []
-                for k, v in agent_reports.items():
-                    txt = str(v) if not isinstance(v, (dict, list)) else str(v)
-                    txt = txt.strip()
-                    sections.append(f"【{k}】\n{txt[:2000]}")  # 每段限长，避免提示词过长
-                    # 支持 {agent_reports.key} 的占位符
-                    formatted_prompt = formatted_prompt.replace("{agent_reports." + k + "}", txt[:2000])
-                agent_bundle = "\n\n".join(sections)
-                formatted_prompt = formatted_prompt.replace("{agent_bundle}", agent_bundle)
-
-            # 2) 顶层键替换（保持原逻辑）
+            
+            # 直接进行顶层键替换（包括展开的agent报告数据）
             for key, value in data.items():
-                value_str = str(value) if not isinstance(value, (dict, list)) else str(value)[:2000]
+                if isinstance(value, str):
+                    value_str = value.strip()
+                elif isinstance(value, (dict, list)):
+                    value_str = str(value)[:2000]  # 限制长度
+                else:
+                    value_str = str(value)
+                
                 placeholder = "{" + key + "}"
                 formatted_prompt = formatted_prompt.replace(placeholder, value_str)
-
+            
+            # 添加调试日志
+            logger.info(f"🔍 格式化提示词完成，数据键: {list(data.keys())}")
+            logger.info(f"📏 提示词长度: {len(formatted_prompt)} 字符")
+            
+            # 检查是否还有未替换的占位符
+            remaining_placeholders = re.findall(r'\{[^}]+\}', formatted_prompt)
+            if remaining_placeholders:
+                logger.warning(f"⚠️  仍有未替换的占位符: {remaining_placeholders}")
+            else:
+                logger.info("✅ 所有占位符已成功替换")
+            
             return formatted_prompt
         except Exception as e:
             logger.error(f"格式化提示词失败: {e}")

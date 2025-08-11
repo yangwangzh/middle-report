@@ -2,12 +2,22 @@
 自动化训练流程
 
 实现端到端的写作纲领优化流程，整合量子并行处理、评估和优化。
+集成DSPy智能优化和变量完整性校验。
 """
 
 import numpy as np
 import asyncio
 import logging
 from typing import List, Dict, Any, Optional
+
+try:
+    from .prompt_validator import PromptValidator
+    from .dspy_optimizer import DSPyPromptOptimizer
+    from .dspy_evaluator import DSPyEnhancedEvaluator
+except ImportError:
+    from prompt_validator import PromptValidator
+    from dspy_optimizer import DSPyPromptOptimizer
+    from dspy_evaluator import DSPyEnhancedEvaluator
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +28,7 @@ class AutomatedTrainingPipeline:
     实现端到端的写作纲领优化，整合量子并行处理、评估和优化。
     """
     def __init__(self, max_iterations: int = 100, convergence_threshold: float = 0.95,
-                 batch_size: int = 16):
+                 batch_size: int = 16, use_dspy: bool = True, use_validation: bool = True):
         """
         初始化自动化训练流程
         
@@ -26,15 +36,26 @@ class AutomatedTrainingPipeline:
             max_iterations: 最大迭代次数
             convergence_threshold: 收敛阈值，达到此分数则提前停止
             batch_size: 每批处理的样本数量
+            use_dspy: 是否使用DSPy智能优化
+            use_validation: 是否使用提示词变量校验
         """
         self.max_iterations = max_iterations
         self.convergence_threshold = convergence_threshold
         self.batch_size = batch_size
+        self.use_dspy = use_dspy
+        self.use_validation = use_validation
         self.training_history = []
+        
+        # 初始化新组件
+        self.validator = PromptValidator() if use_validation else None
+        self.dspy_optimizer = None
+        self.dspy_evaluator = None
+        
+        logger.info(f"🚀 初始化训练管道: DSPy={'启用' if use_dspy else '禁用'}, 校验={'启用' if use_validation else '禁用'}")
 
     async def train(self, initial_prompt: str, training_data: List[Dict[str, Any]],
                    quantum_processor: Any, evaluator: Any, optimizer: Any, 
-                   generator: Any) -> Dict[str, Any]:
+                   generator: Any, llm_client: Any = None) -> Dict[str, Any]:
         """
         执行自动化训练
         
@@ -45,26 +66,63 @@ class AutomatedTrainingPipeline:
             evaluator: 评估器
             optimizer: 提示词优化器
             generator: 报告生成器
+            llm_client: LLM客户端（用于DSPy）
         
         Returns:
             训练结果，包括最佳提示词和训练历史
         """
         logger.info("🚀 开始自动化训练流程")
+        
+        # 初始化DSPy组件
+        if self.use_dspy and llm_client:
+            self.dspy_optimizer = DSPyPromptOptimizer(llm_client)
+            self.dspy_evaluator = DSPyEnhancedEvaluator(llm_client, use_dspy=True)
+            logger.info("✅ DSPy组件初始化完成")
+        
+        # 提示词变量校验
         current_prompt = initial_prompt
+        if self.use_validation and self.validator:
+            validation_result = self.validator.validate_prompt(current_prompt)
+            if not validation_result['is_valid']:
+                logger.warning(f"⚠️  初始提示词不完整，完整率: {validation_result['completion_rate']:.2f}")
+                current_prompt = self.validator.repair_prompt(current_prompt)
+                logger.info("🔧 已修复提示词变量完整性")
+        
         best_score = 0.0
-        best_prompt = initial_prompt
+        best_prompt = current_prompt
         iteration = 0
         
         while iteration < self.max_iterations:
-            logger.info(f"🔄 迭代 {iteration + 1}/{self.max_iterations}")
+            logger.info(f"\n{'='*80}")
+            logger.info(f"🔄 开始第 {iteration + 1}/{self.max_iterations} 轮迭代")
+            logger.info(f"{'='*80}")
+            
+            logger.info(f"📊 当前提示词长度: {len(current_prompt)} 字符")
+            logger.info(f"📊 当前最佳分数: {best_score:.3f}")
+            logger.info(f"📊 收敛阈值: {self.convergence_threshold}")
             
             # 量子并行处理训练数据
+            logger.info(f"\n🔬 步骤1: 量子并行处理训练数据...")
             processed_data = await quantum_processor.process_training_batch(training_data[:self.batch_size])
+            logger.info(f"✅ 量子处理完成，处理了 {len(processed_data)} 个样本")
             
             # 执行优化迭代
+            logger.info(f"\n🔧 步骤2: 执行提示词优化...")
+            
+            # 选择评估器
+            active_evaluator = self.dspy_evaluator if (self.use_dspy and self.dspy_evaluator) else evaluator
+            
             optimized_prompt, avg_score = await optimizer.optimize_iteration(
-                current_prompt, processed_data, evaluator, generator
+                current_prompt, processed_data, active_evaluator, generator
             )
+            
+            # 变量完整性校验
+            if self.use_validation and self.validator:
+                validation_result = self.validator.validate_prompt(optimized_prompt)
+                if not validation_result['is_valid']:
+                    logger.warning(f"⚠️  优化后提示词不完整，完整率: {validation_result['completion_rate']:.2f}")
+                    optimized_prompt = self.validator.repair_prompt(optimized_prompt, current_prompt)
+                    logger.info("🔧 已修复优化后的提示词")
             
             # 记录训练历史
             self.training_history.append({
