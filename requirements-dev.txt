@@ -1,0 +1,30 @@
+# 中观分析报告生成系统 - 开发环境依赖
+
+# 包含核心依赖
+-r requirements-core.txt
+
+# 开发和测试工具
+pytest>=7.0.0
+pytest-asyncio>=0.20.0
+pytest-cov>=4.0.0
+
+# 代码质量工具
+black>=22.0.0
+flake8>=5.0.0
+isort>=5.10.0
+mypy>=0.991
+
+# 文档工具
+sphinx>=5.0.0
+sphinx-rtd-theme>=1.0.0
+
+# 性能分析
+memory-profiler>=0.60.0
+line-profiler>=4.0.0
+
+# 调试工具
+ipdb>=0.13.0
+pdbpp>=0.10.0
+
+# 其他开发工具
+pre-commit>=2.20.0

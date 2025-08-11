@@ -1,0 +1,18 @@
+# 中观分析报告生成系统 - 核心依赖（最小安装）
+
+# 必须的核心依赖
+numpy>=1.21.0
+scikit-learn>=1.0.0
+sentence-transformers>=2.2.0
+pyyaml>=6.0
+
+# 量子计算框架（必须）
+wuyue>=0.5.0
+wuyue_machine_learning>=1.0.9
+
+# 自动安装的依赖（sentence-transformers会自动安装）
+# transformers>=4.20.0
+# torch>=1.12.0
+
+# Python内置模块（无需安装）
+# asyncio, logging, typing, json, os, re, math, concurrent.futures
