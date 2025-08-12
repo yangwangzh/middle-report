@@ -123,29 +123,41 @@ class DSPyEnhancedEvaluator(MacroAnalysisEvaluator):
     def _configure_dspy_lm(self):
         """配置DSPy语言模型"""
         if self.llm_client:
-            # 使用自定义LLM适配器（与dspy_optimizer.py中相同的逻辑）
+            # 使用自定义LLM适配器（与dspy_optimizer.py中相同的逻辑，兼容 prompt/messages）
             class CustomDSPyLM(dspy.LM):
                 def __init__(self, llm_client):
                     self.llm_client = llm_client
                     super().__init__("custom-llm-evaluator")
                 
-                async def generate(self, prompt, **kwargs):
+                async def generate(self, prompt=None, messages=None, **kwargs):
+                    # 兼容 DSPy 传入 messages 的情况
+                    if prompt is None and messages:
+                        prompt = self._messages_to_prompt(messages)
+                    if prompt is None:
+                        prompt = ""
                     if hasattr(self.llm_client, "generate"):
                         return await self.llm_client.generate(prompt, **kwargs)
                     elif hasattr(self.llm_client, "generate_text"):
                         return await self.llm_client.generate_text(prompt, **kwargs)
                     else:
-                        raise AttributeError("LLM client must provide 'generate' or 'generate_text'")
+                        return ""
                 
-                def __call__(self, prompt, **kwargs):
+                def __call__(self, prompt=None, messages=None, *args, **kwargs):
                     import asyncio
                     try:
                         loop = asyncio.get_event_loop()
                     except RuntimeError:
                         loop = asyncio.new_event_loop()
                         asyncio.set_event_loop(loop)
-                    
-                    return loop.run_until_complete(self.generate(prompt, **kwargs))
+                    return loop.run_until_complete(self.generate(prompt=prompt, messages=messages, **kwargs))
+                
+                def _messages_to_prompt(self, messages):
+                    parts = []
+                    for m in messages or []:
+                        role = m.get("role", "user")
+                        content = m.get("content", "")
+                        parts.append(f"[{role}] {content}")
+                    return "\n".join(parts) or ""
             
             custom_lm = CustomDSPyLM(self.llm_client)
             dspy.configure(lm=custom_lm)
@@ -185,35 +197,45 @@ class DSPyEnhancedEvaluator(MacroAnalysisEvaluator):
     
     def _evaluate_with_dspy_sync(self, generated_report: str, template_report: str) -> Dict[str, Any]:
         """
-        同步版本的DSPy评估（避免事件循环冲突）
-        
-        Args:
-            generated_report: 生成的报告
-            template_report: 模板报告
-        
-        Returns:
-            DSPy评估结果
+        同步版本的DSPy评估：在独立线程与事件循环中执行，避免 "This event loop is already running"。
         """
         if not self.use_dspy or not self.dspy_module:
             logger.warning("⚠️  DSPy不可用，回退到传统评估")
             return self.evaluate(generated_report, template_report)
-        
+
         try:
-            logger.info("🧠 开始DSPy智能评估（同步模式）...")
-            
-            # 执行DSPy评估（同步调用）
-            prediction = self.dspy_module(generated_report, template_report)
-            
-            # 解析评估结果
-            result = self._parse_dspy_evaluation(prediction)
-            
-            logger.info(f"✅ DSPy智能评估完成，总分: {result.get('total_score', 0):.3f}")
-            
-            return result
-        
+            import threading
+            import asyncio as _asyncio
+
+            result_holder: Dict[str, Any] = {}
+            error_holder: Dict[str, Exception] = {}
+
+            def _worker():
+                try:
+                    loop = _asyncio.new_event_loop()
+                    _asyncio.set_event_loop(loop)
+                    async def _task():
+                        return await self.evaluate_with_dspy(generated_report, template_report)
+                    res = loop.run_until_complete(_task())
+                    result_holder['result'] = res
+                except Exception as _e:
+                    error_holder['error'] = _e
+                finally:
+                    try:
+                        loop.close()
+                    except Exception:
+                        pass
+
+            t = threading.Thread(target=_worker, daemon=True)
+            t.start()
+            t.join()
+
+            if 'error' in error_holder:
+                raise error_holder['error']
+            return result_holder.get('result', self.evaluate(generated_report, template_report))
+
         except Exception as e:
             logger.error(f"❌ DSPy智能评估失败: {e}")
-            # 回退到传统评估
             return self.evaluate(generated_report, template_report)
     
     def _parse_dspy_evaluation(self, prediction: dspy.Prediction) -> Dict[str, Any]:

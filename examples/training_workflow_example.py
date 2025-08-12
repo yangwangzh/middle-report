@@ -69,10 +69,25 @@ async def main():
     
     # 1. 初始化所有组件
     print("\n📦 初始化组件...")
+     # 设置LLM客户端 - 自动从环境变量选择
+    try:
+        llm_client = get_llm_client()  # 从环境变量LLM_PROVIDER自动选择
+        print(f"✅ 使用 {os.getenv('LLM_PROVIDER', 'deepseek').upper()} 作为LLM提供商")
+    except Exception as e:
+        print(f"⚠️  无法连接真实LLM，使用Mock客户端: {e}")
+        llm_client = MockLLMClient()
+    print(f"✅ 使用 {os.getenv('LLM_PROVIDER', 'deepseek').upper()} 作为LLM提供商")
+    # 量子并行处理器
+    optimizer = DSPyPromptOptimizer(
+        llm_client=llm_client,
+        optimization_strategy="combined",  # 可选: "bootstrap" | "random_search" | "mipro" | "combined"
+        guideline_mode="variable_free"
+    )
     quantum_processor = QuantumParallelProcessor(max_samples=3, shots=50)  # 实际只有3个训练样本，9个量子比特
     evaluator = MacroAnalysisEvaluator()
-    optimizer = PromptOptimizer(learning_rate=0.02)
+    
     generator = MacroAnalysisGenerator()
+    generator.set_llm_client(llm_client)
     # 增加迭代次数到50次，提高收敛阈值，启用DSPy和变量校验
     pipeline = AutomatedTrainingPipeline(
         max_iterations=5, 
@@ -81,17 +96,6 @@ async def main():
         use_dspy=True,  # 启用DSPy智能优化
         use_validation=True  # 启用变量完整性校验
     )
-    
-    # 设置LLM客户端 - 自动从环境变量选择
-    try:
-        llm_client = get_llm_client()  # 从环境变量LLM_PROVIDER自动选择
-        print(f"✅ 使用 {os.getenv('LLM_PROVIDER', 'deepseek').upper()} 作为LLM提供商")
-    except Exception as e:
-        print(f"⚠️  无法连接真实LLM，使用Mock客户端: {e}")
-        llm_client = MockLLMClient()
-    
-    generator.set_llm_client(llm_client)
-    
     # 2. 加载真实训练数据
     print("\n📊 加载安徽广信农化真实数据...")
     real_agent_reports = load_real_data()
@@ -165,30 +169,24 @@ async def main():
     
     # 3. 设置优化的初始提示词
     initial_prompt = """
-    作为资深的中观分析师，请基于以下多维度Agent报告，生成专业的投资要点分析：
-    
-    【核心信息】
-    公司名称：{company_name}
-    
-    【多维度分析】
-    公司基本面：{company_agent}
-    财务状况：{financial_agent}
-    行业环境：{industry_agent}
-    市场地位：{market_agent}
-    政策影响：{policy_agent}
-    区域因素：{regional_agent}
-    产业链分析：{supply_chain_agent}
-    
-    【分析要求】
-    请从产业链、区域发展、财务状况三个维度进行中观分析，并提供明确的投资建议与风险提示。
-    分析应体现：
-    1. 产业链上中下游的结构性机会与挑战
-    2. 区域政策与市场环境的协同效应
-    3. 财务数据背后的经营质量判断
-    4. 基于周期位置的投资时点建议
-    5. 关键风险点的识别与应对
-    
-    请确保分析具有前瞻性、系统性和可操作性。
+   你是一名资深中观产业分析师，专注于从产业链到公司的系统性投资研究。请基于以下七维整合分析框架（MDIAF），生成一份结构清晰、数据支撑充分、具备前瞻判断与可操作性的投资分析报告。
+
+分析框架与权重分配（总分100%）：
+
+产业链分析（25%）：梳理上下游结构、供需格局、技术壁垒、议价能力。引用产能、集中度（CRn）、自给率等数据。
+行业环境（20%）：评估行业增速（CAGR）、技术迭代周期、竞争格局（波特五力）、替代风险。引用第三方机构数据（如IDC、Gartner）。
+公司基本面（15%）：分析管理层、研发能力、产能规划、ESG表现。结合专利、研发投入、项目进度。
+财务状况（15%）：聚焦ROIC vs WACC、自由现金流、毛利率趋势、资本开支效率。使用3年滚动数据。
+市场地位（10%）：评估市场份额（CRn）、客户集中度、品牌溢价、渠道覆盖。对比主要竞争对手。
+政策影响（10%）：解读国家及地方政策（补贴、准入、碳排放）、合规风险、地缘政治影响。
+区域因素（5%）：分析能源成本、物流效率、产业集群效应、地缘风险。引用电价、运费、关税等数据。
+输出结构要求：
+
+【结论】：明确投资评级（推荐/中性/回避）、目标价、上行空间、核心驱动因子（不超过3个）。
+【论证】：按上述七维度展开，每点需包含量化对比（公司 vs 行业）、关键数据引用、因果逻辑链。
+【风险与对策】：列出2-3项主要风险，每项附敏感性分析与应对策略。
+【可操作建议】：包括建仓时点、仓位管理、跟踪指标（月度/季度）。
+风格要求：专业、简洁、可操作，避免空泛描述。优先使用表格对比、数据锚定、趋势判断。
     """
     
     # 4. 执行训练

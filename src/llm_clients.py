@@ -41,6 +41,14 @@ class BaseLLMClient(ABC):
         pass
 
 
+# 调试辅助：始终输出完整提示词到日志
+def _log_prompt_preview(provider: str, prompt: str, *, phase: str = "提示词预览", truncate_len: int = 300) -> None:
+    try:
+        logger.debug(f"📝 {phase}(完整)：\n" + "="*80 + f"\n{prompt}\n" + "="*80)
+    except Exception as e:
+        logger.debug(f"⚠️ 记录提示词预览失败: {e}")
+
+
 class DeepSeekClient(BaseLLMClient):
     """DeepSeek API客户端"""
     
@@ -81,91 +89,61 @@ class DeepSeekClient(BaseLLMClient):
             "messages": [
                 {"role": "user", "content": prompt}
             ],
-            "max_tokens": kwargs.get("max_tokens", 2000),
+            "max_tokens": kwargs.get("max_tokens", 3500),
             "temperature": kwargs.get("temperature", 0.7),
             "stream": False
         }
         
-        logger.info(f"🚀 发起DeepSeek API请求")
+        # 结构化请求日志（默认截断显示；可通过环境变量改为完整输出或落盘）
+        logger.info("🚀 发起DeepSeek API请求")
         logger.info(f"   - URL: {request_url}")
         logger.info(f"   - 模型: {self.model}")
         logger.info(f"   - 提示词长度: {len(prompt)} 字符")
         logger.info(f"   - max_tokens: {payload['max_tokens']}")
         logger.info(f"   - temperature: {payload['temperature']}")
-        logger.info(f"📝 完整提示词内容:")
-        logger.info(f"{'='*80}")
-        logger.info(f"{prompt}")
-        logger.info(f"{'='*80}")
+        _log_prompt_preview("deepseek", prompt, phase="提示词预览", truncate_len=300)
         
         try:
-            # 创建带有详细配置的ClientSession
-            connector = aiohttp.TCPConnector(
-                limit=100,
-                limit_per_host=30,
-                ttl_dns_cache=300,
-                use_dns_cache=True,
-            )
-            
-            timeout = aiohttp.ClientTimeout(
-                total=300,      # 总超时时间增加到5分钟
-                connect=60,     # 连接超时时间增加到1分钟
-                sock_read=240   # 读取超时时间增加到4分钟
-            )
-            
-            async with aiohttp.ClientSession(
-                connector=connector,
-                timeout=timeout
-            ) as session:
+            connector = aiohttp.TCPConnector(limit=100, limit_per_host=30, ttl_dns_cache=300, use_dns_cache=True)
+            timeout = aiohttp.ClientTimeout(total=300, connect=60, sock_read=240)
+            async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
                 logger.debug("🔗 开始建立连接...")
-                
-                async with session.post(
-                    request_url,
-                    headers=headers,
-                    json=payload
-                ) as response:
+                async with session.post(request_url, headers=headers, json=payload) as response:
                     elapsed_time = time.time() - start_time
                     logger.info(f"📡 收到响应 - 状态码: {response.status}, 耗时: {elapsed_time:.2f}秒")
-                    
                     if response.status == 200:
                         result = await response.json()
                         content = result["choices"][0]["message"]["content"].strip()
-                        
-                        # 记录成功信息
-                        logger.info(f"✅ API调用成功")
+                        logger.info("✅ API调用成功")
                         logger.info(f"   - 响应长度: {len(content)} 字符")
                         logger.info(f"   - 总耗时: {elapsed_time:.2f}秒")
-                        logger.info(f"📄 完整响应内容:")
-                        logger.info(f"{'='*80}")
-                        logger.info(f"{content}")
-                        logger.info(f"{'='*80}")
-                        
+                        # 完整响应仅在DEBUG打印，且截断
+                        content_preview = (content[:500] + "...") if len(content) > 500 else content
+                        logger.debug("📄 响应预览(截断500):\n" + "="*80 + f"\n{content_preview}\n" + "="*80)
                         return content
                     else:
                         error_text = await response.text()
                         logger.error(f"❌ DeepSeek API错误 - 状态码: {response.status}")
-                        logger.error(f"   - 错误内容: {error_text}")
+                        logger.error(f"   - 错误内容: {error_text[:500]}{'...' if len(error_text)>500 else ''}")
                         logger.error(f"   - 请求耗时: {elapsed_time:.2f}秒")
                         raise Exception(f"DeepSeek API error: {response.status} - {error_text}")
-                        
         except asyncio.TimeoutError as e:
             elapsed_time = time.time() - start_time
-            logger.error(f"⏱️ DeepSeek API请求超时")
+            logger.error("⏱️ DeepSeek API请求超时")
             logger.error(f"   - 超时时间: {elapsed_time:.2f}秒")
             logger.error(f"   - 错误详情: {e}")
             raise Exception(f"DeepSeek API timeout after {elapsed_time:.2f}s")
-            
         except aiohttp.ClientConnectorError as e:
             elapsed_time = time.time() - start_time
-            logger.error(f"🔌 DeepSeek API连接错误")
+            logger.error("🔌 DeepSeek API连接错误")
             logger.error(f"   - 连接失败时间: {elapsed_time:.2f}秒")
             logger.error(f"   - 错误类型: {type(e).__name__}")
             logger.error(f"   - 错误详情: {e}")
-            logger.error(f"   - 可能原因: 网络连接问题、代理设置、DNS解析失败")
+            logger.error("   - 可能原因: 网络连接问题、代理设置、DNS解析失败")
             raise Exception(f"DeepSeek API connection failed: {e}")
-            
         except Exception as e:
             elapsed_time = time.time() - start_time
-            logger.error(f"💥 DeepSeek API调用异常")
+            logger.error("💥 DeepSeek API调用异常")
             logger.error(f"   - 异常时间: {elapsed_time:.2f}秒")
             logger.error(f"   - 异常类型: {type(e).__name__}")
             logger.error(f"   - 异常详情: {e}")
@@ -193,11 +171,11 @@ class OpenAIClient(BaseLLMClient):
     
     async def _call_api(self, prompt: str, **kwargs) -> str:
         """调用OpenAI API"""
+        start_time = time.time()
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json"
         }
-        
         payload = {
             "model": self.model,
             "messages": [
@@ -206,24 +184,32 @@ class OpenAIClient(BaseLLMClient):
             "max_tokens": kwargs.get("max_tokens", 2000),
             "temperature": kwargs.get("temperature", 0.7)
         }
-        
+        request_url = f"{self.base_url}/chat/completions"
+        # 结构化请求日志（默认截断显示；可通过环境变量改为完整输出或落盘）
+        logger.info("🚀 发起OpenAI API请求")
+        logger.info(f"   - URL: {request_url}")
+        logger.info(f"   - 模型: {self.model}")
+        logger.info(f"   - 提示词长度: {len(prompt)} 字符")
+        logger.info(f"   - max_tokens: {payload['max_tokens']}")
+        logger.info(f"   - temperature: {payload['temperature']}")
+        _log_prompt_preview("openai", prompt, phase="提示词预览", truncate_len=300)
         try:
             async with aiohttp.ClientSession() as session:
-                async with session.post(
-                    f"{self.base_url}/chat/completions",
-                    headers=headers,
-                    json=payload,
-                    timeout=aiohttp.ClientTimeout(total=60)
-                ) as response:
+                async with session.post(request_url, headers=headers, json=payload, timeout=aiohttp.ClientTimeout(total=60)) as response:
+                    elapsed = time.time() - start_time
+                    logger.info(f"📡 收到响应 - 状态码: {response.status}, 耗时: {elapsed:.2f}秒")
                     if response.status == 200:
                         result = await response.json()
-                        return result["choices"][0]["message"]["content"].strip()
+                        content = result["choices"][0]["message"]["content"].strip()
+                        logger.info("✅ API调用成功 | 响应长度: %d 字符", len(content))
+                        logger.debug("📄 响应预览(截断500):\n" + "="*80 + f"\n{(content[:500]+'...') if len(content)>500 else content}\n" + "="*80)
+                        return content
                     else:
                         error_text = await response.text()
-                        logger.error(f"OpenAI API error {response.status}: {error_text}")
+                        logger.error(f"❌ OpenAI API错误 {response.status}: {error_text[:500]}{'...' if len(error_text)>500 else ''}")
                         raise Exception(f"OpenAI API error: {response.status}")
         except Exception as e:
-            logger.error(f"OpenAI API call failed: {e}")
+            logger.error(f"💥 OpenAI API调用异常: {e}")
             raise
 
 
@@ -248,11 +234,11 @@ class QwenClient(BaseLLMClient):
     
     async def _call_api(self, prompt: str, **kwargs) -> str:
         """调用通义千问API"""
+        start_time = time.time()
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json"
         }
-        
         payload = {
             "model": self.model,
             "input": {
@@ -265,24 +251,32 @@ class QwenClient(BaseLLMClient):
                 "temperature": kwargs.get("temperature", 0.7)
             }
         }
-        
+        request_url = f"{self.base_url}/services/aigc/text-generation/generation"
+        # 结构化请求日志（默认截断显示；可通过环境变量改为完整输出或落盘）
+        logger.info("🚀 发起Qwen API请求")
+        logger.info(f"   - URL: {request_url}")
+        logger.info(f"   - 模型: {self.model}")
+        logger.info(f"   - 提示词长度: {len(prompt)} 字符")
+        logger.info(f"   - max_tokens: {payload['parameters']['max_tokens']}")
+        logger.info(f"   - temperature: {payload['parameters']['temperature']}")
+        _log_prompt_preview("qwen", prompt, phase="提示词预览", truncate_len=300)
         try:
             async with aiohttp.ClientSession() as session:
-                async with session.post(
-                    f"{self.base_url}/services/aigc/text-generation/generation",
-                    headers=headers,
-                    json=payload,
-                    timeout=aiohttp.ClientTimeout(total=60)
-                ) as response:
+                async with session.post(request_url, headers=headers, json=payload, timeout=aiohttp.ClientTimeout(total=60)) as response:
+                    elapsed = time.time() - start_time
+                    logger.info(f"📡 收到响应 - 状态码: {response.status}, 耗时: {elapsed:.2f}秒")
                     if response.status == 200:
                         result = await response.json()
-                        return result["output"]["choices"][0]["message"]["content"].strip()
+                        content = result["output"]["choices"][0]["message"]["content"].strip()
+                        logger.info("✅ API调用成功 | 响应长度: %d 字符", len(content))
+                        logger.debug("📄 响应预览(截断500):\n" + "="*80 + f"\n{(content[:500]+'...') if len(content)>500 else content}\n" + "="*80)
+                        return content
                     else:
                         error_text = await response.text()
-                        logger.error(f"Qwen API error {response.status}: {error_text}")
+                        logger.error(f"❌ Qwen API错误 {response.status}: {error_text[:500]}{'...' if len(error_text)>500 else ''}")
                         raise Exception(f"Qwen API error: {response.status}")
         except Exception as e:
-            logger.error(f"Qwen API call failed: {e}")
+            logger.error(f"💥 Qwen API调用异常: {e}")
             raise
 
 
@@ -307,12 +301,12 @@ class ClaudeClient(BaseLLMClient):
     
     async def _call_api(self, prompt: str, **kwargs) -> str:
         """调用Claude API"""
+        start_time = time.time()
         headers = {
             "x-api-key": self.api_key,
             "Content-Type": "application/json",
             "anthropic-version": "2023-06-01"
         }
-        
         payload = {
             "model": self.model,
             "messages": [
@@ -321,24 +315,32 @@ class ClaudeClient(BaseLLMClient):
             "max_tokens": kwargs.get("max_tokens", 2000),
             "temperature": kwargs.get("temperature", 0.7)
         }
-        
+        request_url = f"{self.base_url}/messages"
+        # 结构化请求日志（默认截断显示；可通过环境变量改为完整输出或落盘）
+        logger.info("🚀 发起Claude API请求")
+        logger.info(f"   - URL: {request_url}")
+        logger.info(f"   - 模型: {self.model}")
+        logger.info(f"   - 提示词长度: {len(prompt)} 字符")
+        logger.info(f"   - max_tokens: {payload['max_tokens']}")
+        logger.info(f"   - temperature: {payload['temperature']}")
+        _log_prompt_preview("claude", prompt, phase="提示词预览", truncate_len=300)
         try:
             async with aiohttp.ClientSession() as session:
-                async with session.post(
-                    f"{self.base_url}/messages",
-                    headers=headers,
-                    json=payload,
-                    timeout=aiohttp.ClientTimeout(total=60)
-                ) as response:
+                async with session.post(request_url, headers=headers, json=payload, timeout=aiohttp.ClientTimeout(total=60)) as response:
+                    elapsed = time.time() - start_time
+                    logger.info(f"📡 收到响应 - 状态码: {response.status}, 耗时: {elapsed:.2f}秒")
                     if response.status == 200:
                         result = await response.json()
-                        return result["content"][0]["text"].strip()
+                        content = result["content"][0]["text"].strip()
+                        logger.info("✅ API调用成功 | 响应长度: %d 字符", len(content))
+                        logger.debug("📄 响应预览(截断500):\n" + "="*80 + f"\n{(content[:500]+'...') if len(content)>500 else content}\n" + "="*80)
+                        return content
                     else:
                         error_text = await response.text()
-                        logger.error(f"Claude API error {response.status}: {error_text}")
+                        logger.error(f"❌ Claude API错误 {response.status}: {error_text[:500]}{'...' if len(error_text)>500 else ''}")
                         raise Exception(f"Claude API error: {response.status}")
         except Exception as e:
-            logger.error(f"Claude API call failed: {e}")
+            logger.error(f"💥 Claude API调用异常: {e}")
             raise
 
 

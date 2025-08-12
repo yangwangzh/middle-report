@@ -143,6 +143,24 @@ class MacroAnalysisGenerator:
                 placeholder = "{" + key + "}"
                 formatted_prompt = formatted_prompt.replace(placeholder, value_str)
             
+            # 如果未发生任何占位符替换，则自动追加输入数据摘要以完成“拼接”
+            if formatted_prompt == prompt:
+                try:
+                    summary_parts = []
+                    for k, v in data.items():
+                        if isinstance(v, str) and v.strip():
+                            summary_parts.append(f"{k}: {v[:500]}...")
+                        elif isinstance(v, (dict, list)):
+                            summary_parts.append(f"{k}: {str(v)[:300]}...")
+                    if summary_parts:
+                        formatted_prompt = (
+                            f"{formatted_prompt}\n\n【输入数据摘要】\n" + "\n".join(summary_parts)
+                        )
+                        logger.info("ℹ️ 未检测到占位符替换，已自动追加输入数据摘要段落")
+                except Exception as _:
+                    # 若摘要构建异常，不影响主流程
+                    pass
+            
             # 添加调试日志
             logger.info(f"🔍 格式化提示词完成，数据键: {list(data.keys())}")
             logger.info(f"📏 提示词长度: {len(formatted_prompt)} 字符")
@@ -152,7 +170,7 @@ class MacroAnalysisGenerator:
             if remaining_placeholders:
                 logger.warning(f"⚠️  仍有未替换的占位符: {remaining_placeholders}")
             else:
-                logger.info("✅ 所有占位符已成功替换")
+                logger.info("✅ 所有占位符已成功替换或已追加输入摘要")
             
             return formatted_prompt
         except Exception as e:

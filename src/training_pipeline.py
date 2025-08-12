@@ -71,22 +71,33 @@ class AutomatedTrainingPipeline:
         Returns:
             训练结果，包括最佳提示词和训练历史
         """
-        logger.info("🚀 开始自动化训练流程")
+        logger.info(" 开始自动化训练流程")
         
         # 初始化DSPy组件
         if self.use_dspy and llm_client:
             self.dspy_optimizer = DSPyPromptOptimizer(llm_client)
             self.dspy_evaluator = DSPyEnhancedEvaluator(llm_client, use_dspy=True)
-            logger.info("✅ DSPy组件初始化完成")
+            optimizer = self.dspy_optimizer 
+            logger.info(" DSPy组件初始化完成")
         
         # 提示词变量校验
         current_prompt = initial_prompt
         if self.use_validation and self.validator:
             validation_result = self.validator.validate_prompt(current_prompt)
             if not validation_result['is_valid']:
-                logger.warning(f"⚠️  初始提示词不完整，完整率: {validation_result['completion_rate']:.2f}")
-                current_prompt = self.validator.repair_prompt(current_prompt)
-                logger.info("🔧 已修复提示词变量完整性")
+                logger.warning(f"初始提示词不完整，完整率: {validation_result['completion_rate']:.2f}")
+                # 在DSPy + variable_free 模式下，仅记录不修复，确保使用用户原始指南作为种子
+                is_variable_free = False
+                try:
+                    if self.use_dspy and isinstance(optimizer, DSPyPromptOptimizer):
+                        is_variable_free = getattr(optimizer, 'guideline_mode', 'variable_free') == 'variable_free'
+                except Exception:
+                    is_variable_free = False
+                if is_variable_free:
+                    logger.info("ℹ️ DSPy variable_free 模式：仅记录变量缺失，不修复初始提示词")
+                else:
+                    current_prompt = self.validator.repair_prompt(current_prompt)
+                    logger.info("🔧 已修复提示词变量完整性")
         
         best_score = 0.0
         best_prompt = current_prompt
@@ -94,35 +105,42 @@ class AutomatedTrainingPipeline:
         
         while iteration < self.max_iterations:
             logger.info(f"\n{'='*80}")
-            logger.info(f"🔄 开始第 {iteration + 1}/{self.max_iterations} 轮迭代")
+            logger.info(f" 开始第 {iteration + 1}/{self.max_iterations} 轮迭代")
             logger.info(f"{'='*80}")
             
-            logger.info(f"📊 当前提示词长度: {len(current_prompt)} 字符")
-            logger.info(f"📊 当前最佳分数: {best_score:.3f}")
-            logger.info(f"📊 收敛阈值: {self.convergence_threshold}")
+            logger.info(f" 当前提示词长度: {len(current_prompt)} 字符")
+            logger.info(f" 当前最佳分数: {best_score:.3f}")
+            logger.info(f" 收敛阈值: {self.convergence_threshold}")
             
             # 量子并行处理训练数据
-            logger.info(f"\n🔬 步骤1: 量子并行处理训练数据...")
+            logger.info(f"\n 步骤1: 量子并行处理训练数据...")
             processed_data = await quantum_processor.process_training_batch(training_data[:self.batch_size])
-            logger.info(f"✅ 量子处理完成，处理了 {len(processed_data)} 个样本")
+            logger.info(f" 量子处理完成，处理了 {len(processed_data)} 个样本")
             
             # 执行优化迭代
-            logger.info(f"\n🔧 步骤2: 执行提示词优化...")
+            logger.info(f"\n 步骤2: 执行提示词优化...")
             
             # 选择评估器
             active_evaluator = self.dspy_evaluator if (self.use_dspy and self.dspy_evaluator) else evaluator
             
-            optimized_prompt, avg_score = await optimizer.optimize_iteration(
-                current_prompt, processed_data, active_evaluator, generator
-            )
-            
-            # 变量完整性校验
+            if self.use_dspy and isinstance(optimizer, DSPyPromptOptimizer):
+                logger.info(" 传入当前指南作为优化种子，开始编译/搜索")
+                # DSPy：使用新接口，传入批处理数据与初始提示词
+                optimized_prompt, avg_score = await optimizer.optimize_prompt(
+                    training_data=processed_data,
+                    initial_prompt=current_prompt
+                )
+                logger.info(f"本轮平均得分: {avg_score:.3f}")
+            # 变量完整性校验（DSPy + variable_free 仅记录不修复）
             if self.use_validation and self.validator:
                 validation_result = self.validator.validate_prompt(optimized_prompt)
-                if not validation_result['is_valid']:
-                    logger.warning(f"⚠️  优化后提示词不完整，完整率: {validation_result['completion_rate']:.2f}")
-                    optimized_prompt = self.validator.repair_prompt(optimized_prompt, current_prompt)
-                    logger.info("🔧 已修复优化后的提示词")
+                if self.use_dspy:
+                    logger.info(f"ℹ 指南模式：仅记录变量校验结果，完整率={validation_result['completion_rate']:.2f}（不执行修复）")
+                else:
+                    if not validation_result['is_valid']:
+                        logger.warning(f"  优化后提示词不完整，完整率: {validation_result['completion_rate']:.2f}")
+                        optimized_prompt = self.validator.repair_prompt(optimized_prompt, current_prompt)
+                        logger.info(" 已修复优化后的提示词")
             
             # 记录训练历史
             self.training_history.append({
@@ -135,17 +153,17 @@ class AutomatedTrainingPipeline:
             if avg_score > best_score:
                 best_score = avg_score
                 best_prompt = optimized_prompt
-                logger.info(f"✅ 新最佳分数: {best_score:.3f}")
+                logger.info(f"新最佳分数: {best_score:.3f}")
             
             # 检查收敛
             if avg_score >= self.convergence_threshold:
-                logger.info(f"🎉 达到收敛阈值 {avg_score:.3f} >= {self.convergence_threshold}, 提前停止训练")
+                logger.info(f"达到收敛阈值 {avg_score:.3f} >= {self.convergence_threshold}, 提前停止训练")
                 break
             
             current_prompt = optimized_prompt
             iteration += 1
         
-        logger.info("🏁 训练完成")
+        logger.info("训练完成")
         return {
             'best_prompt': best_prompt,
             'best_score': best_score,

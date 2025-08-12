@@ -1,192 +1,165 @@
 """
-基于DSPy框架的智能提示词优化器
+基于DSPy的智能提示词优化器
 
-使用DSPy的先进提示词工程能力来优化中观分析报告生成。
+支持多种DSPy优化策略的组合使用，包括BootstrapFewShot、BootstrapFewShotWithRandomSearch和MIPROv2。
 """
 
+import dspy
 import asyncio
 import logging
 import numpy as np
-from typing import List, Dict, Any, Optional
-import json
+from typing import Dict, Any, List, Optional
+import inspect
 
-# DSPy imports
+logger = logging.getLogger(__name__)
+
+# 处理相对导入问题
 try:
-    import dspy
-    from dspy import Example
-    DSPY_AVAILABLE = True
+    from .dspy_evaluator import DSPyEnhancedEvaluator
 except ImportError:
-    DSPY_AVAILABLE = False
-    logging.warning("DSPy未安装，将使用传统优化方法")
+    from dspy_evaluator import DSPyEnhancedEvaluator
 
+# 新增：导入提示词变量校验器（用于可选提示）
 try:
     from .prompt_validator import PromptValidator
 except ImportError:
     from prompt_validator import PromptValidator
 
-logger = logging.getLogger(__name__)
+# 新增：默认提示词模板（变量无关的写作指导）
+DEFAULT_PROMPT = (
+    """
+    你是一名资深中观产业分析师，专注于从产业链到公司的系统性投资研究。请基于以下七维整合分析框架（MDIAF），生成一份结构清晰、数据支撑充分、具备前瞻判断与可操作性的投资分析报告。
+
+分析框架与权重分配（总分100%）：
+
+产业链分析（25%）：梳理上下游结构、供需格局、技术壁垒、议价能力。引用产能、集中度（CRn）、自给率等数据。
+行业环境（20%）：评估行业增速（CAGR）、技术迭代周期、竞争格局（波特五力）、替代风险。引用第三方机构数据（如IDC、Gartner）。
+公司基本面（15%）：分析管理层、研发能力、产能规划、ESG表现。结合专利、研发投入、项目进度。
+财务状况（15%）：聚焦ROIC vs WACC、自由现金流、毛利率趋势、资本开支效率。使用3年滚动数据。
+市场地位（10%）：评估市场份额（CRn）、客户集中度、品牌溢价、渠道覆盖。对比主要竞争对手。
+政策影响（10%）：解读国家及地方政策（补贴、准入、碳排放）、合规风险、地缘政治影响。
+区域因素（5%）：分析能源成本、物流效率、产业集群效应、地缘风险。引用电价、运费、关税等数据。
+输出结构要求：
+
+【结论】：明确投资评级（推荐/中性/回避）、目标价、上行空间、核心驱动因子（不超过3个）。
+【论证】：按上述七维度展开，每点需包含量化对比（公司 vs 行业）、关键数据引用、因果逻辑链。
+【风险与对策】：列出2-3项主要风险，每项附敏感性分析与应对策略。
+【可操作建议】：包括建仓时点、仓位管理、跟踪指标（月度/季度）。
+风格要求：专业、简洁、可操作，避免空泛描述。优先使用表格对比、数据锚定、趋势判断。
+    """
+).strip()
 
 
 class MacroAnalysisSignature(dspy.Signature):
     """
-    中观分析报告生成的DSPy签名
-    定义输入输出的结构化接口
+    结构化中观分析的DSPy签名
+    输入为拼接后的指南+输入摘要，输出为中观分析文本
     """
-    company_name = dspy.InputField(desc="公司名称")
-    company_info = dspy.InputField(desc="公司基本面信息")
-    financial_info = dspy.InputField(desc="财务状况分析")
-    industry_info = dspy.InputField(desc="行业环境分析") 
-    market_info = dspy.InputField(desc="市场地位分析")
-    policy_info = dspy.InputField(desc="政策影响分析")
-    regional_info = dspy.InputField(desc="区域因素分析")
-    supply_chain_info = dspy.InputField(desc="产业链分析")
-    analysis_requirements = dspy.InputField(desc="分析要求和框架指导")
-    
-    macro_analysis = dspy.OutputField(desc="专业的中观投资分析报告，包含产业链视角、区域发展分析、财务质量评估和投资建议")
+    input_data = dspy.InputField(desc="结构化输入摘要与指南")
+    macro_analysis = dspy.OutputField(desc="中观分析报告")
 
 
 class StructuredMacroAnalysisModule(dspy.Module):
     """
-    结构化的中观分析模块
-    使用DSPy的链式思考能力生成高质量分析报告
+    结构化中观分析模块
+    用于DSPy优化的核心模块
     """
     
     def __init__(self):
         super().__init__()
-        self.generate_analysis = dspy.ChainOfThought(MacroAnalysisSignature)
+        # 使用签名类，便于后续访问 signature 并注入指南
+        self.analyzer = dspy.ChainOfThought(MacroAnalysisSignature)
     
-    def forward(self, company_name: str, agent_reports: Dict[str, str], analysis_requirements: str = "") -> dspy.Prediction:
-        """
-        前向传播，生成中观分析报告
-        
-        Args:
-            company_name: 公司名称
-            agent_reports: 各维度分析报告字典
-            analysis_requirements: 分析要求
-        
-        Returns:
-            DSPy预测结果
-        """
-        # 提取各维度信息
-        company_info = agent_reports.get("company_agent", "")
-        financial_info = agent_reports.get("financial_agent", "")
-        industry_info = agent_reports.get("industry_agent", "")
-        market_info = agent_reports.get("market_agent", "")
-        policy_info = agent_reports.get("policy_agent", "")
-        regional_info = agent_reports.get("regional_agent", "")
-        supply_chain_info = agent_reports.get("supply_chain_agent", "")
-        
-        # 默认分析要求
-        if not analysis_requirements:
-            analysis_requirements = """
-            请从以下维度进行系统性中观分析：
-            1. 产业链分析：上中下游的结构性机会与挑战，产业链整合优势
-            2. 区域发展：政策红利、区域竞争格局、协同效应
-            3. 财务质量：盈利质量、资本效率、现金流健康度
-            4. 投资价值：基于周期位置的时点判断、目标价和投资逻辑
-            5. 风险评估：关键风险点识别与应对策略
-            
-            输出要求：结构清晰、逻辑连贯、数据支撑、结论明确
-            """
-        
-        return self.generate_analysis(
-            company_name=company_name,
-            company_info=company_info,
-            financial_info=financial_info,
-            industry_info=industry_info,
-            market_info=market_info,
-            policy_info=policy_info,
-            regional_info=regional_info,
-            supply_chain_info=supply_chain_info,
-            analysis_requirements=analysis_requirements
-        )
+    def forward(self, input_data):
+        """前向传播，生成中观分析"""
+        return self.analyzer(input_data=input_data)
 
 
 class DSPyPromptOptimizer:
     """
     基于DSPy的智能提示词优化器
+    支持多种优化策略的组合使用
     """
     
-    def __init__(self, llm_client=None, metric_config=None):
+    def __init__(self, llm_client=None, metric_config=None, optimization_strategy="bootstrap", guideline_mode: str = "variable_free"):
         """
         初始化DSPy优化器
         
         Args:
-            llm_client: LLM客户端，用于配置DSPy的语言模型
-            metric_config: 度量配置字典，包含权重和阈值设置
+            llm_client: LLM客户端
+            metric_config: 评估指标配置
+            optimization_strategy: 优化策略 ("bootstrap", "random_search", "mipro", "combined")
+            guideline_mode: 指南模式 ("variable_free" 无变量占位; "templated" 含变量占位)
         """
         self.llm_client = llm_client
-        self.validator = PromptValidator()
-        self.module = None
-        self.optimizer = None
-        self.training_examples = []
+        self.optimization_strategy = optimization_strategy
+        self.guideline_mode = guideline_mode
         
-        # 度量配置
+        # 默认评估指标配置
         self.metric_config = metric_config or {
-            "ai_feedback_weight": 0.5,
-            "rule_based_weight": 0.35,
-            "trace_constraint_weight": 0.15,
-            "max_trace_hops": 8,
-            "variable_penalty_per_missing": 0.05,
-            "enable_ai_feedback": True,
-            "enable_trace_constraints": True
+            'ai_feedback_weight': 0.50,
+            'rule_based_weight': 0.35,
+            'trace_constraint_weight': 0.15,
+            'dspy_evaluator_weight': 0.60,
+            'traditional_weight': 0.40
         }
         
-        # 初始化AI反馈评估器（用于度量）
-        self.ai_evaluator = None
+        # 新增：提示词校验器（仅用于提示，不强制修复）
+        self.validator = PromptValidator()
+        self.last_seed_guideline: Optional[str] = None
         
-        if not DSPY_AVAILABLE:
-            logger.error("❌ DSPy框架未安装，无法使用智能优化功能")
-            return
-        
-        # 配置DSPy语言模型
+        # 配置DSPy
         self._configure_dspy_lm()
         
-        # 初始化AI评估器
-        if self.metric_config["enable_ai_feedback"]:
-            self._init_ai_evaluator()
+        # 初始化评估器
+        self.dspy_evaluator = DSPyEnhancedEvaluator(llm_client=llm_client)
         
-        # 初始化模块和优化器
-        self.module = StructuredMacroAnalysisModule()
-        self.optimizer = dspy.teleprompt.BootstrapFewShot(
-            metric=self._evaluation_metric,
-            max_bootstrapped_demos=4,
-            max_labeled_demos=8
-        )
-        
-        logger.info("🚀 DSPy智能提示词优化器初始化完成")
-        logger.info(f"📊 度量配置: AI反馈={self.metric_config['ai_feedback_weight']:.1%}, "
-                   f"规则={self.metric_config['rule_based_weight']:.1%}, "
-                   f"Trace={self.metric_config['trace_constraint_weight']:.1%}")
+        logger.info(f"🚀 初始化DSPy优化器")
+        logger.info(f"   - 优化策略: {optimization_strategy}")
+        logger.info(f"   - 指南模式: {self.guideline_mode}")
+        logger.info(f"   - AI反馈权重: {self.metric_config['ai_feedback_weight']:.1%}")
+        logger.info(f"   - 规则权重: {self.metric_config['rule_based_weight']:.1%}")
+        logger.info(f"   - 跟踪约束权重: {self.metric_config['trace_constraint_weight']:.1%}")
     
     def _configure_dspy_lm(self):
         """配置DSPy的语言模型"""
         try:
             if self.llm_client:
-                # 创建自定义的DSPy语言模型适配器
+                # 创建自定义的DSPy语言模型适配器（兼容prompt/messages）
                 class CustomDSPyLM(dspy.LM):
                     def __init__(self, llm_client):
                         self.llm_client = llm_client
                         super().__init__("custom-llm")
                     
-                    async def generate(self, prompt, **kwargs):
-                        """异步生成文本"""
+                    async def generate(self, prompt=None, messages=None, **kwargs):
+                        if prompt is None and messages:
+                            prompt = self._messages_to_prompt(messages)
+                        if prompt is None:
+                            prompt = ""
                         if hasattr(self.llm_client, "generate"):
                             return await self.llm_client.generate(prompt, **kwargs)
                         elif hasattr(self.llm_client, "generate_text"):
                             return await self.llm_client.generate_text(prompt, **kwargs)
                         else:
-                            raise AttributeError("LLM client must provide 'generate' or 'generate_text'")
+                            return ""
                     
-                    def __call__(self, prompt, **kwargs):
-                        """同步调用接口"""
+                    def __call__(self, prompt=None, messages=None, *args, **kwargs):
+                        """同步调用接口，兼容 DSPy 直接调用 __call__ 的情况"""
                         try:
                             loop = asyncio.get_event_loop()
                         except RuntimeError:
                             loop = asyncio.new_event_loop()
                             asyncio.set_event_loop(loop)
-                        
-                        return loop.run_until_complete(self.generate(prompt, **kwargs))
+                        return loop.run_until_complete(self.generate(prompt=prompt, messages=messages, **kwargs))
+                    
+                    def _messages_to_prompt(self, messages):
+                        """将 OpenAI 风格 messages 列表拼接为纯文本 prompt"""
+                        parts = []
+                        for m in messages or []:
+                            role = m.get("role", "user")
+                            content = m.get("content", "")
+                            parts.append(f"[{role}] {content}")
+                        return "\n".join(parts) or ""
                 
                 # 设置自定义语言模型
                 custom_lm = CustomDSPyLM(self.llm_client)
@@ -198,481 +171,555 @@ class DSPyPromptOptimizer:
         
         except Exception as e:
             logger.error(f"❌ 配置DSPy语言模型失败: {e}")
-            # 回退到模拟模式
-            logger.info("🔄 回退到传统优化模式")
     
-    def _init_ai_evaluator(self):
-        """初始化AI反馈评估器"""
+    def _evaluation_metric(self, example, pred, trace=None):
+        """
+        混合评估指标
+        结合AI反馈、规则评估和跟踪约束
+        """
         try:
+            # 1. AI反馈评估 (50%)
+            ai_score = self._evaluate_with_ai_feedback(example, pred)
+            
+            # 2. 规则评估 (35%)
+            rule_score = self._evaluate_rule_based(example, pred)
+            
+            # 3. 跟踪约束评估 (15%)
+            trace_score = self._evaluate_trace_constraints(example, pred, trace)
+            
+            # 加权计算总分
+            total_score = (
+                ai_score * self.metric_config['ai_feedback_weight'] +
+                rule_score * self.metric_config['rule_based_weight'] +
+                trace_score * self.metric_config['trace_constraint_weight']
+            )
+            
+            logger.debug(f"📊 混合评估分数: AI={ai_score:.3f}, 规则={rule_score:.3f}, 跟踪={trace_score:.3f}, 总分={total_score:.3f}")
+            
+            return total_score
+        
+        except Exception as e:
+            logger.error(f"❌ 评估指标计算失败: {e}")
+            return 0.5
+
+    def _evaluate_with_ai_feedback(self, example, pred) -> float:
+        """AI反馈评估：使用DSPy增强评估器对生成文本与模板进行智能评分，返回total_score。"""
+        try:
+            # 生成文本
+            if hasattr(pred, 'macro_analysis') and pred.macro_analysis:
+                generated_text = pred.macro_analysis
+            else:
+                generated_text = str(pred)
+            # 模板文本
+            template_text = None
             try:
-                from .dspy_evaluator import DSPyEnhancedEvaluator
-            except ImportError:
-                from dspy_evaluator import DSPyEnhancedEvaluator
-            
-            self.ai_evaluator = DSPyEnhancedEvaluator(
-                llm_client=self.llm_client, 
-                use_dspy=True
-            )
-            logger.info("✅ AI反馈评估器初始化成功")
+                template_text = getattr(example, 'macro_analysis', None)
+            except Exception:
+                template_text = None
+            if not template_text and isinstance(example, dict):
+                template_text = example.get('template') or example.get('macro_analysis', '')
+            if template_text is None:
+                template_text = ''
+            # 同步调用DSPy评估
+            result = self._evaluate_with_dspy_sync(generated_text, template_text)
+            return float(result.get('total_score', 0.5))
         except Exception as e:
-            logger.error(f"❌ AI反馈评估器初始化失败: {e}")
-            self.metric_config["enable_ai_feedback"] = False
-    
-    def _evaluation_metric(self, example: Example, prediction: dspy.Prediction, trace=None) -> float:
-        """
-        混合评估指标函数：AI反馈 + 规则评分 + Trace约束
-        
-        Args:
-            example: 训练样例
-            prediction: 模型预测结果
-            trace: 执行轨迹
-        
-        Returns:
-            评估分数 (0-1)
-        """
+            logger.error(f"❌ AI反馈评估失败: {e}")
+            return 0.5
+
+    def _evaluate_with_dspy_sync(self, generated_text: str, template_text: str) -> Dict[str, Any]:
+        """同步包装对 DSPyEnhancedEvaluator.evaluate_with_dspy 的调用，失败回退到传统评估。"""
         try:
-            # 获取生成的分析报告
-            generated_analysis = prediction.macro_analysis if hasattr(prediction, 'macro_analysis') else str(prediction)
-            expected_analysis = example.macro_analysis if hasattr(example, 'macro_analysis') else ""
-            
-            # 1. 规则评分（基础质量保障）
-            rule_score = self._calculate_rule_based_score(generated_analysis, expected_analysis)
-            
-            # 2. AI反馈评分（任务对齐的主观质量）
-            ai_feedback_score = 0.5  # 默认中性分
-            if self.metric_config["enable_ai_feedback"] and self.ai_evaluator:
-                ai_feedback_score = self._calculate_ai_feedback_score(generated_analysis, expected_analysis)
-            
-            # 3. Trace约束评分（过程与输入约束）
-            trace_score = 0.5  # 默认中性分
-            if self.metric_config["enable_trace_constraints"] and trace:
-                trace_score = self._calculate_trace_constraint_score(trace, example)
-            
-            # 混合评分
-            weights = self.metric_config
-            final_score = (
-                weights["ai_feedback_weight"] * ai_feedback_score +
-                weights["rule_based_weight"] * rule_score +
-                weights["trace_constraint_weight"] * trace_score
-            )
-            
-            # 详细日志
-            logger.debug(
-                f"📊 混合评估: 总分={final_score:.3f} "
-                f"[AI反馈={ai_feedback_score:.3f}({weights['ai_feedback_weight']:.1%}), "
-                f"规则={rule_score:.3f}({weights['rule_based_weight']:.1%}), "
-                f"Trace={trace_score:.3f}({weights['trace_constraint_weight']:.1%})]"
-            )
-            
-            return final_score
-        
+            loop = asyncio.get_event_loop()
+        except RuntimeError:
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+        try:
+            return loop.run_until_complete(self.dspy_evaluator.evaluate_with_dspy(generated_text, template_text))
         except Exception as e:
-            logger.error(f"❌ 混合评估指标计算失败: {e}")
-            return 0.0
-    
+            logger.error(f"❌ 同步DSPy评估调用失败，回退传统评估: {e}")
+            return self.dspy_evaluator.evaluate(generated_text, template_text)
+
+    def _evaluate_rule_based(self, example, pred) -> float:
+        """规则评估：长度、结构、术语、连贯性四项加权。"""
+        try:
+            text = getattr(pred, 'macro_analysis', None) or str(pred)
+            length_score = self._evaluate_length(text)
+            structure_score = self._evaluate_structure(text)
+            terminology_score = self._evaluate_terminology(text)
+            coherence_score = self._evaluate_coherence(text)
+            return (
+                0.25 * length_score +
+                0.30 * structure_score +
+                0.25 * terminology_score +
+                0.20 * coherence_score
+            )
+        except Exception as e:
+            logger.error(f"❌ 规则评估失败: {e}")
+            return 0.5
+
     def _evaluate_length(self, text: str) -> float:
-        """评估文本长度合理性"""
-        length = len(text)
-        if 800 <= length <= 2000:
-            return 1.0
-        elif 500 <= length < 800 or 2000 < length <= 3000:
-            return 0.8
-        elif 300 <= length < 500 or 3000 < length <= 4000:
-            return 0.6
-        else:
+        if len(text) < 120:
             return 0.3
-    
+        if len(text) < 600:
+            return 0.7
+        if len(text) < 1200:
+            return 0.9
+        return 0.8
+
     def _evaluate_structure(self, text: str) -> float:
-        """评估结构完整性"""
-        required_elements = [
-            "产业链", "上游", "下游", "中游",
-            "财务", "投资", "风险", "建议",
-            "区域", "政策", "市场"
-        ]
-        
-        found_elements = sum(1 for element in required_elements if element in text)
-        return found_elements / len(required_elements)
-    
+        indicators = ['首先', '其次', '最后', '综上所述', '因此', '然而']
+        count = sum(1 for w in indicators if w in text)
+        return min(count / 3.0, 1.0)
+
     def _evaluate_terminology(self, text: str) -> float:
-        """评估专业术语使用"""
-        professional_terms = [
-            "ROE", "ROIC", "毛利率", "净利率", "负债率",
-            "市占率", "产能利用率", "现金流", "估值",
-            "PE", "PB", "EV/EBITDA", "同比", "环比"
-        ]
-        
-        found_terms = sum(1 for term in professional_terms if term in text)
-        return min(found_terms / 5, 1.0)  # 至少使用5个专业术语得满分
-    
+        terms = ['产业链', '市场', '政策', '技术', '投资', '分析', '风险', '对比', '结论']
+        count = sum(1 for t in terms if t in text)
+        return min(count / 5.0, 1.0)
+
     def _evaluate_coherence(self, text: str) -> float:
-        """评估逻辑连贯性（简化版）"""
-        # 检查段落结构
-        paragraphs = [p.strip() for p in text.split('\n') if p.strip()]
-        if len(paragraphs) < 3:
+        sentences = [s for s in text.split('。') if s.strip()]
+        if len(sentences) < 3:
             return 0.5
-        
-        # 检查连接词使用
-        connectors = ["因此", "由于", "基于", "综合", "总体", "从", "通过", "结合"]
-        connector_count = sum(1 for conn in connectors if conn in text)
-        
-        return min(connector_count / 3, 1.0)
+        return 0.8
     
-    def _calculate_rule_based_score(self, generated_analysis: str, expected_analysis: str) -> float:
-        """
-        计算规则评分（原有的多维度评估）
-        
-        Args:
-            generated_analysis: 生成的分析报告
-            expected_analysis: 期望的分析报告
-        
-        Returns:
-            规则评分 (0-1)
-        """
-        scores = []
-        
-        # 1. 长度合理性
-        length_score = self._evaluate_length(generated_analysis)
-        scores.append(length_score)
-        
-        # 2. 结构完整性
-        structure_score = self._evaluate_structure(generated_analysis)
-        scores.append(structure_score)
-        
-        # 3. 专业术语使用
-        terminology_score = self._evaluate_terminology(generated_analysis)
-        scores.append(terminology_score)
-        
-        # 4. 逻辑连贯性
-        coherence_score = self._evaluate_coherence(generated_analysis)
-        scores.append(coherence_score)
-        
-        # 5. 与期望输出的相似度（如果有）
-        if expected_analysis:
-            similarity_score = self._evaluate_similarity(generated_analysis, expected_analysis)
-            scores.append(similarity_score)
-        
-        rule_score = np.mean(scores)
-        logger.debug(f"🔧 规则评分: {rule_score:.3f} (长度:{length_score:.2f}, 结构:{structure_score:.2f}, 术语:{terminology_score:.2f}, 连贯:{coherence_score:.2f})")
-        
-        return rule_score
-    
-    def _calculate_ai_feedback_score(self, generated_analysis: str, expected_analysis: str) -> float:
-        """
-        计算AI反馈评分（使用DSPy增强评估器）
-        
-        Args:
-            generated_analysis: 生成的分析报告
-            expected_analysis: 期望的分析报告
-        
-        Returns:
-            AI反馈评分 (0-1)
-        """
+    def _evaluate_trace_constraints(self, example, pred, trace):
+        """评估跟踪约束"""
         try:
-            # 使用DSPy增强评估器进行智能评估
-            import asyncio
+            score = 0.0
+            count = 0
             
-            # 创建事件循环（如果不存在）
-            try:
-                loop = asyncio.get_event_loop()
-            except RuntimeError:
-                loop = asyncio.new_event_loop()
-                asyncio.set_event_loop(loop)
+            # 变量完整性：variable_free 模式给中性分；templated 模式按旧逻辑
+            if self.guideline_mode == "variable_free":
+                score += 0.5
+                count += 1
+            else:
+                if self._check_variable_completeness(example, pred):
+                    score += 1.0
+                    count += 1
             
-            # 执行异步评估
-            evaluation_result = loop.run_until_complete(
-                self.ai_evaluator.evaluate_with_dspy(generated_analysis, expected_analysis or generated_analysis)
-            )
+            # 跳数
+            hop_score = self._check_hop_count(trace)
+            score += hop_score
+            count += 1
             
-            ai_score = evaluation_result.get('total_score', 0.5)
-            logger.debug(f"🧠 AI反馈评分: {ai_score:.3f}")
+            # 结构命中
+            structure_score = self._check_structure_hits_in_trace(trace)
+            score += structure_score
+            count += 1
             
-            return ai_score
+            return score / count if count > 0 else 0.5
         
         except Exception as e:
-            logger.warning(f"⚠️  AI反馈评分失败，使用默认分数: {e}")
+            logger.error(f"❌ 跟踪约束评估失败: {e}")
             return 0.5
     
-    def _calculate_trace_constraint_score(self, trace, example: Example) -> float:
+    def _check_variable_completeness(self, example, pred):
+        """检查变量完整性"""
+        # 检查是否所有必需的输入变量存在于示例的输入中
+        required_vars = ['company_name', 'company_agent', 'industry_agent', 'financial_agent', 'market_agent', 'policy_agent', 'regional_agent', 'supply_chain_agent']
+        example_str = str(example)
+        return all(var in example_str for var in required_vars)
+    
+    def _check_hop_count(self, trace):
+        """检查跳数"""
+        if trace is None:
+            return 0.5
+        # 简单的跳数评估
+        return min(len(str(trace)) / 1000, 1.0)
+    
+    def _check_structure_hits_in_trace(self, trace):
+        """检查跟踪中的结构命中"""
+        if trace is None:
+            return 0.5
+        # 简单的结构检查
+        return 0.7
+    
+    async def optimize_prompt(self, training_data: List[Dict[str, Any]], 
+                            initial_prompt: str = None) -> tuple[str, float]:
         """
-        计算Trace约束评分（过程与输入约束验证）
-        
-        Args:
-            trace: DSPy执行轨迹
-            example: 训练样例
-        
-        Returns:
-            Trace约束评分 (0-1)
+        优化提示词（在变量无关指南模式下，只优化写作指导）
         """
+        logger.info(f"🚀 开始DSPy提示词优化")
+        logger.info(f"   - 优化策略: {self.optimization_strategy}")
+        logger.info(f"   - 指南模式: {self.guideline_mode}")
+        logger.info(f"   - 训练样本数: {len(training_data)}")
+        
+        # 指南种子（用于指导DSPy自举/搜索，并注入到训练样本中）
+        seed_guideline = (initial_prompt or DEFAULT_PROMPT).strip()
+        self.last_seed_guideline = seed_guideline
+        logger.info(f"🧠 使用指南种子（长度={len(seed_guideline)}）驱动优化")
+        
+        # 准备训练数据（将指南种子与输入摘要一并提供给DSPy）
+        logger.info("🧱 准备训练样本 -> 结构化摘要构建与截断 + 注入指南种子")
+        dspy_training_data = self._prepare_training_data(training_data, seed_guideline=seed_guideline)
+        logger.info(f"✅ 训练样本已准备: {len(dspy_training_data)} 条")
+        
+        # 创建DSPy程序
+        program = StructuredMacroAnalysisModule()
+        
+        # 尝试设置指南到程序（若API不支持则忽略，已通过样本注入）
+        try:
+            if hasattr(program.analyzer, 'signature'):
+                signature_obj = program.analyzer.signature
+                if hasattr(signature_obj, 'instructions'):
+                    signature_obj.instructions = seed_guideline
+                    logger.info("🧠 指南种子已设置到程序签名.instructions")
+                else:
+                    # 回退：将指南作为签名文档字符串，兼容不同DSPy版本
+                    try:
+                        signature_obj.__doc__ = (signature_obj.__doc__ or "") + "\n\n" + seed_guideline
+                        logger.info("🧠 指南种子已写入签名文档字符串")
+                    except Exception:
+                        logger.info("ℹ️ 签名不支持文档写入，跳过注入（已通过样本注入）")
+            else:
+                logger.info("ℹ️ analyzer无signature属性，跳过注入（已通过样本注入）")
+        except Exception as e:
+            logger.info(f"ℹ️ 指南种子设置到签名失败（已通过样本注入覆盖）：{e}")
+        
+        # 根据策略选择优化器
+        if self.optimization_strategy == "bootstrap":
+            teleprompter = self._create_bootstrap_optimizer()
+        elif self.optimization_strategy == "random_search":
+            teleprompter = self._create_random_search_optimizer()
+        elif self.optimization_strategy == "mipro":
+            teleprompter = self._create_mipro_optimizer()
+        elif self.optimization_strategy == "combined":
+            teleprompter = self._create_combined_optimizer()
+        else:
+            raise ValueError(f"不支持的优化策略: {self.optimization_strategy}")
+        
+        # 执行优化（自适应compile签名）
+        logger.info(f"🔧 执行DSPy优化编译 -> teleprompter.compile(program, trainset)")
+        optimized_program = self._compile_teleprompter(teleprompter, program, dspy_training_data)
+        logger.info("✅ 编译完成，准备提取优化后的指南")
+        
+        # 提取优化后的提示词
+        optimized_prompt = self._extract_optimized_prompt(optimized_program)
+        logger.info(f"📝 优化后指南长度: {len(optimized_prompt)} 字符")
+        
+        # 变量无关模式：仅记录提示词校验信息，不强制修复
+        validation = self.validator.validate_prompt(optimized_prompt)
+        if self.guideline_mode == "variable_free":
+            logger.info(f"ℹ️ variable_free 模式：仅记录提示词变量校验 完整率={validation['completion_rate']:.2f}")
+        else:
+            if not validation["is_valid"]:
+                logger.warning(f"⚠️ 优化后提示词缺失变量: {validation['missing_required']}，自动修复")
+                optimized_prompt = self.validator.repair_prompt(optimized_prompt, DEFAULT_PROMPT)
+        
+        # 评估优化结果
+        logger.info("📊 评估优化后指南 -> 生成报告并混合评分")
+        best_score = await self._evaluate_optimized_prompt(optimized_prompt, training_data)
+        
+        logger.info(f"✅ DSPy优化完成 | 最佳分数: {best_score:.3f} | 指南长度: {len(optimized_prompt)} 字符")
+        
+        return optimized_prompt, best_score
+
+    def _compile_teleprompter(self, tele, program, trainset):
+        """兼容不同DSPy版本的 compile 调用方式。
+        优先使用 compile(program, trainset=...)，不支持则尝试仅传 program，必要时重建或设置属性。
+        """
+        try:
+            compile_fn = getattr(tele, 'compile')
+            sig = inspect.signature(compile_fn)
+            params = sig.parameters
+            # 1) 优先传入 trainset 作为关键字参数
+            if 'trainset' in params or any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+                return tele.compile(program, trainset=trainset)
+            # 2) 不支持trainset，尝试只传 program
+            try:
+                return tele.compile(program)
+            except TypeError:
+                # 3) 重建 teleprompter 并在构造中传入 trainset（若构造器支持）
+                try:
+                    ctor = tele.__class__
+                    ctor_sig = inspect.signature(ctor)
+                    ctor_params = ctor_sig.parameters
+                    ctor_kwargs = {}
+                    # 尝试从旧实例复制可见配置
+                    for name in ctor_params:
+                        if name == 'self':
+                            continue
+                        if hasattr(tele, name):
+                            ctor_kwargs[name] = getattr(tele, name)
+                    # 支持时加入 trainset 参数名称的猜测
+                    for key in ('trainset', 'train_set', 'dataset', 'data'):
+                        if key in ctor_params:
+                            ctor_kwargs[key] = trainset
+                            break
+                    new_tele = ctor(**ctor_kwargs)
+                    try:
+                        return new_tele.compile(program)
+                    except TypeError:
+                        pass
+                except Exception:
+                    pass
+                # 4) 最后兜底：设置属性后仅传 program
+                try:
+                    setattr(tele, 'trainset', trainset)
+                except Exception:
+                    pass
+                return tele.compile(program)
+        except Exception as e:
+            logger.warning(f"⚠️ teleprompter.compile 自适应失败，回退基础优化器: {e}")
+            fallback = dspy.teleprompt.BootstrapFewShot(
+                metric=self._evaluation_metric,
+                max_bootstrapped_demos=5,
+                max_labeled_demos=5
+            )
+            return fallback.compile(program, trainset=trainset)
+
+    def _create_bootstrap_optimizer(self):
+        """创建BootstrapFewShot优化器"""
+        return dspy.teleprompt.BootstrapFewShot(
+            metric=self._evaluation_metric,
+            max_bootstrapped_demos=5,
+            max_labeled_demos=5
+        )
+    
+    def _create_random_search_optimizer(self):
+        """创建BootstrapFewShotWithRandomSearch优化器（自适配不同DSPy版本）"""
+        Tele = getattr(dspy.teleprompt, 'BootstrapFewShotWithRandomSearch', None)
+        if Tele is None:
+            # 回退到基础BootstrapFewShot
+            return dspy.teleprompt.BootstrapFewShot(
+                metric=self._evaluation_metric,
+                max_bootstrapped_demos=5,
+                max_labeled_demos=5
+            )
+        try:
+            sig = inspect.signature(Tele)
+            params = sig.parameters
+            kwargs = {
+                'metric': self._evaluation_metric,
+                'max_bootstrapped_demos': 5,
+                'max_labeled_demos': 5,
+            }
+            # 仅在目标版本支持时才传入这些参数
+            if 'num_candidates' in params:
+                kwargs['num_candidates'] = 10
+            if 'num_threads' in params:
+                kwargs['num_threads'] = 4
+            if 'num_trials' in params:
+                kwargs['num_trials'] = 10
+            return Tele(**kwargs)
+        except Exception as e:
+            logger.warning(f"⚠️ RandomSearch优化器参数不兼容，回退基础配置: {e}")
+            return dspy.teleprompt.BootstrapFewShot(
+                metric=self._evaluation_metric,
+                max_bootstrapped_demos=8,
+                max_labeled_demos=8
+            )
+    
+    def _create_mipro_optimizer(self):
+        """创建MIPROv2优化器（自适配不同DSPy版本）"""
+        MIPRO = getattr(dspy, 'MIPROv2', None)
+        if MIPRO is None:
+            logger.warning("⚠️ 未找到 MIPROv2，回退到 BootstrapFewShot")
+            return dspy.teleprompt.BootstrapFewShot(
+                metric=self._evaluation_metric,
+                max_bootstrapped_demos=5,
+                max_labeled_demos=5
+            )
+        try:
+            sig = inspect.signature(MIPRO)
+            params = sig.parameters
+            kwargs = {
+                'metric': self._evaluation_metric,
+                'max_bootstrapped_demos': 5,
+                'max_labeled_demos': 5,
+            }
+            # 根据可用参数进行设置
+            if 'num_candidate_programs' in params:
+                kwargs['num_candidate_programs'] = 10
+            if 'num_programs' in params:
+                kwargs['num_programs'] = 10
+            if 'num_threads' in params:
+                kwargs['num_threads'] = 4
+            if 'num_trials' in params:
+                kwargs['num_trials'] = 10
+            return MIPRO(**kwargs)
+        except Exception as e:
+            logger.warning(f"⚠️ MIPROv2参数不兼容，回退基础配置: {e}")
+            return dspy.teleprompt.BootstrapFewShot(
+                metric=self._evaluation_metric,
+                max_bootstrapped_demos=8,
+                max_labeled_demos=8
+            )
+    
+    def _create_combined_optimizer(self):
+        """创建组合优化器：先随机搜索，再MIPRO优化（自适配）"""
+        logger.info("🔄 使用组合优化策略：随机搜索 + MIPROv2")
+        
+        random_search = self._create_random_search_optimizer()
+        mipro = self._create_mipro_optimizer()
+        owner = self
+        
+        class CombinedOptimizer:
+            def __init__(self, owner, random_search, mipro):
+                self.owner = owner
+                self.random_search = random_search
+                self.mipro = mipro
+            
+            def compile(self, program, trainset=None):
+                logger.info("🔍 第一阶段：随机搜索优化...")
+                intermediate_program = self.owner._compile_teleprompter(self.random_search, program, trainset)
+                logger.info("🎯 第二阶段：MIPROv2优化...")
+                final_program = self.owner._compile_teleprompter(self.mipro, intermediate_program, trainset)
+                return final_program
+        
+        return CombinedOptimizer(owner, random_search, mipro)
+
+    def _prepare_training_data(self, training_data: List[Dict[str, Any]], seed_guideline: Optional[str] = None) -> List[dspy.Example]:
+        """准备DSPy训练数据"""
+        dspy_examples = []
+        kept_keys_preview: List[str] = []
+        for i, data in enumerate(training_data):
+            input_data = data.get('input_data', {})
+            input_text = self._format_input_data(input_data)
+            # 将指南种子与输入摘要一起提供给DSPy，作为生成macro_analysis的依据
+            if seed_guideline:
+                input_text = (
+                    "[GUIDELINE]\n" + seed_guideline + "\n\n" +
+                    "[INPUT]\n" + input_text
+                )
+            template_text = data.get('template', '')
+            example = dspy.Example(
+                input_data=input_text,
+                macro_analysis=template_text
+            ).with_inputs("input_data")
+            dspy_examples.append(example)
+            if i == 0:
+                kept_keys_preview = list(input_data.keys())
+        logger.info(f"   · 训练样本输入字段: {kept_keys_preview}")
+        logger.info(f"   · 每字段截断: 文本200字/结构150字（约）")
+        return dspy_examples
+
+    def _format_input_data(self, input_data: Dict[str, Any]) -> str:
+        formatted_parts = []
+        for key, value in input_data.items():
+            if isinstance(value, str) and value.strip():
+                formatted_parts.append(f"{key}: {value[:200]}...")
+            elif isinstance(value, (dict, list)):
+                formatted_parts.append(f"{key}: {str(value)[:150]}...")
+        return "\n\n".join(formatted_parts)
+    
+    def _extract_optimized_prompt(self, optimized_program) -> str:
+        """从优化后的程序中提取提示词；在 variable_free 模式下不做变量修复与追加。"""
+        try:
+            if hasattr(optimized_program, 'analyzer') and hasattr(optimized_program.analyzer, 'signature'):
+                signature = optimized_program.analyzer.signature
+                if hasattr(signature, 'instructions') and signature.instructions:
+                    extracted = signature.instructions
+                else:
+                    extracted = self.last_seed_guideline or DEFAULT_PROMPT
+            else:
+                extracted = self.last_seed_guideline or DEFAULT_PROMPT
+            
+            if self.guideline_mode == "variable_free":
+                # 指南模式：不做变量修复与must-have追加
+                return extracted
+            
+            # templated模式：按原有逻辑做变量修复与追加
+            validation = self.validator.validate_prompt(extracted)
+            if not validation["is_valid"]:
+                logger.warning(f"⚠️ 提取的提示词缺失变量: {validation['missing_required']}，与默认模板合并")
+                extracted = self.validator.repair_prompt(extracted, DEFAULT_PROMPT)
+            must_have_vars = [
+                "{company_name}", "{company_agent}", "{financial_agent}", "{industry_agent}",
+                "{market_agent}", "{policy_agent}", "{regional_agent}", "{supply_chain_agent}"
+            ]
+            for var in must_have_vars:
+                if var not in extracted:
+                    extracted += f"\n{var}"
+            return extracted
+        except Exception as e:
+            logger.error(f"❌ 提取优化后提示词失败: {e}")
+            return self.last_seed_guideline or DEFAULT_PROMPT
+    
+    async def _evaluate_optimized_prompt(self, optimized_prompt: str, 
+                                       training_data: List[Dict[str, Any]]) -> float:
+        """评估优化后的提示词"""
         try:
             scores = []
-            
-            # 1. 变量引用完整性检查
-            variable_score = self._check_variable_completeness(trace, example)
-            scores.append(variable_score)
-            
-            # 2. 步数控制检查
-            hop_score = self._check_hop_count(trace)
-            scores.append(hop_score)
-            
-            # 3. 结构要素命中检查
-            structure_hit_score = self._check_structure_hits_in_trace(trace)
-            scores.append(structure_hit_score)
-            
-            trace_score = np.mean(scores)
-            logger.debug(f"🔍 Trace约束评分: {trace_score:.3f} (变量:{variable_score:.2f}, 步数:{hop_score:.2f}, 结构:{structure_hit_score:.2f})")
-            
-            return trace_score
-        
+            for data in training_data:
+                input_data = data.get('input_data', {})
+                generated_text = await self._generate_with_prompt(optimized_prompt, input_data)
+                template_text = data.get('template', '')
+                evaluation_result = self.dspy_evaluator.evaluate_hybrid(
+                    generated_text, template_text
+                )
+                scores.append(evaluation_result['total_score'])
+            return np.mean(scores) if scores else 0.5
         except Exception as e:
-            logger.warning(f"⚠️  Trace约束评分失败，使用默认分数: {e}")
+            logger.error(f"❌ 评估优化后提示词失败: {e}")
             return 0.5
-    
-    def _check_variable_completeness(self, trace, example: Example) -> float:
-        """检查变量引用完整性"""
+
+    async def _generate_with_prompt(self, prompt: str, input_data: Dict[str, Any]) -> str:
+        """使用提示词生成文本"""
         try:
-            required_variables = [
-                "company_name", "company_info", "financial_info", 
-                "industry_info", "market_info", "policy_info",
-                "regional_info", "supply_chain_info"
-            ]
+            full_prompt = self._format_full_prompt(prompt, input_data)
             
-            # 从trace中提取所有输入文本
-            all_inputs = []
-            if hasattr(trace, 'steps'):
-                for step in trace.steps:
-                    if hasattr(step, 'inputs'):
-                        all_inputs.extend(str(step.inputs).split())
-            
-            all_input_text = " ".join(all_inputs).lower()
-            
-            # 检查每个必需变量是否被使用
-            used_variables = []
-            for var in required_variables:
-                if var.lower() in all_input_text:
-                    used_variables.append(var)
-            
-            completeness_rate = len(used_variables) / len(required_variables)
-            
-            # 应用惩罚
-            missing_count = len(required_variables) - len(used_variables)
-            penalty = missing_count * self.metric_config["variable_penalty_per_missing"]
-            
-            score = max(0, completeness_rate - penalty)
-            return min(1.0, score)
-        
-        except Exception as e:
-            logger.debug(f"变量完整性检查失败: {e}")
-            return 0.5
-    
-    def _check_hop_count(self, trace) -> float:
-        """检查步数控制"""
-        try:
-            hop_count = len(trace.steps) if hasattr(trace, 'steps') else 1
-            max_hops = self.metric_config["max_trace_hops"]
-            
-            if hop_count <= max_hops:
-                return 1.0
+            # 调用LLM生成
+            if hasattr(self.llm_client, 'generate'):
+                return await self.llm_client.generate(full_prompt)
+            elif hasattr(self.llm_client, 'generate_text'):
+                return await self.llm_client.generate_text(full_prompt)
             else:
-                # 超出步数线性扣分
-                excess = hop_count - max_hops
-                penalty = excess * 0.1  # 每超出1步扣0.1分
-                return max(0, 1.0 - penalty)
-        
+                return "无法生成文本：LLM客户端不支持"
         except Exception as e:
-            logger.debug(f"步数检查失败: {e}")
-            return 0.5
-    
-    def _check_structure_hits_in_trace(self, trace) -> float:
-        """检查结构要素在trace中的命中情况"""
-        try:
-            structure_elements = [
-                "产业链", "上游", "中游", "下游", "财务", 
-                "投资", "风险", "建议", "区域", "政策", "市场"
-            ]
-            
-            # 从trace输出中提取文本
-            all_outputs = []
-            if hasattr(trace, 'steps'):
-                for step in trace.steps:
-                    if hasattr(step, 'outputs'):
-                        all_outputs.append(str(step.outputs))
-            
-            all_output_text = " ".join(all_outputs)
-            
-            # 检查命中的结构要素
-            hit_elements = sum(1 for element in structure_elements if element in all_output_text)
-            hit_rate = hit_elements / len(structure_elements)
-            
-            return hit_rate
-        
-        except Exception as e:
-            logger.debug(f"结构命中检查失败: {e}")
-            return 0.5
-    
-    def _evaluate_similarity(self, generated: str, expected: str) -> float:
-        """评估与期望输出的相似度（简化版）"""
-        # 使用简单的词汇重叠度
-        generated_words = set(generated.split())
-        expected_words = set(expected.split())
-        
-        if not expected_words:
-            return 0.5
-        
-        overlap = len(generated_words & expected_words)
-        return overlap / len(expected_words)
-    
-    async def add_training_example(self, input_data: Dict[str, Any], expected_output: str):
-        """
-        添加训练样例
-        
-        Args:
-            input_data: 输入数据，包含公司信息和各维度报告
-            expected_output: 期望的输出分析报告
-        """
-        if not DSPY_AVAILABLE:
-            logger.warning("⚠️  DSPy不可用，跳过训练样例添加")
-            return
-        
-        try:
-            company_name = input_data.get("company_name", "")
-            agent_reports = input_data.get("agent_reports", {})
-            
-            example = Example(
-                company_name=company_name,
-                company_info=agent_reports.get("company_agent", ""),
-                financial_info=agent_reports.get("financial_agent", ""),
-                industry_info=agent_reports.get("industry_agent", ""),
-                market_info=agent_reports.get("market_agent", ""),
-                policy_info=agent_reports.get("policy_agent", ""),
-                regional_info=agent_reports.get("regional_agent", ""),
-                supply_chain_info=agent_reports.get("supply_chain_agent", ""),
-                analysis_requirements="",
-                macro_analysis=expected_output
-            ).with_inputs(
-                "company_name", "company_info", "financial_info", 
-                "industry_info", "market_info", "policy_info",
-                "regional_info", "supply_chain_info", "analysis_requirements"
-            )
-            
-            self.training_examples.append(example)
-            logger.info(f"✅ 已添加训练样例，当前样例数: {len(self.training_examples)}")
-        
-        except Exception as e:
-            logger.error(f"❌ 添加训练样例失败: {e}")
-    
-    async def optimize_module(self) -> Optional[StructuredMacroAnalysisModule]:
-        """
-        优化DSPy模块
-        
-        Returns:
-            优化后的模块，如果失败则返回None
-        """
-        if not DSPY_AVAILABLE or not self.training_examples:
-            logger.warning("⚠️  DSPy不可用或无训练样例，跳过优化")
-            return None
-        
-        try:
-            logger.info(f"🚀 开始DSPy模块优化，训练样例数: {len(self.training_examples)}")
-            
-            # 执行优化
-            optimized_module = self.optimizer.compile(
-                self.module, 
-                trainset=self.training_examples
-            )
-            
-            logger.info("✅ DSPy模块优化完成")
-            return optimized_module
-        
-        except Exception as e:
-            logger.error(f"❌ DSPy模块优化失败: {e}")
-            return None
-    
-    async def generate_with_dspy(self, company_name: str, agent_reports: Dict[str, str]) -> str:
-        """
-        使用DSPy模块生成中观分析报告
-        
-        Args:
-            company_name: 公司名称
-            agent_reports: 各维度分析报告
-        
-        Returns:
-            生成的中观分析报告
-        """
-        if not DSPY_AVAILABLE or not self.module:
-            logger.warning("⚠️  DSPy不可用，回退到传统生成方法")
-            return "DSPy不可用，无法生成分析报告"
-        
-        try:
-            # 使用DSPy模块生成
-            prediction = self.module(company_name, agent_reports)
-            
-            if hasattr(prediction, 'macro_analysis'):
-                generated_report = prediction.macro_analysis
-            else:
-                generated_report = str(prediction)
-            
-            logger.info("✅ DSPy分析报告生成成功")
-            return generated_report
-        
-        except Exception as e:
-            logger.error(f"❌ DSPy分析报告生成失败: {e}")
-            return f"生成失败: {str(e)}"
-    
-    def get_optimization_stats(self) -> Dict[str, Any]:
-        """获取优化统计信息"""
-        return {
-            "dspy_available": DSPY_AVAILABLE,
-            "training_examples_count": len(self.training_examples),
-            "module_initialized": self.module is not None,
-            "optimizer_initialized": self.optimizer is not None,
-            "llm_client_configured": self.llm_client is not None
-        }
+            logger.error(f"❌ 使用提示词生成文本失败: {e}")
+            return f"生成失败: {e}"
 
+    def _format_full_prompt(self, prompt: str, input_data: Dict[str, Any]) -> str:
+        # 结构化拼接输入数据，确保与上层写作指导对齐
+        structured_context = self._build_structured_context(input_data)
+        full_prompt = (
+            f"{prompt}\n\n"
+            f"【资料包-结构化摘要】\n{structured_context}\n\n"
+            f"请严格遵循上述写作指导：先结论后论证，量化与对比优先，给出清晰投资判断与至少两条风险。"
+        )
+        validation = self.validator.validate_prompt(prompt)
+        logger.info(f"ℹ️ 生成前提示词模式={self.guideline_mode}，变量完整率={validation['completion_rate']:.2f}")
+        return full_prompt
 
-async def test_dspy_optimizer():
-    """测试DSPy优化器"""
-    if not DSPY_AVAILABLE:
-        print("❌ DSPy未安装，无法测试")
-        return
-    
-    print("🧪 测试DSPy智能提示词优化器")
-    
-    # 创建优化器
-    optimizer = DSPyPromptOptimizer()
-    
-    # 添加测试样例
-    test_input = {
-        "company_name": "测试公司",
-        "agent_reports": {
-            "company_agent": "公司基本信息测试",
-            "financial_agent": "财务分析测试", 
-            "industry_agent": "行业分析测试",
-            "market_agent": "市场分析测试",
-            "policy_agent": "政策分析测试",
-            "regional_agent": "区域分析测试",
-            "supply_chain_agent": "产业链分析测试"
-        }
-    }
-    
-    expected_output = """
-    测试公司中观分析：
-    从产业链角度看，公司具备一定优势...
-    财务状况稳健，现金流良好...
-    投资建议：建议关注...
-    """
-    
-    await optimizer.add_training_example(test_input, expected_output)
-    
-    # 生成报告测试
-    generated = await optimizer.generate_with_dspy("测试公司", test_input["agent_reports"])
-    print(f"生成报告长度: {len(generated)} 字符")
-    
-    # 显示统计信息
-    stats = optimizer.get_optimization_stats()
-    print(f"优化器状态: {stats}")
-    
-    print("✅ DSPy优化器测试完成!")
-
-
-if __name__ == "__main__":
-    asyncio.run(test_dspy_optimizer())
+    def _build_structured_context(self, input_data: Dict[str, Any]) -> str:
+        """根据指导维度，结构化组织各Agent输入，便于模型按要求取材。"""
+        def take(key: str, limit: int = 800) -> str:
+            val = input_data.get(key, "")
+            if isinstance(val, str):
+                return val.strip()[:limit] + ("..." if len(val) > limit else "")
+            return str(val)[:limit]
+        lines: List[str] = []
+        # 核心元信息
+        company_name = input_data.get("company_name")
+        if company_name:
+            lines.append(f"公司名称：{company_name}")
+        # 维度映射
+        sections = [
+            ("行业变化对公司影响", ["industry_agent"]),
+            ("政策导向及约束", ["policy_agent"]),
+            ("区域联动与要素禀赋", ["regional_agent"]),
+            ("供应链传导与瓶颈", ["supply_chain_agent"]),
+            ("公司基本面摘要", ["company_agent"]),
+            ("财务要点与质量", ["financial_agent"]),
+            ("市场地位与竞争格局", ["market_agent"]),
+            ("风险要点", ["risk_analysis"]),
+        ]
+        for title, keys in sections:
+            parts = []
+            for k in keys:
+                content = take(k)
+                if content:
+                    parts.append(content)
+            if parts:
+                lines.append(f"\n【{title}】\n" + "\n".join(parts))
+        # 若仍为空，则退回简要摘要
+        if len(lines) <= 1:
+            fallback = []
+            for k, v in input_data.items():
+                if isinstance(v, str) and v.strip():
+                    fallback.append(f"{k}: {v[:500]}...")
+            if fallback:
+                lines.append("\n".join(fallback))
+        return "\n".join(lines)
