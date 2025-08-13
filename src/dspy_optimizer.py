@@ -144,13 +144,34 @@ class DSPyPromptOptimizer:
                             return ""
                     
                     def __call__(self, prompt=None, messages=None, *args, **kwargs):
-                        """同步调用接口，兼容 DSPy 直接调用 __call__ 的情况"""
-                        try:
-                            loop = asyncio.get_event_loop()
-                        except RuntimeError:
-                            loop = asyncio.new_event_loop()
-                            asyncio.set_event_loop(loop)
-                        return loop.run_until_complete(self.generate(prompt=prompt, messages=messages, **kwargs))
+                        """同步调用接口：在独立后台线程与事件循环中执行，避免已运行事件循环冲突"""
+                        import threading
+                        import asyncio as _asyncio
+                        result_holder = {'result': None}
+                        error_holder = {'error': None}
+
+                        def _worker():
+                            try:
+                                loop = _asyncio.new_event_loop()
+                                _asyncio.set_event_loop(loop)
+                                async def _task():
+                                    return await self.generate(prompt=prompt, messages=messages, **kwargs)
+                                res = loop.run_until_complete(_task())
+                                result_holder['result'] = res
+                            except Exception as _e:
+                                error_holder['error'] = _e
+                            finally:
+                                try:
+                                    loop.close()
+                                except Exception:
+                                    pass
+
+                        t = threading.Thread(target=_worker, daemon=True)
+                        t.start()
+                        t.join()
+                        if error_holder['error'] is not None:
+                            raise error_holder['error']
+                        return result_holder['result']
                     
                     def _messages_to_prompt(self, messages):
                         """将 OpenAI 风格 messages 列表拼接为纯文本 prompt"""

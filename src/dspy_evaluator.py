@@ -75,6 +75,20 @@ class IntelligentQualityAssessment(dspy.Module):
         - 识别具体的优势和不足
         - 提供可操作的改进建议
         - 给出各维度的具体分数（保留2位小数）
+        
+        输出格式（务必严格遵守）：
+        - 仅输出一个严格有效的 JSON 对象，不要使用 Markdown 代码块、不要添加任何额外文本
+        - JSON 字段顺序与名称必须为：reasoning, quality_scores, improvement_suggestions, overall_assessment
+        - quality_scores 必须是一个对象，包含以下7个键，取值范围为[0,1]：
+          systemic_thinking, multi_dimensional_integration, investment_insight, cross_industry_perspective, structure_completeness, risk_coverage, template_similarity
+        - improvement_suggestions 为字符串数组
+        - 示例（请勿输出省略号，请输出真实分数）：
+          {"reasoning": "...", "quality_scores": {"systemic_thinking": 0.80, "multi_dimensional_integration": 0.75, "investment_insight": 0.72, "cross_industry_perspective": 0.70, "structure_completeness": 0.68, "risk_coverage": 0.66, "template_similarity": 0.90}, "improvement_suggestions": ["..."], "overall_assessment": "..."}
+
+        【长度与格式约束】
+        仅输出一个严格 JSON 对象；不得出现 Markdown 代码块或额外文字
+        让评估输出不要用围栏：在评估提示里明确“仅输出一个 JSON 对象，禁止使用 ``` … ```，输出必须从 { 开始到 } 结束，且为单行”。
+        - reasoning 最多 200 字；其余字段合计不超过 800 字；如可能超长，需主动压缩为要点。
         """
         
         return self.assess_quality(
@@ -143,13 +157,192 @@ class DSPyEnhancedEvaluator(MacroAnalysisEvaluator):
                         return ""
                 
                 def __call__(self, prompt=None, messages=None, *args, **kwargs):
-                    import asyncio
+                    # 始终在独立后台线程与事件循环中运行，避免 "This event loop is already running"
+                    import threading
+                    import asyncio as _asyncio
+                    import json as _json
+                    result_holder = {'result': None}
+                    error_holder = {'error': None}
+
+                    def _worker():
+                        try:
+                            loop = _asyncio.new_event_loop()
+                            _asyncio.set_event_loop(loop)
+                            async def _task():
+                                return await self.generate(prompt=prompt, messages=messages, **kwargs)
+                            res = loop.run_until_complete(_task())
+                            # 返回原始LM输出，便于排查解析问题
+                            result_holder['result'] = res
+                        except Exception as _e:
+                            error_holder['error'] = _e
+                        finally:
+                            try:
+                                loop.close()
+                            except Exception:
+                                pass
+
+                    t = threading.Thread(target=_worker, daemon=True)
+                    t.start()
+                    t.join()
+                    if error_holder['error'] is not None:
+                        raise error_holder['error']
+                    return result_holder['result']
+                
+                # --- 输出净化管道：将原始LM输出转换为严格JSON ---
+                def _sanitize_to_strict_json(self, raw_output):
+                    import re as _re
+                    import json as _json
                     try:
-                        loop = asyncio.get_event_loop()
-                    except RuntimeError:
-                        loop = asyncio.new_event_loop()
-                        asyncio.set_event_loop(loop)
-                    return loop.run_until_complete(self.generate(prompt=prompt, messages=messages, **kwargs))
+                        import json5 as _json5
+                    except Exception:
+                        _json5 = None
+
+                    # 1) 统一为字符串
+                    if isinstance(raw_output, (dict, list)):
+                        data = raw_output
+                    else:
+                        text = str(raw_output or "").strip()
+                        # 去除```json ... ```围栏，保留内部
+                        fence_match = _re.search(r"```(?:json)?\s*([\s\S]*?)```", text, _re.IGNORECASE)
+                        if fence_match:
+                            text = fence_match.group(1).strip()
+
+                        # 提取最大平衡JSON片段
+                        json_str = self._extract_largest_balanced_json(text)
+                        if not json_str:
+                            # 无法提取，直接报错
+                            raise ValueError("LM输出中未找到有效的JSON片段")
+
+                        # 宽松解析：先json，失败再json5
+                        try:
+                            data = _json.loads(json_str)
+                        except Exception:
+                            if _json5 is not None:
+                                try:
+                                    data = _json5.loads(json_str)
+                                except Exception as _e:
+                                    raise ValueError(f"LM输出JSON解析失败(json5)：{_e}")
+                            else:
+                                # 常见非法值替换后再试
+                                cleaned = json_str
+                                cleaned = cleaned.replace("NaN", "null").replace("Infinity", "null").replace("-Infinity", "null")
+                                try:
+                                    data = _json.loads(cleaned)
+                                except Exception as _e:
+                                    raise ValueError(f"LM输出JSON解析失败：{_e}")
+
+                    # 2) 纠正与补全字段
+                    payload = self._normalize_payload(data)
+                    return _json.dumps(payload, ensure_ascii=False)
+
+                def _extract_largest_balanced_json(self, text: str) -> str:
+                    in_str = False
+                    escape = False
+                    brace = 0
+                    start = -1
+                    best = ""
+                    for i, ch in enumerate(text):
+                        if in_str:
+                            if escape:
+                                escape = False
+                            elif ch == "\\":
+                                escape = True
+                            elif ch in ('"', "'"):
+                                in_str = False
+                            continue
+                        else:
+                            if ch in ('"', "'"):
+                                in_str = True
+                                continue
+                            if ch == '{':
+                                if brace == 0:
+                                    start = i
+                                brace += 1
+                            elif ch == '}':
+                                if brace > 0:
+                                    brace -= 1
+                                    if brace == 0 and start >= 0:
+                                        candidate = text[start:i+1]
+                                        if len(candidate) > len(best):
+                                            best = candidate
+                                        start = -1
+                    return best.strip()
+
+                def _build_default_payload(self, raw_text: str) -> dict:
+                    brief = (raw_text or "").strip()
+                    if len(brief) > 200:
+                        brief = brief[:200]
+                    return {
+                        "reasoning": brief or "格式不合规，已使用默认评分。",
+                        "quality_scores": {
+                            "systemic_thinking": 0.5,
+                            "multi_dimensional_integration": 0.5,
+                            "investment_insight": 0.5,
+                            "cross_industry_perspective": 0.5,
+                            "structure_completeness": 0.5,
+                            "risk_coverage": 0.5,
+                            "template_similarity": 0.5
+                        },
+                        "improvement_suggestions": [],
+                        "overall_assessment": ""
+                    }
+
+                def _normalize_payload(self, data: Any) -> dict:
+                    import math as _math
+                    def _to_float01(v):
+                        try:
+                            if isinstance(v, str):
+                                s = v.strip()
+                                if s.endswith('%'):
+                                    val = float(s[:-1]) / 100.0
+                                else:
+                                    val = float(s)
+                            else:
+                                val = float(v)
+                            if _math.isnan(val) or _math.isinf(val):
+                                return 0.5
+                            return max(0.0, min(1.0, val))
+                        except Exception:
+                            return 0.5
+
+                    reasoning = ""
+                    suggestions = []
+                    assessment = ""
+                    scores = {}
+
+                    if isinstance(data, dict):
+                        reasoning = str(data.get("reasoning", "") or "")
+                        assessment = str(data.get("overall_assessment", "") or "")
+                        raw_sugg = data.get("improvement_suggestions", [])
+                        if isinstance(raw_sugg, list):
+                            suggestions = [str(x) for x in raw_sugg if str(x).strip()]
+                        elif isinstance(raw_sugg, str):
+                            suggestions = [s.strip() for s in raw_sugg.split('\n') if s.strip()]
+                        raw_scores = data.get("quality_scores", {})
+                        if isinstance(raw_scores, dict):
+                            scores = raw_scores
+
+                    # 补全七项分数并裁剪
+                    keys = [
+                        "systemic_thinking",
+                        "multi_dimensional_integration",
+                        "investment_insight",
+                        "cross_industry_perspective",
+                        "structure_completeness",
+                        "risk_coverage",
+                        "template_similarity",
+                    ]
+                    norm_scores = {}
+                    for k in keys:
+                        norm_scores[k] = _to_float01(scores.get(k, 0.5))
+                   
+                    # 不施加长度约束，直接返回
+                    return {
+                        "reasoning": reasoning,
+                        "quality_scores": norm_scores,
+                        "improvement_suggestions": suggestions,
+                        "overall_assessment": assessment,
+                    }
                 
                 def _messages_to_prompt(self, messages):
                     parts = []
@@ -182,9 +375,8 @@ class DSPyEnhancedEvaluator(MacroAnalysisEvaluator):
             
             # 执行DSPy评估
             prediction = self.dspy_module(generated_report, template_report)
-            
-            # 解析评估结果
-            result = self._parse_dspy_evaluation(prediction)
+            # 解析评估结果（引入更苛刻的模板相似度后处理）
+            result = self._parse_dspy_evaluation(prediction, generated_report, template_report)
             
             logger.info(f"✅ DSPy智能评估完成，总分: {result.get('total_score', 0):.3f}")
             
@@ -235,10 +427,10 @@ class DSPyEnhancedEvaluator(MacroAnalysisEvaluator):
             return result_holder.get('result', self.evaluate(generated_report, template_report))
 
         except Exception as e:
-            logger.error(f"❌ DSPy智能评估失败: {e}")
+            logger.error(f"❌ 同步版本的DSPy智能评估失败: {e}")
             return self.evaluate(generated_report, template_report)
     
-    def _parse_dspy_evaluation(self, prediction: dspy.Prediction) -> Dict[str, Any]:
+    def _parse_dspy_evaluation(self, prediction: dspy.Prediction, generated_report: str, template_report: str) -> Dict[str, Any]:
         """
         解析DSPy评估结果
         
@@ -285,15 +477,24 @@ class DSPyEnhancedEvaluator(MacroAnalysisEvaluator):
                 if isinstance(value, (int, float)) and 0 <= value <= 1:
                     final_scores[key] = float(value)
             
+            # 使用更苛刻的模板相似度：与LM给分取更低者，确保严格
+            try:
+                strict_ts = self.evaluate_template_similarity(generated_report, template_report)
+                lm_ts = final_scores.get('template_similarity', strict_ts)
+                final_scores['template_similarity'] = min(lm_ts, strict_ts)
+            except Exception:
+                # 如果严格相似度计算失败，保留LM分数
+                pass
+            
             # 计算总分
             weights = {
-                'systemic_thinking': 0.20,
-                'multi_dimensional_integration': 0.18,
-                'investment_insight': 0.18,
-                'cross_industry_perspective': 0.15,
-                'structure_completeness': 0.12,
-                'risk_coverage': 0.10,
-                'template_similarity': 0.07
+                'systemic_thinking': 0.10,
+                'multi_dimensional_integration': 0.08,
+                'investment_insight': 0.08,
+                'cross_industry_perspective': 0.06,
+                'structure_completeness': 0.04,
+                'risk_coverage': 0.04,
+                'template_similarity': 0.60
             }
             
             total_score = sum(final_scores[key] * weights[key] for key in weights)
@@ -412,13 +613,13 @@ class DSPyEnhancedEvaluator(MacroAnalysisEvaluator):
             
             # 重新计算总分
             weights = {
-                'systemic_thinking': 0.20,
-                'multi_dimensional_integration': 0.18,
-                'investment_insight': 0.18,
-                'cross_industry_perspective': 0.15,
-                'structure_completeness': 0.12,
-                'risk_coverage': 0.10,
-                'template_similarity': 0.07
+                'systemic_thinking': 0.10,
+                'multi_dimensional_integration': 0.08,
+                'investment_insight': 0.08,
+                'cross_industry_perspective': 0.06,
+                'structure_completeness': 0.04,
+                'risk_coverage': 0.04,
+                'template_similarity': 0.60
             }
             
             total_score = sum(hybrid_scores[key] * weights[key] for key in weights if key in hybrid_scores)

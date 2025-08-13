@@ -33,13 +33,13 @@ class MacroAnalysisEvaluator:
             'template_similarity': self.evaluate_template_similarity,
         }
         self.weights = {
-            'systemic_thinking': 0.2,
-            'multi_dimensional_integration': 0.2,
-            'investment_insight': 0.15,
-            'cross_industry_perspective': 0.10,
-            'structure_completeness': 0.15,
-            'risk_coverage': 0.10,
-            'template_similarity': 0.10,
+            'systemic_thinking': 0.10,
+            'multi_dimensional_integration': 0.08,
+            'investment_insight': 0.08,
+            'cross_industry_perspective': 0.06,
+            'structure_completeness': 0.04,
+            'risk_coverage': 0.04,
+            'template_similarity': 0.60,
         }
 
     def evaluate(self, generated_report: str, template_report: str) -> Dict[str, float]:
@@ -181,11 +181,48 @@ class MacroAnalysisEvaluator:
         covered = sum(1 for k in risk_keywords if k in generated)
         return covered / len(risk_keywords)
 
+    def _char_ngrams(self, text: str, n: int = 2) -> set:
+        """生成字符n-gram集合（去空白），用于更苛刻的词形相似度衡量"""
+        chars = [c for c in (text or '') if not c.isspace()]
+        if len(chars) < n:
+            return set()
+        return {''.join(chars[i:i + n]) for i in range(len(chars) - n + 1)}
+
+    def _jaccard(self, a: set, b: set) -> float:
+        """Jaccard 相似度"""
+        if not a and not b:
+            return 1.0
+        if not a or not b:
+            return 0.0
+        inter = len(a & b)
+        union = len(a | b)
+        return inter / union if union else 0.0
+
     def evaluate_template_similarity(self, generated: str, template: str) -> float:
-        """整篇文本的嵌入相似度"""
-        gen_emb = self.model.encode([generated], normalize_embeddings=True)
-        temp_emb = self.model.encode([template], normalize_embeddings=True)
-        sim = cosine_similarity(gen_emb, temp_emb)[0][0]
-        # 归一化到[0,1]（cosine本身就在[-1,1]，这里简单截断）
-        return max(0.0, min(1.0, float(sim)))
+        """更苛刻的模板相似度：语义相似×结构/长度一致性×字形相似"""
+        # 1) 语义相似（SentenceTransformer 余弦），并进行阈值重映射以收紧分布
+        gen_emb = self.model.encode([generated or ''], normalize_embeddings=True)
+        temp_emb = self.model.encode([template or ''], normalize_embeddings=True)
+        cosine_sim = float(cosine_similarity(gen_emb, temp_emb)[0][0])
+        strict_cosine = max(0.0, min(1.0, (cosine_sim - 0.6) / 0.4))  # 0.6以下视为0分，1.0对应1分
+
+        # 2) 字符n-gram Jaccard（强化措辞/用词一致性约束）
+        jaccard = self._jaccard(self._char_ngrams(generated, 2), self._char_ngrams(template, 2))
+
+        # 3) 结构与长度一致性惩罚
+        # 结构：复用结构完整性评估作为生成文本结构覆盖率；以模板结构覆盖作为基线
+        gen_struct = self.evaluate_structure_completeness(generated, template)
+        temp_struct = self.evaluate_structure_completeness(template, template)
+        base_struct = max(temp_struct, 1e-6)
+        structure_penalty = max(0.5, min(1.0, gen_struct / base_struct))
+        # 长度：偏离越大惩罚越重（上下20%基本不罚，超过则线性降至0.5下限）
+        lg = max(len(generated or ''), 1)
+        lt = max(len(template or ''), 1)
+        length_ratio = lg / lt
+        length_penalty = max(0.5, 1.0 - 0.8 * abs(length_ratio - 1.0))
+
+        # 4) 综合：语义为主，字形为辅，再乘以一致性惩罚，最后裁剪到[0,1]
+        combined = 0.7 * strict_cosine + 0.3 * jaccard
+        final_score = combined * min(structure_penalty, length_penalty)
+        return max(0.0, min(1.0, float(final_score)))
  

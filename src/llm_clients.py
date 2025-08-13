@@ -49,6 +49,23 @@ def _log_prompt_preview(provider: str, prompt: str, *, phase: str = "提示词�
         logger.debug(f"⚠️ 记录提示词预览失败: {e}")
 
 
+def _strip_code_fences(text: str) -> str:
+    """移除以Markdown代码围栏包裹的内容，提取内部文本。"""
+    try:
+        import re as _re
+        # 完整包裹形式：```json ... ``` 或 ``` ... ```
+        m = _re.match(r"^\s*```(?:json)?\s*([\s\S]*?)\s*```\s*$", text, _re.IGNORECASE)
+        if m:
+            return m.group(1).strip()
+        # 文本中任意位置的围栏块
+        m2 = _re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", text, _re.IGNORECASE)
+        if m2:
+            return m2.group(1).strip()
+        return text
+    except Exception:
+        return text
+
+
 class DeepSeekClient(BaseLLMClient):
     """DeepSeek API客户端"""
     
@@ -89,8 +106,8 @@ class DeepSeekClient(BaseLLMClient):
             "messages": [
                 {"role": "user", "content": prompt}
             ],
-            "max_tokens": kwargs.get("max_tokens", 3500),
-            "temperature": kwargs.get("temperature", 0.7),
+            "max_tokens": kwargs.get("max_tokens", 5000),
+            "temperature": kwargs.get("temperature", 0.1),
             "stream": False
         }
         
@@ -117,10 +134,12 @@ class DeepSeekClient(BaseLLMClient):
                         logger.info("✅ API调用成功")
                         logger.info(f"   - 响应长度: {len(content)} 字符")
                         logger.info(f"   - 总耗时: {elapsed_time:.2f}秒")
-                        # 完整响应仅在DEBUG打印，且截断
-                        content_preview = (content[:500] + "...") if len(content) > 500 else content
-                        logger.debug("📄 响应预览(截断500):\n" + "="*80 + f"\n{content_preview}\n" + "="*80)
-                        return content
+                        # 完整响应内容（不截断）
+                        logger.debug("📄 完整响应内容(原始):\n" + "="*80 + f"\n{content}\n" + "="*80)
+                         # 在返回前移除可能的Markdown代码围栏
+                        cleaned = _strip_code_fences(content)
+                        logger.debug("📄 完整响应内容(去围栏):\n" + "="*80 + f"\n{cleaned}\n" + "="*80)
+                        return cleaned
                     else:
                         error_text = await response.text()
                         logger.error(f"❌ DeepSeek API错误 - 状态码: {response.status}")
@@ -182,7 +201,7 @@ class OpenAIClient(BaseLLMClient):
                 {"role": "user", "content": prompt}
             ],
             "max_tokens": kwargs.get("max_tokens", 2000),
-            "temperature": kwargs.get("temperature", 0.7)
+            "temperature": kwargs.get("temperature", 0.1)
         }
         request_url = f"{self.base_url}/chat/completions"
         # 结构化请求日志（默认截断显示；可通过环境变量改为完整输出或落盘）
@@ -248,7 +267,7 @@ class QwenClient(BaseLLMClient):
             },
             "parameters": {
                 "max_tokens": kwargs.get("max_tokens", 2000),
-                "temperature": kwargs.get("temperature", 0.7)
+                "temperature": kwargs.get("temperature", 0.1)
             }
         }
         request_url = f"{self.base_url}/services/aigc/text-generation/generation"
@@ -313,7 +332,7 @@ class ClaudeClient(BaseLLMClient):
                 {"role": "user", "content": prompt}
             ],
             "max_tokens": kwargs.get("max_tokens", 2000),
-            "temperature": kwargs.get("temperature", 0.7)
+            "temperature": kwargs.get("temperature", 0.1)
         }
         request_url = f"{self.base_url}/messages"
         # 结构化请求日志（默认截断显示；可通过环境变量改为完整输出或落盘）
