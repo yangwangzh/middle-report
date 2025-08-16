@@ -38,16 +38,32 @@ class PromptValidator:
         
         logger.info(f"🔍 初始化提示词校验器，必需变量: {len(self.required_variables)}个")
     
-    def validate_prompt(self, prompt: str) -> Dict[str, Any]:
+    def validate_prompt(self, prompt: str, guideline_mode: str = "templated") -> Dict[str, Any]:
         """
         校验提示词中的变量完整性
         
         Args:
             prompt: 待校验的提示词
+            guideline_mode: 指南模式 ("variable_free" 或 "templated")
         
         Returns:
             校验结果字典
         """
+        # DSPy variable_free模式下的特殊处理
+        if guideline_mode == "variable_free":
+            logger.info("📊 DSPy variable_free模式: 分析框架无需变量占位符（数据通过InputField传递）")
+            return {
+                "is_valid": True,
+                "completion_rate": 1.0,
+                "missing_required": [],
+                "found_optional": [],
+                "total_variables": 0,
+                "unique_variables": 0,
+                "mode": "variable_free",
+                "note": "数据通过DSPy InputField单独传递，无需在框架中使用占位符"
+            }
+        
+        # 传统模式下的变量检查
         # 提取提示词中的所有变量
         all_variables = re.findall(r'\{[^}]+\}', prompt)
         found_variables = set(all_variables)
@@ -72,7 +88,8 @@ class PromptValidator:
             "missing_required": missing_required,
             "found_optional": found_optional,
             "total_variables": len(all_variables),
-            "unique_variables": len(found_variables)
+            "unique_variables": len(found_variables),
+            "mode": "templated"
         }
         
         logger.info(f"📊 提示词校验结果: 完整率={completion_rate:.2f}, 缺失={len(missing_required)}个")

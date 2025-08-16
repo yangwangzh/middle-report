@@ -28,7 +28,8 @@ class AutomatedTrainingPipeline:
     实现端到端的写作纲领优化，整合量子并行处理、评估和优化。
     """
     def __init__(self, max_iterations: int = 100, convergence_threshold: float = 0.95,
-                 batch_size: int = 16, use_dspy: bool = True, use_validation: bool = True):
+                 batch_size: int = 16, use_dspy: bool = True, use_validation: bool = True,
+                 dspy_optimizer=None):
         """
         初始化自动化训练流程
         
@@ -38,6 +39,7 @@ class AutomatedTrainingPipeline:
             batch_size: 每批处理的样本数量
             use_dspy: 是否使用DSPy智能优化
             use_validation: 是否使用提示词变量校验
+            dspy_optimizer: 外部传入的DSPy优化器（可选）
         """
         self.max_iterations = max_iterations
         self.convergence_threshold = convergence_threshold
@@ -48,7 +50,7 @@ class AutomatedTrainingPipeline:
         
         # 初始化新组件
         self.validator = PromptValidator() if use_validation else None
-        self.dspy_optimizer = None
+        self.dspy_optimizer = dspy_optimizer  # 保存外部传入的优化器
         self.dspy_evaluator = None
         
         logger.info(f"🚀 初始化训练管道: DSPy={'启用' if use_dspy else '禁用'}, 校验={'启用' if use_validation else '禁用'}")
@@ -75,29 +77,45 @@ class AutomatedTrainingPipeline:
         
         # 初始化DSPy组件
         if self.use_dspy and llm_client:
-            self.dspy_optimizer = DSPyPromptOptimizer(llm_client)
+            # 使用传入的optimizer，如果没有则创建默认的
+            if hasattr(self, 'dspy_optimizer') and self.dspy_optimizer:
+                optimizer = self.dspy_optimizer
+                logger.info(" 使用预配置的DSPy优化器")
+            else:
+                self.dspy_optimizer = DSPyPromptOptimizer(llm_client)
+                optimizer = self.dspy_optimizer
+                logger.info(" 创建默认DSPy优化器")
+            
             self.dspy_evaluator = DSPyEnhancedEvaluator(llm_client, use_dspy=True)
-            optimizer = self.dspy_optimizer 
             logger.info(" DSPy组件初始化完成")
         
         # 提示词变量校验
         current_prompt = initial_prompt
         if self.use_validation and self.validator:
-            validation_result = self.validator.validate_prompt(current_prompt)
+            # 确定指南模式
+            guideline_mode = "templated"  # 默认模式
+            try:
+                if self.use_dspy and isinstance(optimizer, DSPyPromptOptimizer):
+                    guideline_mode = getattr(optimizer, 'guideline_mode', 'variable_free')
+            except Exception:
+                guideline_mode = "templated"
+            
+            # 使用正确的模式进行校验
+            validation_result = self.validator.validate_prompt(current_prompt, guideline_mode)
+            
             if not validation_result['is_valid']:
-                logger.warning(f"初始提示词不完整，完整率: {validation_result['completion_rate']:.2f}")
-                # 在DSPy + variable_free 模式下，仅记录不修复，确保使用用户原始指南作为种子
-                is_variable_free = False
-                try:
-                    if self.use_dspy and isinstance(optimizer, DSPyPromptOptimizer):
-                        is_variable_free = getattr(optimizer, 'guideline_mode', 'variable_free') == 'variable_free'
-                except Exception:
-                    is_variable_free = False
-                if is_variable_free:
-                    logger.info("ℹ️ DSPy variable_free 模式：仅记录变量缺失，不修复初始提示词")
+                if guideline_mode == "variable_free":
+                    # 这种情况在variable_free模式下不应该发生，但以防万一
+                    logger.info("ℹ️ DSPy variable_free 模式：分析框架已通过校验")
                 else:
+                    logger.warning(f"初始提示词不完整，完整率: {validation_result['completion_rate']:.2f}")
                     current_prompt = self.validator.repair_prompt(current_prompt)
                     logger.info("🔧 已修复提示词变量完整性")
+            else:
+                if guideline_mode == "variable_free":
+                    logger.info("✅ DSPy variable_free 模式：分析框架校验通过（数据将通过InputField传递）")
+                else:
+                    logger.info("✅ 传统模式：提示词变量完整性校验通过")
         
         best_score = 0.0
         best_prompt = current_prompt
@@ -125,16 +143,32 @@ class AutomatedTrainingPipeline:
             
             if self.use_dspy and isinstance(optimizer, DSPyPromptOptimizer):
                 logger.info(" 传入当前指南作为优化种子，开始编译/搜索")
-                # DSPy：使用新接口，传入批处理数据与初始提示词
-                optimized_prompt, avg_score = await optimizer.optimize_prompt(
+                # DSPy：使用新接口，返回优化程序而不是文本
+                optimized_result, avg_score = await optimizer.optimize_prompt(
                     training_data=processed_data,
                     initial_prompt=current_prompt
                 )
                 logger.info(f"本轮平均得分: {avg_score:.3f}")
-            # 变量完整性校验（DSPy + variable_free 仅记录不修复）
-            if self.use_validation and self.validator:
-                validation_result = self.validator.validate_prompt(optimized_prompt)
-                if self.use_dspy:
+                
+                # MIPROv2返回的是优化程序，需要特殊处理
+                if hasattr(optimized_result, 'save'):  # 这是一个DSPy程序
+                    logger.info("✅ 获得MIPROv2优化程序")
+                    optimized_prompt = current_prompt  # 保持原始提示词用于验证
+                    optimized_program = optimized_result  # 保存优化程序
+                else:
+                    # 传统字符串优化结果
+                    optimized_prompt = optimized_result
+                    optimized_program = None
+            
+            # 变量完整性校验（仅对字符串提示词进行）
+            if self.use_validation and self.validator and isinstance(optimized_prompt, str):
+                # 获取指南模式
+                guideline_mode = "templated"
+                if self.use_dspy and isinstance(optimizer, DSPyPromptOptimizer):
+                    guideline_mode = getattr(optimizer, 'guideline_mode', 'variable_free')
+                
+                validation_result = self.validator.validate_prompt(optimized_prompt, guideline_mode)
+                if guideline_mode == "variable_free":
                     logger.info(f"ℹ 指南模式：仅记录变量校验结果，完整率={validation_result['completion_rate']:.2f}（不执行修复）")
                 else:
                     if not validation_result['is_valid']:

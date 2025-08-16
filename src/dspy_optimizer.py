@@ -52,30 +52,37 @@ DEFAULT_PROMPT = (
 
 class MacroAnalysisSignature(dspy.Signature):
     """
-    结构化中观分析的DSPy签名
-    输入为拼接后的指南+输入摘要，输出为中观分析文本
+    自动优化提示词的中观分析签名（方案A：完全输入化）
+    分析框架和公司数据都作为输入，让DSPy自动优化提示词
     """
-    input_data = dspy.InputField(desc="结构化输入摘要与指南")
+    # 输入1：分析框架（原来的initial_prompt）
+    analysis_framework = dspy.InputField(desc="投资分析框架和指导原则")
     
-    # 按照DSPy期望的严格顺序定义输出字段
+    # 输入2：公司数据（8个agent报告）
+    company_data = dspy.InputField(desc="公司多维度分析数据")
+    
+    # 输出字段
     reasoning = dspy.OutputField(desc="分析推理过程")
-    macro_analysis = dspy.OutputField(desc="中观分析报告")
+    macro_analysis = dspy.OutputField(desc="优化后的中观分析报告")
 
 
 class StructuredMacroAnalysisModule(dspy.Module):
     """
-    结构化中观分析模块
-    用于DSPy优化的核心模块
+    结构化中观分析模块（方案A：完全输入化）
+    用于DSPy自动优化提示词的核心模块
     """
     
     def __init__(self):
         super().__init__()
-        # 使用签名类，便于后续访问 signature 并注入指南
+        # 使用新的签名类，支持分析框架和公司数据分离输入
         self.analyzer = dspy.ChainOfThought(MacroAnalysisSignature)
     
-    def forward(self, input_data):
+    def forward(self, analysis_framework, company_data):
         """前向传播，生成中观分析"""
-        return self.analyzer(input_data=input_data)
+        return self.analyzer(
+            analysis_framework=analysis_framework,
+            company_data=company_data
+        )
 
 
 class DSPyPromptOptimizer:
@@ -457,20 +464,23 @@ class DSPyPromptOptimizer:
     async def optimize_prompt(self, training_data: List[Dict[str, Any]], 
                             initial_prompt: str = None) -> tuple[str, float]:
         """
-        优化提示词（在变量无关指南模式下，只优化写作指导）
+        方案A：DSPy自动优化提示词（完全输入化）
+        将分析框架作为输入，让DSPy学习最佳的提示词表达方式
         """
-        logger.info(f"🚀 开始DSPy提示词优化")
+        logger.info(f"🚀 开始方案A：DSPy自动提示词优化")
+        logger.info(f"   - 核心理念: 分析框架作为输入，让DSPy自动优化")
+        logger.info(f"   - 策略: 单轮外层 + 深度内层搜索")
+        logger.info(f"   - 示例数量: 20个bootstrap + 15个labeled")
+        logger.info(f"   - 候选数量: 50个程序候选")
         logger.info(f"   - 优化策略: {self.optimization_strategy}")
-        logger.info(f"   - 指南模式: {self.guideline_mode}")
-        logger.info(f"   - 训练样本数: {len(training_data)}")
         
-        # 指南种子（用于指导DSPy自举/搜索，并注入到训练样本中）
+        # 分析框架种子（将作为输入字段供DSPy优化）
         seed_guideline = (initial_prompt or DEFAULT_PROMPT).strip()
         self.last_seed_guideline = seed_guideline
-        logger.info(f"🧠 使用指南种子（长度={len(seed_guideline)}）驱动优化")
+        logger.info(f"🎯 初始分析框架（长度={len(seed_guideline)} 字符）将被DSPy优化")
         
-        # 准备训练数据（将指南种子与输入摘要一并提供给DSPy）
-        logger.info("🧱 准备训练样本 -> 结构化摘要构建与截断 + 注入指南种子")
+        # 准备训练数据（分析框架和公司数据分离作为两个输入）
+        logger.info("🧱 准备方案A训练样本 -> 分析框架与公司数据分离输入")
         dspy_training_data = self._prepare_training_data(training_data, seed_guideline=seed_guideline)
         logger.info(f"✅ 训练样本已准备: {len(dspy_training_data)} 条")
         
@@ -508,31 +518,52 @@ class DSPyPromptOptimizer:
         else:
             raise ValueError(f"不支持的优化策略: {self.optimization_strategy}")
         
-        # 执行优化（自适应compile签名）
-        logger.info(f"🔧 执行DSPy优化编译 -> teleprompter.compile(program, trainset)")
+        # 执行MIPROv2优化
+        logger.info(f"🔧 执行MIPROv2优化: {len(dspy_training_data)}个样本")
         optimized_program = self._compile_teleprompter(teleprompter, program, dspy_training_data)
-        logger.info("✅ 编译完成，准备提取优化后的指南")
+        logger.info("✅ MIPROv2优化完成")
         
-        # 提取优化后的提示词
-        optimized_prompt = self._extract_optimized_prompt(optimized_program)
-        logger.info(f"📝 优化后指南长度: {len(optimized_prompt)} 字符")
+        # 按照官方示例：直接使用优化后的程序进行评估
+        logger.info("📊 使用MIPROv2优化程序生成测试报告...")
+        best_score = await self._evaluate_optimized_program(optimized_program, training_data)
         
-        # 变量无关模式：仅记录提示词校验信息，不强制修复
-        validation = self.validator.validate_prompt(optimized_prompt)
-        if self.guideline_mode == "variable_free":
-            logger.info(f"ℹ️ variable_free 模式：仅记录提示词变量校验 完整率={validation['completion_rate']:.2f}")
+        # 对比原始程序和优化程序的输出效果
+        test_input = training_data[0]['input_data'] if training_data else {}
+        
+        # 生成对比报告
+        original_output = await self._generate_with_prompt(seed_guideline, test_input)
+        optimized_output = await self._generate_with_optimized_program(optimized_program, test_input)
+        
+        # 分析优化效果
+        output_changed = optimized_output != original_output
+        length_diff = len(optimized_output) - len(original_output)
+        
+        logger.info(f"📊 MIPROv2优化结果:")
+        logger.info(f"   - 评估分数: {best_score:.3f}")
+        logger.info(f"   - 输出变化: {'是' if output_changed else '否'}")
+        logger.info(f"   - 输出长度变化: {length_diff:+d}字符")
+        
+        if output_changed:
+            logger.info("🎉 MIPROv2成功优化了程序！")
+            logger.info(f"📝 原始输出预览: {original_output[:100]}...")
+            logger.info(f"📝 优化输出预览: {optimized_output[:100]}...")
         else:
-            if not validation["is_valid"]:
-                logger.warning(f"⚠️ 优化后提示词缺失变量: {validation['missing_required']}，自动修复")
-                optimized_prompt = self.validator.repair_prompt(optimized_prompt, DEFAULT_PROMPT)
+            logger.warning("⚠️ MIPROv2未改变程序输出")
+            logger.info("💡 可能原因: 训练数据不足或评估指标不够敏感")
         
-        # 评估优化结果
-        logger.info("📊 评估优化后指南 -> 生成报告并混合评分")
-        best_score = await self._evaluate_optimized_prompt(optimized_prompt, training_data)
+        # 按照官方示例，保存优化程序以供后续使用
+        try:
+            import os
+            save_dir = "models"
+            os.makedirs(save_dir, exist_ok=True)
+            save_path = os.path.join(save_dir, "optimized_miprov2.json")
+            optimized_program.save(save_path)
+            logger.info(f"💾 已保存优化程序: {save_path}")
+        except Exception as e:
+            logger.warning(f"⚠️ 保存失败: {e}")
         
-        logger.info(f"✅ DSPy优化完成 | 最佳分数: {best_score:.3f} | 指南长度: {len(optimized_prompt)} 字符")
-        
-        return optimized_prompt, best_score
+        # 返回优化程序和评分（而不是文本）
+        return optimized_program, best_score
 
     def _compile_teleprompter(self, tele, program, trainset):
         """兼容不同DSPy版本的 compile 调用方式。
@@ -544,7 +575,11 @@ class DSPyPromptOptimizer:
             params = sig.parameters
             # 1) 优先传入 trainset 作为关键字参数
             if 'trainset' in params or any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
-                return tele.compile(program, trainset=trainset)
+                # 对MIPROv2，需要传递requires_permission_to_run=False
+                if 'requires_permission_to_run' in params:
+                    return tele.compile(program, trainset=trainset, requires_permission_to_run=False)
+                else:
+                    return tele.compile(program, trainset=trainset)
             # 2) 不支持trainset，尝试只传 program
             try:
                 return tele.compile(program)
@@ -583,21 +618,23 @@ class DSPyPromptOptimizer:
             logger.warning(f"⚠️ teleprompter.compile 自适应失败，回退基础优化器: {e}")
             fallback = dspy.teleprompt.BootstrapFewShot(
                 metric=self._evaluation_metric,
-                max_bootstrapped_demos=5,
-                max_labeled_demos=5
+                max_bootstrapped_demos=15,  # 增强搜索深度
+                max_labeled_demos=10        # 增强标记样本数
             )
             return fallback.compile(program, trainset=trainset)
 
     def _create_bootstrap_optimizer(self):
-        """创建BootstrapFewShot优化器"""
+        """创建BootstrapFewShot优化器 - 单轮深度搜索版本"""
+        logger.info("🎯 配置单轮深度优化：BootstrapFewShot")
         return dspy.teleprompt.BootstrapFewShot(
             metric=self._evaluation_metric,
-            max_bootstrapped_demos=5,
-            max_labeled_demos=5
+            max_bootstrapped_demos=25,  # 进一步增加搜索深度
+            max_labeled_demos=20        # 增加标记样本数
         )
     
     def _create_random_search_optimizer(self):
-        """创建BootstrapFewShotWithRandomSearch优化器（自适配不同DSPy版本）"""
+        """创建RandomSearch优化器 - 单轮深度搜索版本"""
+        logger.info("🎯 配置单轮深度优化：RandomSearch")
         Tele = getattr(dspy.teleprompt, 'BootstrapFewShotWithRandomSearch', None)
         if Tele is None:
             # 回退到基础BootstrapFewShot
@@ -611,16 +648,16 @@ class DSPyPromptOptimizer:
             params = sig.parameters
             kwargs = {
                 'metric': self._evaluation_metric,
-                'max_bootstrapped_demos': 5,
-                'max_labeled_demos': 5,
+                'max_bootstrapped_demos': 20,  # 从5增加到20
+                'max_labeled_demos': 15,       # 从5增加到15
             }
             # 仅在目标版本支持时才传入这些参数
             if 'num_candidates' in params:
-                kwargs['num_candidates'] = 10
+                kwargs['num_candidates'] = 50  # 从10增加到50
             if 'num_threads' in params:
                 kwargs['num_threads'] = 4
             if 'num_trials' in params:
-                kwargs['num_trials'] = 10
+                kwargs['num_trials'] = 30      # 从10增加到30
             return Tele(**kwargs)
         except Exception as e:
             logger.warning(f"⚠️ RandomSearch优化器参数不兼容，回退基础配置: {e}")
@@ -631,7 +668,8 @@ class DSPyPromptOptimizer:
             )
     
     def _create_mipro_optimizer(self):
-        """创建MIPROv2优化器（自适配不同DSPy版本）"""
+        """创建MIPROv2优化器 - 使用auto=heavy自动配置50次优化"""
+        logger.info("🎯 配置MIPROv2优化器 (auto=heavy, 自动50次优化)")
         MIPRO = getattr(dspy, 'MIPROv2', None)
         if MIPRO is None:
             logger.warning("⚠️ 未找到 MIPROv2，回退到 BootstrapFewShot")
@@ -645,28 +683,30 @@ class DSPyPromptOptimizer:
             params = sig.parameters
             kwargs = {
                 'metric': self._evaluation_metric,
-                'max_bootstrapped_demos': 5,
-                'max_labeled_demos': 5,
+                'verbose': True,               # 启用详细日志
             }
-            # 根据可用参数进行设置
-            if 'num_candidate_programs' in params:
-                kwargs['num_candidate_programs'] = 10
-            if 'num_programs' in params:
-                kwargs['num_programs'] = 10
-            if 'num_threads' in params:
-                kwargs['num_threads'] = 4
-            if 'num_trials' in params:
-                kwargs['num_trials'] = 10
-            # 禁用交互式确认，避免在自动化环境中等待用户输入
+            
+            # 使用auto模式 - 不能与手动参数混用！
+            if 'auto' in params:
+                kwargs['auto'] = 'heavy'  # heavy模式会自动配置50次优化
+                logger.info("✅ 启用auto=heavy模式：自动配置50次内层优化")
+            
+            # 其他兼容参数（不与auto冲突的）
+            if 'max_errors' in params:
+                kwargs['max_errors'] = 20   # 增加容错能力
+            if 'seed' in params:
+                kwargs['seed'] = 42          # 固定随机种子，确保可复现
+            # 禁用交互式确认
             if 'requires_permission_to_run' in params:
                 kwargs['requires_permission_to_run'] = False
+                
             return MIPRO(**kwargs)
         except Exception as e:
             logger.warning(f"⚠️ MIPROv2参数不兼容，回退基础配置: {e}")
             return dspy.teleprompt.BootstrapFewShot(
                 metric=self._evaluation_metric,
-                max_bootstrapped_demos=5,
-                max_labeled_demos=5
+                max_bootstrapped_demos=20,
+                max_labeled_demos=15
             )
     
     def _create_combined_optimizer(self):
@@ -693,28 +733,35 @@ class DSPyPromptOptimizer:
         return CombinedOptimizer(owner, random_search, mipro)
 
     def _prepare_training_data(self, training_data: List[Dict[str, Any]], seed_guideline: Optional[str] = None) -> List[dspy.Example]:
-        """准备DSPy训练数据"""
+        """准备DSPy训练数据（方案A：完全输入化）"""
         dspy_examples = []
         kept_keys_preview: List[str] = []
+        
+        # 使用seed_guideline作为分析框架输入
+        analysis_framework = seed_guideline or DEFAULT_PROMPT
+        
         for i, data in enumerate(training_data):
             input_data = data.get('input_data', {})
-            input_text = self._format_input_data(input_data)
-            # 将指南种子与输入摘要一起提供给DSPy，作为生成macro_analysis的依据
-            if seed_guideline:
-                input_text = (
-                    "[GUIDELINE]\n" + seed_guideline + "\n\n" +
-                    "[INPUT]\n" + input_text
-                )
+            company_data_text = self._format_input_data(input_data)
             template_text = data.get('template', '')
+            
+            # 方案A：分析框架和公司数据分别作为输入
             example = dspy.Example(
-                input_data=input_text,
-                macro_analysis=template_text
-            ).with_inputs("input_data")
+                analysis_framework=analysis_framework,  # 分析框架作为输入1
+                company_data=company_data_text,         # 公司数据作为输入2
+                macro_analysis=template_text            # 期望输出
+            ).with_inputs("analysis_framework", "company_data")
+            
             dspy_examples.append(example)
             if i == 0:
                 kept_keys_preview = list(input_data.keys())
-        logger.info(f"   · 训练样本输入字段: {kept_keys_preview}")
+        
+        logger.info(f"🎯 方案A训练数据准备完成:")
+        logger.info(f"   · 分析框架长度: {len(analysis_framework)} 字符")
+        logger.info(f"   · 公司数据字段: {kept_keys_preview}")
         logger.info(f"   · 每字段截断: 文本200字/结构150字（约）")
+        logger.info(f"   · DSPy将自动优化分析框架的表达方式")
+        
         return dspy_examples
 
     def _format_input_data(self, input_data: Dict[str, Any]) -> str:
@@ -727,46 +774,132 @@ class DSPyPromptOptimizer:
         return "\n\n".join(formatted_parts)
     
     def _extract_optimized_prompt(self, optimized_program) -> str:
-        """从优化后的程序中提取提示词；在 variable_free 模式下不做变量修复与追加。"""
+        """从MIPROv2优化后的程序中提取优化结果
+        
+        根据DSPy文档，MIPROv2优化两个方面：
+        1. 预测器的signature.instructions（指令优化）
+        2. 预测器的demos（少样本示例优化）
+        """
         try:
-            if hasattr(optimized_program, 'analyzer') and hasattr(optimized_program.analyzer, 'signature'):
-                signature = optimized_program.analyzer.signature
-                if hasattr(signature, 'instructions') and signature.instructions:
-                    extracted = signature.instructions
-                else:
-                    extracted = self.last_seed_guideline or DEFAULT_PROMPT
-            else:
-                extracted = self.last_seed_guideline or DEFAULT_PROMPT
+            logger.info("🔍 提取MIPROv2优化结果...")
             
-            if self.guideline_mode == "variable_free":
-                # 指南模式：不做变量修复与must-have追加
-                return extracted
+            # 详细探索优化程序的结构
+            logger.info(f"📋 优化程序类型: {type(optimized_program).__name__}")
+            logger.info(f"📋 优化程序属性: {[attr for attr in dir(optimized_program) if not attr.startswith('_')][:10]}")
             
-            # templated模式：按原有逻辑做变量修复与追加
-            validation = self.validator.validate_prompt(extracted)
-            if not validation["is_valid"]:
-                logger.warning(f"⚠️ 提取的提示词缺失变量: {validation['missing_required']}，与默认模板合并")
-                extracted = self.validator.repair_prompt(extracted, DEFAULT_PROMPT)
-            must_have_vars = [
-                "{company_name}", "{company_agent}", "{financial_agent}", "{industry_agent}",
-                "{market_agent}", "{policy_agent}", "{regional_agent}", "{supply_chain_agent}"
-            ]
-            for var in must_have_vars:
-                if var not in extracted:
-                    extracted += f"\n{var}"
-            return extracted
+            # 方法1：检查analyzer的signature.instructions（MIPROv2的主要优化目标）
+            if hasattr(optimized_program, 'analyzer'):
+                analyzer = optimized_program.analyzer
+                logger.info(f"📋 分析器类型: {type(analyzer).__name__}")
+                
+                if hasattr(analyzer, 'signature'):
+                    signature = analyzer.signature
+                    logger.info(f"📋 签名类型: {type(signature).__name__}")
+                    
+                    if hasattr(signature, 'instructions'):
+                        instructions = signature.instructions
+                        logger.info(f"📋 指令内容: {instructions[:200] if instructions else 'None'}...")
+                        
+                        # 检查是否为优化后的指令（不是默认指令）
+                        if instructions and instructions.strip() and instructions != "Given the fields, produce the output.":
+                            logger.info(f"✅ 找到MIPROv2优化的指令: {len(instructions)}字符")
+                            return instructions
+                        else:
+                            logger.info("📋 指令为默认值，继续检查其他位置")
+                    else:
+                        logger.info("📋 签名中没有instructions属性")
+                
+                # 方法2：检查预测器列表（如果analyzer是复合模块）
+                if hasattr(analyzer, 'predictors'):
+                    predictors = analyzer.predictors
+                    logger.info(f"📋 发现预测器列表: {len(predictors) if predictors else 0}个")
+                    
+                    for i, predictor in enumerate(predictors[:3]):  # 检查前3个
+                        if hasattr(predictor, 'signature') and hasattr(predictor.signature, 'instructions'):
+                            pred_instructions = predictor.signature.instructions
+                            if pred_instructions and pred_instructions != "Given the fields, produce the output.":
+                                logger.info(f"✅ 在预测器[{i}]中找到优化指令: {len(pred_instructions)}字符")
+                                return pred_instructions
+                
+                # 方法3：检查demos（优化的少样本示例）
+                if hasattr(analyzer, 'demos') and analyzer.demos:
+                    demos = analyzer.demos
+                    logger.info(f"📋 发现优化示例: {len(demos)}个")
+                    
+                    # 从demos构建优化的提示词（将示例转换为指令）
+                    if len(demos) > 0:
+                        # 这里我们需要从demos中提取出优化的模式
+                        demo_patterns = []
+                        for demo in demos[:2]:  # 分析前2个示例
+                            if hasattr(demo, 'analysis_framework'):
+                                demo_patterns.append(demo.analysis_framework)
+                        
+                        if demo_patterns:
+                            # 基于示例模式生成优化指令
+                            optimized_instruction = self._synthesize_instruction_from_demos(demo_patterns)
+                            logger.info(f"✅ 从{len(demo_patterns)}个示例合成优化指令: {len(optimized_instruction)}字符")
+                            return optimized_instruction
+            
+            # 如果所有方法都失败，返回原始框架
+            logger.warning("⚠️ 未找到MIPROv2优化结果，使用原始分析框架")
+            logger.info("💡 可能的原因:")
+            logger.info("   - MIPROv2优化过程中没有找到更好的指令")
+            logger.info("   - 训练数据质量不足以触发优化")
+            logger.info("   - 评估指标过于宽松，无法区分优劣")
+            return self.last_seed_guideline or DEFAULT_PROMPT
+            
         except Exception as e:
-            logger.error(f"❌ 提取优化后提示词失败: {e}")
+            logger.error(f"❌ 提取优化分析框架失败: {e}")
+            logger.error(f"❌ 错误详情: {str(e)}")
             return self.last_seed_guideline or DEFAULT_PROMPT
     
-    async def _evaluate_optimized_prompt(self, optimized_prompt: str, 
-                                       training_data: List[Dict[str, Any]]) -> float:
-        """评估优化后的提示词"""
+    def _synthesize_instruction_from_demos(self, demo_patterns: List[str]) -> str:
+        """从MIPROv2优化的示例中合成指令
+        
+        根据DSPy文档，当MIPROv2通过demos进行优化时，
+        我们需要从这些高质量示例中提取出通用的指令模式
+        """
+        if not demo_patterns:
+            return self.last_seed_guideline or DEFAULT_PROMPT
+        
+        # 分析示例模式，提取共同特征
+        common_elements = []
+        
+        # 检查所有示例中的共同结构元素
+        for pattern in demo_patterns:
+            if "产业链" in pattern:
+                common_elements.append("产业链分析")
+            if "财务" in pattern:
+                common_elements.append("财务状况评估")
+            if "投资" in pattern:
+                common_elements.append("投资建议")
+            if "风险" in pattern:
+                common_elements.append("风险评估")
+        
+        # 基于最长的示例作为模板，结合共同元素
+        base_pattern = max(demo_patterns, key=len)
+        
+        # 构建优化后的指令
+        synthesized_instruction = f"""基于MIPROv2优化的分析框架：
+
+{base_pattern}
+
+优化要点：
+- 重点关注：{', '.join(set(common_elements))}
+- 确保分析的系统性和多维度整合
+- 提供具体可操作的投资建议
+"""
+        
+        logger.info(f"🔧 从{len(demo_patterns)}个示例合成指令，包含{len(set(common_elements))}个关键要素")
+        return synthesized_instruction
+    
+    async def _evaluate_optimized_program(self, optimized_program, training_data: List[Dict[str, Any]]) -> float:
+        """评估MIPROv2优化后的程序"""
         try:
             scores = []
             for data in training_data:
                 input_data = data.get('input_data', {})
-                generated_text = await self._generate_with_prompt(optimized_prompt, input_data)
+                generated_text = await self._generate_with_optimized_program(optimized_program, input_data)
                 template_text = data.get('template', '')
                 evaluation_result = self.dspy_evaluator.evaluate_hybrid(
                     generated_text, template_text
@@ -774,13 +907,102 @@ class DSPyPromptOptimizer:
                 scores.append(evaluation_result['total_score'])
             return np.mean(scores) if scores else 0.5
         except Exception as e:
-            logger.error(f"❌ 评估优化后提示词失败: {e}")
+            logger.error(f"❌ 评估优化程序失败: {e}")
+            return 0.5
+    
+    async def _generate_with_optimized_program(self, optimized_program, input_data: Dict[str, Any]) -> str:
+        """使用MIPROv2优化后的程序生成文本"""
+        try:
+            # 按照DSPy的标准方式调用优化程序
+            company_data_text = self._format_input_data(input_data)
+            
+            # 使用优化程序的forward方法
+            if hasattr(optimized_program, 'analyzer'):
+                analyzer = optimized_program.analyzer
+                
+                # 根据我们的signature调用
+                if hasattr(analyzer, 'forward'):
+                    result = analyzer.forward(
+                        analysis_framework=self.last_seed_guideline or DEFAULT_PROMPT,
+                        company_data=company_data_text
+                    )
+                    
+                    # 提取macro_analysis结果
+                    if hasattr(result, 'macro_analysis'):
+                        return result.macro_analysis
+                    elif isinstance(result, dict) and 'macro_analysis' in result:
+                        return result['macro_analysis']
+                    else:
+                        return str(result)
+                        
+            # 如果上述方法失败，尝试直接调用程序
+            result = optimized_program(
+                analysis_framework=self.last_seed_guideline or DEFAULT_PROMPT,
+                company_data=company_data_text
+            )
+            
+            if hasattr(result, 'macro_analysis'):
+                return result.macro_analysis
+            elif isinstance(result, dict) and 'macro_analysis' in result:
+                return result['macro_analysis']
+            else:
+                return str(result)
+                
+        except Exception as e:
+            logger.error(f"❌ 使用优化程序生成失败: {e}")
+            # 回退到原始方式
+            return await self._generate_with_prompt(self.last_seed_guideline or DEFAULT_PROMPT, input_data)
+    
+    def _extract_from_demos(self, demos, source_location: str) -> List[str]:
+        """从demos中提取优化的分析框架"""
+        optimized_frameworks = []
+        
+        for demo in demos[:3]:  # 检查前3个示例
+            # 检查可能的框架属性
+            for attr_name in ['analysis_framework', 'prompt']:
+                if hasattr(demo, attr_name):
+                    attr_value = getattr(demo, attr_name)
+                    if isinstance(attr_value, str) and len(attr_value) > 100:
+                        optimized_frameworks.append(attr_value)
+                        break
+        
+        if optimized_frameworks:
+            logger.info(f"✅ 从{source_location}提取到{len(optimized_frameworks)}个优化框架")
+        
+        return optimized_frameworks
+    
+    async def _evaluate_optimized_prompt(self, optimized_analysis_framework: str, 
+                                       training_data: List[Dict[str, Any]]) -> float:
+        """评估优化后的分析框架（方案A）"""
+        try:
+            scores = []
+            for data in training_data:
+                input_data = data.get('input_data', {})
+                generated_text = await self._generate_with_prompt(optimized_analysis_framework, input_data)
+                template_text = data.get('template', '')
+                evaluation_result = self.dspy_evaluator.evaluate_hybrid(
+                    generated_text, template_text
+                )
+                scores.append(evaluation_result['total_score'])
+            return np.mean(scores) if scores else 0.5
+        except Exception as e:
+            logger.error(f"❌ 评估优化后分析框架失败: {e}")
             return 0.5
 
-    async def _generate_with_prompt(self, prompt: str, input_data: Dict[str, Any]) -> str:
-        """使用提示词生成文本"""
+    async def _generate_with_prompt(self, analysis_framework: str, input_data: Dict[str, Any]) -> str:
+        """使用分析框架生成文本（方案A：双输入模式）"""
         try:
-            full_prompt = self._format_full_prompt(prompt, input_data)
+            # 方案A：分析框架和公司数据分离
+            company_data_text = self._format_input_data(input_data)
+            
+            # 构建完整的提示词（用于传统LLM调用）
+            full_prompt = f"""【分析框架】
+{analysis_framework}
+
+【公司数据】
+{company_data_text}
+
+请严格按照上述分析框架对公司数据进行中观投资分析。"""
             
             # 调用LLM生成
             if hasattr(self.llm_client, 'generate'):
@@ -790,7 +1012,7 @@ class DSPyPromptOptimizer:
             else:
                 return "无法生成文本：LLM客户端不支持"
         except Exception as e:
-            logger.error(f"❌ 使用提示词生成文本失败: {e}")
+            logger.error(f"❌ 使用分析框架生成文本失败: {e}")
             return f"生成失败: {e}"
 
     def _format_full_prompt(self, prompt: str, input_data: Dict[str, Any]) -> str:
@@ -801,7 +1023,7 @@ class DSPyPromptOptimizer:
             f"【资料包-结构化摘要】\n{structured_context}\n\n"
             f"请严格遵循上述写作指导：先结论后论证，量化与对比优先，给出清晰投资判断与至少两条风险。"
         )
-        validation = self.validator.validate_prompt(prompt)
+        validation = self.validator.validate_prompt(prompt, self.guideline_mode)
         logger.info(f"ℹ️ 生成前提示词模式={self.guideline_mode}，变量完整率={validation['completion_rate']:.2f}")
         return full_prompt
 

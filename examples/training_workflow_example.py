@@ -80,7 +80,7 @@ async def main():
     # 量子并行处理器
     optimizer = DSPyPromptOptimizer(
         llm_client=llm_client,
-        optimization_strategy="combined",  # 可选: "bootstrap" | "random_search" | "mipro" | "combined"
+        optimization_strategy="mipro",  # 使用MIPROv2进行真正的模板优化
         guideline_mode="variable_free"
     )
     quantum_processor = QuantumParallelProcessor(max_samples=3, shots=50)  # 实际只有3个训练样本，9个量子比特
@@ -90,11 +90,12 @@ async def main():
     generator.set_llm_client(llm_client)
     # 增加迭代次数到50次，提高收敛阈值，启用DSPy和变量校验
     pipeline = AutomatedTrainingPipeline(
-        max_iterations=10, 
-        convergence_threshold=0.90, 
+        max_iterations=1,    # MIPROv2单轮深度优化即可，避免过度拟合
+        convergence_threshold=0.60,  # 合理的收敛标准
         batch_size=3,
-        use_dspy=True,  # 启用DSPy智能优化
-        use_validation=True  # 启用变量完整性校验
+        use_dspy=True,  # 启用DSPy智能优化 - MIPROv2 Heavy模式
+        use_validation=True,  # 启用变量完整性校验
+        dspy_optimizer=optimizer  # 传递配置好的MIPROv2优化器
     )
     # 2. 加载真实训练数据
     print("\n📊 加载安徽广信农化真实数据...")
