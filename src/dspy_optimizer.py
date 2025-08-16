@@ -84,7 +84,7 @@ class DSPyPromptOptimizer:
     支持多种优化策略的组合使用
     """
     
-    def __init__(self, llm_client=None, metric_config=None, optimization_strategy="combined", guideline_mode: str = "variable_free"):
+    def __init__(self, llm_client=None, metric_config=None, optimization_strategy="bootstrap", guideline_mode: str = "variable_free"):
         """
         初始化DSPy优化器
         
