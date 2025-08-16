@@ -84,7 +84,7 @@ class DSPyPromptOptimizer:
     支持多种优化策略的组合使用
     """
     
-    def __init__(self, llm_client=None, metric_config=None, optimization_strategy="bootstrap", guideline_mode: str = "variable_free"):
+    def __init__(self, llm_client=None, metric_config=None, optimization_strategy="combined", guideline_mode: str = "variable_free"):
         """
         初始化DSPy优化器
         
@@ -118,7 +118,7 @@ class DSPyPromptOptimizer:
         self.dspy_evaluator = DSPyEnhancedEvaluator(llm_client=llm_client)
         
         logger.info(f"🚀 初始化DSPy优化器")
-        logger.info(f"   - 优化策略: {optimization_strategy}")
+        logger.info(f"   - 优化策略: {self.optimization_strategy}")
         logger.info(f"   - 指南模式: {self.guideline_mode}")
         logger.info(f"   - AI反馈权重: {self.metric_config['ai_feedback_weight']:.1%}")
         logger.info(f"   - 规则权重: {self.metric_config['rule_based_weight']:.1%}")
@@ -611,23 +611,23 @@ class DSPyPromptOptimizer:
             params = sig.parameters
             kwargs = {
                 'metric': self._evaluation_metric,
-                'max_bootstrapped_demos': 1,
-                'max_labeled_demos': 1 ,
+                'max_bootstrapped_demos': 5,
+                'max_labeled_demos': 5,
             }
             # 仅在目标版本支持时才传入这些参数
             if 'num_candidates' in params:
-                kwargs['num_candidates'] = 1
+                kwargs['num_candidates'] = 10
             if 'num_threads' in params:
-                kwargs['num_threads'] = 1
+                kwargs['num_threads'] = 4
             if 'num_trials' in params:
-                kwargs['num_trials'] = 1
+                kwargs['num_trials'] = 10
             return Tele(**kwargs)
         except Exception as e:
             logger.warning(f"⚠️ RandomSearch优化器参数不兼容，回退基础配置: {e}")
             return dspy.teleprompt.BootstrapFewShot(
                 metric=self._evaluation_metric,
-                max_bootstrapped_demos=1,
-                max_labeled_demos=1
+                max_bootstrapped_demos=5,
+                max_labeled_demos=5
             )
     
     def _create_mipro_optimizer(self):
@@ -637,33 +637,36 @@ class DSPyPromptOptimizer:
             logger.warning("⚠️ 未找到 MIPROv2，回退到 BootstrapFewShot")
             return dspy.teleprompt.BootstrapFewShot(
                 metric=self._evaluation_metric,
-                max_bootstrapped_demos=1,
-                max_labeled_demos=1
+                max_bootstrapped_demos=5,
+                max_labeled_demos=5
             )
         try:
             sig = inspect.signature(MIPRO)
             params = sig.parameters
             kwargs = {
                 'metric': self._evaluation_metric,
-                'max_bootstrapped_demos': 1,
-                'max_labeled_demos': 1,
+                'max_bootstrapped_demos': 5,
+                'max_labeled_demos': 5,
             }
             # 根据可用参数进行设置
             if 'num_candidate_programs' in params:
-                kwargs['num_candidate_programs'] = 1
+                kwargs['num_candidate_programs'] = 10
             if 'num_programs' in params:
-                kwargs['num_programs'] = 1
+                kwargs['num_programs'] = 10
             if 'num_threads' in params:
-                kwargs['num_threads'] = 1
+                kwargs['num_threads'] = 4
             if 'num_trials' in params:
-                kwargs['num_trials'] = 1
+                kwargs['num_trials'] = 10
+            # 禁用交互式确认，避免在自动化环境中等待用户输入
+            if 'requires_permission_to_run' in params:
+                kwargs['requires_permission_to_run'] = False
             return MIPRO(**kwargs)
         except Exception as e:
             logger.warning(f"⚠️ MIPROv2参数不兼容，回退基础配置: {e}")
             return dspy.teleprompt.BootstrapFewShot(
                 metric=self._evaluation_metric,
-                max_bootstrapped_demos=1,
-                max_labeled_demos=1
+                max_bootstrapped_demos=5,
+                max_labeled_demos=5
             )
     
     def _create_combined_optimizer(self):

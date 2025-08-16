@@ -83,16 +83,16 @@ async def main():
         optimization_strategy="combined",  # 可选: "bootstrap" | "random_search" | "mipro" | "combined"
         guideline_mode="variable_free"
     )
-    quantum_processor = QuantumParallelProcessor(max_samples=1, shots=10)  # 实际只有3个训练样本，9个量子比特
+    quantum_processor = QuantumParallelProcessor(max_samples=3, shots=50)  # 实际只有3个训练样本，9个量子比特
     evaluator = MacroAnalysisEvaluator()
     
     generator = MacroAnalysisGenerator()
     generator.set_llm_client(llm_client)
     # 增加迭代次数到50次，提高收敛阈值，启用DSPy和变量校验
     pipeline = AutomatedTrainingPipeline(
-        max_iterations=1, 
+        max_iterations=10, 
         convergence_threshold=0.90, 
-        batch_size=1,
+        batch_size=3,
         use_dspy=True,  # 启用DSPy智能优化
         use_validation=True  # 启用变量完整性校验
     )

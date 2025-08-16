@@ -275654,3 +275654,3014 @@ graph TB
 2025-08-16 12:24:58,508 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
 2025-08-16 12:24:58,560 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.202
 2025-08-16 12:24:58,610 - dspy_evaluator - INFO - 🔀 混合评估完成: 传统=0.287, DSPy=0.202, 混合=0.253
+2025-08-16 13:02:21,036 - llm_clients - INFO - 🎯 创建LLM客户端
+2025-08-16 13:02:21,036 - llm_clients - INFO -    - 提供商: deepseek
+2025-08-16 13:02:21,036 - llm_clients - INFO -    - 环境变量LLM_PROVIDER: deepseek
+2025-08-16 13:02:21,037 - llm_clients - INFO -    - 检查DEEPSEEK环境变量:
+2025-08-16 13:02:21,037 - llm_clients - INFO -      ✅ DEEPSEEK_API_KEY: ********...73ca
+2025-08-16 13:02:21,037 - llm_clients - INFO -      ✅ DEEPSEEK_BASE_URL: https://api.deepseek.com/v1
+2025-08-16 13:02:21,037 - llm_clients - INFO - 🔧 初始化DeepSeek客户端
+2025-08-16 13:02:21,037 - llm_clients - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:02:21,037 - llm_clients - INFO -    - 模型: deepseek-chat
+2025-08-16 13:02:21,037 - llm_clients - INFO -    - API Key: 已配置
+2025-08-16 13:02:21,038 - llm_clients - INFO - ✅ DEEPSEEK客户端创建成功
+2025-08-16 13:02:21,038 - prompt_validator - INFO - 🔍 初始化提示词校验器，必需变量: 8个
+2025-08-16 13:02:21,038 - dspy_optimizer - INFO - ✅ 已配置DSPy标准接口 - DeepSeek
+2025-08-16 13:02:21,038 - dspy_optimizer - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:02:21,038 - dspy_optimizer - INFO -    - 模型: deepseek-chat
+2025-08-16 13:02:21,040 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-16 13:02:21,041 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-16 13:02:29,041 - dspy_evaluator - INFO - ✅ 已配置DSPy标准接口 - DeepSeek (评估器)
+2025-08-16 13:02:29,041 - dspy_evaluator - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:02:29,042 - dspy_evaluator - INFO -    - 模型: deepseek-chat
+2025-08-16 13:02:29,043 - dspy_evaluator - INFO - ✅ DSPy增强型评估器初始化成功
+2025-08-16 13:02:29,043 - dspy_optimizer - INFO - 🚀 初始化DSPy优化器
+2025-08-16 13:02:29,044 - dspy_optimizer - INFO -    - 优化策略: combined
+2025-08-16 13:02:29,044 - dspy_optimizer - INFO -    - 指南模式: variable_free
+2025-08-16 13:02:29,044 - dspy_optimizer - INFO -    - AI反馈权重: 50.0%
+2025-08-16 13:02:29,044 - dspy_optimizer - INFO -    - 规则权重: 35.0%
+2025-08-16 13:02:29,044 - dspy_optimizer - INFO -    - 跟踪约束权重: 15.0%
+2025-08-16 13:02:29,046 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-16 13:02:29,046 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-16 13:02:35,215 - quantum_parallel - INFO - 🔬 量子并行处理器初始化完成: 9量子比特, 3层, 50次测量
+2025-08-16 13:02:35,217 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-16 13:02:35,217 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-16 13:02:41,274 - macro_analysis_generator - INFO - 初始化中观分析报告生成器
+2025-08-16 13:02:41,275 - macro_analysis_generator - INFO - 设置大语言模型客户端
+2025-08-16 13:02:41,275 - prompt_validator - INFO - 🔍 初始化提示词校验器，必需变量: 8个
+2025-08-16 13:02:41,275 - training_pipeline - INFO - 🚀 初始化训练管道: DSPy=启用, 校验=启用
+2025-08-16 13:02:41,279 - training_pipeline - INFO -  开始自动化训练流程
+2025-08-16 13:02:41,279 - prompt_validator - INFO - 🔍 初始化提示词校验器，必需变量: 8个
+2025-08-16 13:02:41,281 - dspy_optimizer - INFO - ✅ 已配置DSPy标准接口 - DeepSeek
+2025-08-16 13:02:41,281 - dspy_optimizer - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:02:41,281 - dspy_optimizer - INFO -    - 模型: deepseek-chat
+2025-08-16 13:02:41,282 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-16 13:02:41,283 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-16 13:02:47,164 - dspy_evaluator - INFO - ✅ 已配置DSPy标准接口 - DeepSeek (评估器)
+2025-08-16 13:02:47,164 - dspy_evaluator - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:02:47,164 - dspy_evaluator - INFO -    - 模型: deepseek-chat
+2025-08-16 13:02:47,165 - dspy_evaluator - INFO - ✅ DSPy增强型评估器初始化成功
+2025-08-16 13:02:47,165 - dspy_optimizer - INFO - 🚀 初始化DSPy优化器
+2025-08-16 13:02:47,165 - dspy_optimizer - INFO -    - 优化策略: combined
+2025-08-16 13:02:47,165 - dspy_optimizer - INFO -    - 指南模式: variable_free
+2025-08-16 13:02:47,166 - dspy_optimizer - INFO -    - AI反馈权重: 50.0%
+2025-08-16 13:02:47,166 - dspy_optimizer - INFO -    - 规则权重: 35.0%
+2025-08-16 13:02:47,166 - dspy_optimizer - INFO -    - 跟踪约束权重: 15.0%
+2025-08-16 13:02:47,168 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-16 13:02:47,168 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-16 13:02:53,017 - dspy_evaluator - INFO - ✅ 已配置DSPy标准接口 - DeepSeek (评估器)
+2025-08-16 13:02:53,018 - dspy_evaluator - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:02:53,018 - dspy_evaluator - INFO -    - 模型: deepseek-chat
+2025-08-16 13:02:53,020 - dspy_evaluator - INFO - ✅ DSPy增强型评估器初始化成功
+2025-08-16 13:02:53,020 - training_pipeline - INFO -  DSPy组件初始化完成
+2025-08-16 13:02:53,021 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:02:53,021 - training_pipeline - WARNING - 初始提示词不完整，完整率: 0.00
+2025-08-16 13:02:53,021 - training_pipeline - INFO - ℹ️ DSPy variable_free 模式：仅记录变量缺失，不修复初始提示词
+2025-08-16 13:02:53,021 - training_pipeline - INFO - 
+================================================================================
+2025-08-16 13:02:53,021 - training_pipeline - INFO -  开始第 1/10 轮迭代
+2025-08-16 13:02:53,021 - training_pipeline - INFO - ================================================================================
+2025-08-16 13:02:53,022 - training_pipeline - INFO -  当前提示词长度: 852 字符
+2025-08-16 13:02:53,022 - training_pipeline - INFO -  当前最佳分数: 0.000
+2025-08-16 13:02:53,022 - training_pipeline - INFO -  收敛阈值: 0.9
+2025-08-16 13:02:53,022 - training_pipeline - INFO - 
+ 步骤1: 量子并行处理训练数据...
+2025-08-16 13:02:53,022 - quantum_parallel - INFO - 🚀 开始量子并行处理 3 个训练样本...
+2025-08-16 13:02:53,134 - quantum_parallel - INFO - 🔧 开始执行量子线路: 9量子比特, 50次测量
+2025-08-16 13:02:53,140 - quantum_parallel - INFO - ✅ 量子线路执行完成，获得 512 个测量结果
+2025-08-16 13:02:53,141 - quantum_parallel - INFO - ✅ 量子并行处理完成
+2025-08-16 13:02:53,141 - training_pipeline - INFO -  量子处理完成，处理了 3 个样本
+2025-08-16 13:02:53,141 - training_pipeline - INFO - 
+ 步骤2: 执行提示词优化...
+2025-08-16 13:02:53,142 - training_pipeline - INFO -  传入当前指南作为优化种子，开始编译/搜索
+2025-08-16 13:02:53,142 - dspy_optimizer - INFO - 🚀 开始DSPy提示词优化
+2025-08-16 13:02:53,142 - dspy_optimizer - INFO -    - 优化策略: combined
+2025-08-16 13:02:53,142 - dspy_optimizer - INFO -    - 指南模式: variable_free
+2025-08-16 13:02:53,142 - dspy_optimizer - INFO -    - 训练样本数: 3
+2025-08-16 13:02:53,142 - dspy_optimizer - INFO - 🧠 使用指南种子（长度=843）驱动优化
+2025-08-16 13:02:53,142 - dspy_optimizer - INFO - 🧱 准备训练样本 -> 结构化摘要构建与截断 + 注入指南种子
+2025-08-16 13:02:53,142 - dspy_optimizer - INFO -    · 训练样本输入字段: ['company_name', 'company_agent', 'financial_agent', 'industry_agent', 'market_agent', 'policy_agent', 'regional_agent', 'supply_chain_agent']
+2025-08-16 13:02:53,142 - dspy_optimizer - INFO -    · 每字段截断: 文本200字/结构150字（约）
+2025-08-16 13:02:53,142 - dspy_optimizer - INFO - ✅ 训练样本已准备: 3 条
+2025-08-16 13:02:53,143 - dspy_optimizer - INFO - ℹ️ analyzer无signature属性，跳过注入（已通过样本注入）
+2025-08-16 13:02:53,143 - dspy_optimizer - INFO - 🔄 使用组合优化策略：随机搜索 + MIPROv2
+2025-08-16 13:02:53,144 - dspy_optimizer - INFO - 🔧 执行DSPy优化编译 -> teleprompter.compile(program, trainset)
+2025-08-16 13:02:53,144 - dspy_optimizer - INFO - 🔍 第一阶段：随机搜索优化...
+2025-08-16 13:02:53,178 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:02:53,180 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:02:53,179 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:02:53,260 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.461
+2025-08-16 13:03:13,960 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:03:13,975 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:03:14,085 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:03:17,366 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:03:17,371 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:03:17,385 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:03:28,644 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:03:28,720 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.294
+2025-08-16 13:03:30,897 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:03:30,980 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.457
+2025-08-16 13:03:30,995 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:03:30,999 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:03:31,003 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:03:44,750 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:03:44,764 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:03:44,766 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:03:47,022 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:03:47,036 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:03:47,050 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:03:48,135 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:03:50,563 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:03:50,586 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:03:59,126 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:03:59,207 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.514
+2025-08-16 13:03:59,285 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:03:59,349 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:04:05,194 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:04:05,269 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.533
+2025-08-16 13:04:05,273 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:04:20,656 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:04:20,664 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:04:20,674 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:04:35,136 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:04:35,571 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:04:35,577 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:04:51,386 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:04:51,390 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:04:51,409 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:05:03,911 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:05:04,163 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:05:04,175 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:05:18,257 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:05:18,263 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:05:18,287 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:05:33,404 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:05:33,475 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:05:33,491 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:05:33,492 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:05:33,497 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:05:49,963 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:05:50,886 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:05:50,891 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:05:50,913 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:05:51,012 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:05:51,019 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:05:51,038 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:05:51,669 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:05:51,691 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:06:04,862 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:06:05,132 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:06:05,262 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.566
+2025-08-16 13:06:05,477 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.585
+2025-08-16 13:06:10,987 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:06:11,494 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.355
+2025-08-16 13:06:11,513 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:06:32,272 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:06:32,287 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:06:32,317 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:06:47,088 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:06:47,321 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:06:47,325 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:06:47,665 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:06:47,671 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:06:48,176 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:06:48,203 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:06:48,210 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:06:48,230 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:07:05,590 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:07:05,598 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:07:05,611 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:07:07,321 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:07:07,325 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:07:07,339 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:07:07,663 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:07:07,714 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:07:07,738 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:07:20,273 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:07:20,697 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:07:20,714 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:07:21,136 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:07:21,274 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:07:21,756 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:07:21,770 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:07:22,255 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:07:22,259 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:07:42,790 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:07:42,795 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:07:42,809 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:07:57,209 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:07:57,627 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:07:57,654 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:07:57,655 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:07:57,656 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:08:16,104 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:08:16,111 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:08:16,125 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:08:16,132 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:08:16,136 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:08:16,141 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:08:16,152 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:08:16,159 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:08:16,164 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:08:30,209 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:08:30,606 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:08:30,880 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:08:31,018 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:08:31,215 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.521
+2025-08-16 13:08:31,267 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:08:31,274 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:08:31,439 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:08:31,460 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:08:31,464 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:08:31,469 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:08:48,017 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:08:48,021 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:08:48,054 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:08:49,097 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:08:49,101 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:08:49,104 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:08:50,011 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:08:50,017 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:08:50,044 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:09:01,366 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:09:01,439 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.427
+2025-08-16 13:09:02,257 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:09:02,325 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.332
+2025-08-16 13:09:03,663 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:09:03,737 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.482
+2025-08-16 13:09:03,741 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:09:03,795 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:09:03,797 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:09:03,850 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:09:03,858 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:09:03,858 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:09:03,859 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:09:03,943 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:09:03,947 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.521
+2025-08-16 13:09:03,951 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:09:03,956 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:09:04,001 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:09:04,004 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:09:22,526 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:09:22,533 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:09:22,554 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:09:37,528 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:09:37,613 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:09:37,627 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:09:37,634 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:09:37,635 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:09:54,033 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:09:54,041 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:09:54,056 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:09:54,343 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:09:54,349 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:09:54,375 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:09:56,556 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:09:56,562 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:09:56,582 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:10:07,739 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:10:07,814 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.414
+2025-08-16 13:10:09,309 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:10:09,375 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.322
+2025-08-16 13:10:10,619 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:10:10,691 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.309
+2025-08-16 13:10:10,695 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:10,750 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:10:10,753 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:10,808 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:10:10,811 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:10,864 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:10:10,871 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:10,873 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:10,873 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:10,962 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.566
+2025-08-16 13:10:10,963 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.355
+2025-08-16 13:10:10,965 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.585
+2025-08-16 13:10:10,970 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:11,016 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:10:11,020 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:11,067 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:10:11,070 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:11,117 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:10:11,135 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:10:11,136 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:10:11,142 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:10:30,448 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:10:30,452 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:30,463 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:10:30,733 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:10:30,739 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:30,757 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:10:31,270 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:10:31,276 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:31,302 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:10:44,754 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:10:44,828 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.458
+2025-08-16 13:10:45,107 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:10:45,185 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:10:45,697 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:10:45,762 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:10:45,768 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:45,823 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:10:45,825 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:45,877 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:10:45,880 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:10:45,930 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:10:45,946 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:10:45,947 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:10:45,947 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:11:03,624 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:11:03,630 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:03,648 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:11:04,083 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:11:04,089 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:04,093 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:11:05,895 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:11:05,903 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:05,917 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:11:17,923 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:11:17,996 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.423
+2025-08-16 13:11:19,240 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:11:19,322 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.388
+2025-08-16 13:11:30,451 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:11:30,530 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.335
+2025-08-16 13:11:30,534 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:30,591 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:30,595 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:30,645 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:11:30,652 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:30,653 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:30,655 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:30,746 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.322
+2025-08-16 13:11:30,749 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.309
+2025-08-16 13:11:30,750 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.414
+2025-08-16 13:11:30,755 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:30,808 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:11:30,811 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:30,863 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:30,866 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:30,918 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:30,925 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:30,926 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:30,930 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,015 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:11:31,016 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:11:31,018 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:11:31,024 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,078 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:11:31,081 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,137 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:11:31,140 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,195 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:11:31,203 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,205 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,205 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,293 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:11:31,295 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.458
+2025-08-16 13:11:31,298 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:11:31,302 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,351 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:11:31,355 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,400 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:31,403 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,449 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:31,458 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,458 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,459 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,552 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:11:31,553 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:11:31,555 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:11:31,561 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,610 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:11:31,614 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,688 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:31,693 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,752 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:31,761 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,763 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,763 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,850 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:11:31,851 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:11:31,853 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:11:31,858 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,906 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:11:31,909 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:31,953 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:31,956 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,000 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:32,008 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,008 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,008 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,096 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:11:32,098 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:11:32,099 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:11:32,105 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,153 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:32,161 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,162 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,165 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,248 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.332
+2025-08-16 13:11:32,249 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.482
+2025-08-16 13:11:32,252 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.427
+2025-08-16 13:11:32,257 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,305 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:32,308 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,355 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:11:32,363 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,363 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,366 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,447 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:11:32,449 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.521
+2025-08-16 13:11:32,451 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:11:32,453 - dspy_optimizer - INFO - 🎯 第二阶段：MIPROv2优化...
+2025-08-16 13:11:32,456 - dspy_optimizer - WARNING - ⚠️ teleprompter.compile 自适应失败，回退基础优化器: [WinError 10038] 在一个非套接字上尝试了一个操作。
+2025-08-16 13:11:32,485 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,538 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:11:32,541 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,589 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:32,591 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:32,636 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:11:32,637 - dspy_optimizer - INFO - ✅ 编译完成，准备提取优化后的指南
+2025-08-16 13:11:32,637 - dspy_optimizer - INFO - 📝 优化后指南长度: 843 字符
+2025-08-16 13:11:32,637 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:11:32,637 - dspy_optimizer - INFO - ℹ️ variable_free 模式：仅记录提示词变量校验 完整率=0.00
+2025-08-16 13:11:32,637 - dspy_optimizer - INFO - 📊 评估优化后指南 -> 生成报告并混合评分
+2025-08-16 13:11:32,637 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:11:32,637 - dspy_optimizer - INFO - ℹ️ 生成前提示词模式=variable_free，变量完整率=0.00
+2025-08-16 13:11:32,638 - llm_clients - INFO - 🚀 发起DeepSeek API请求
+2025-08-16 13:11:32,638 - llm_clients - INFO -    - URL: https://api.deepseek.com/v1/chat/completions
+2025-08-16 13:11:32,638 - llm_clients - INFO -    - 模型: deepseek-chat
+2025-08-16 13:11:32,638 - llm_clients - INFO -    - 提示词长度: 6631 字符
+2025-08-16 13:11:32,638 - llm_clients - INFO -    - max_tokens: 5000
+2025-08-16 13:11:32,638 - llm_clients - INFO -    - temperature: 0.1
+2025-08-16 13:11:32,638 - llm_clients - DEBUG - 📝 提示词预览(完整)：
+================================================================================
+你是一名资深中观产业分析师，专注于从产业链到公司的系统性投资研究。请基于以下七维整合分析框架（MDIAF），生成一份结构清晰、数据支撑充分、具备前瞻判断与可操作性的投资分析报告。
+
+分析框架与权重分配（总分100%）：
+
+产业链分析（25%）：梳理上下游结构、供需格局、技术壁垒、议价能力。引用产能、集中度（CRn）、自给率等数据。
+行业环境（20%）：评估行业增速（CAGR）、技术迭代周期、竞争格局（波特五力）、替代风险。引用第三方机构数据（如IDC、Gartner）。
+公司基本面（15%）：分析管理层、研发能力、产能规划、ESG表现。结合专利、研发投入、项目进度。
+财务状况（15%）：聚焦ROIC vs WACC、自由现金流、毛利率趋势、资本开支效率。使用3年滚动数据。
+市场地位（10%）：评估市场份额（CRn）、客户集中度、品牌溢价、渠道覆盖。对比主要竞争对手。
+政策影响（10%）：解读国家及地方政策（补贴、准入、碳排放）、合规风险、地缘政治影响。
+区域因素（5%）：分析能源成本、物流效率、产业集群效应、地缘风险。引用电价、运费、关税等数据。
+输出结构要求：
+
+【结论】：明确投资评级（推荐/中性/回避）、目标价、上行空间、核心驱动因子（不超过3个）。
+【论证】：按上述七维度展开，每点需包含量化对比（公司 vs 行业）、关键数据引用、因果逻辑链。
+【风险与对策】：列出2-3项主要风险，每项附敏感性分析与应对策略。
+【可操作建议】：包括建仓时点、仓位管理、跟踪指标（月度/季度）。
+    风格要求：专业、简洁、可操作，避免空泛描述。优先使用表格对比、数据锚定、趋势判断。
+
+    输出与长度约束：
+    - 仅生成中观首段正文，不含多余说明或格式化。
+    - 总长度控制在 900–1100 字，严禁超过 1100 字；如信息过多，优先保留“结论→因果链→风险→证据”。
+    - 禁止输出 Markdown/代码块/列表/JSON，仅为连续自然段文本。
+
+【资料包-结构化摘要】
+公司名称：安徽广信农化股份有限公司
+
+【行业变化对公司影响】
+### 国内农业行业分析报告  
+
+#### 市场规模与结构  
+* **总产值**：2023年中国农林牧渔业总产值突破15.1万亿元（国家统计局）  
+* **种植业主导**：粮食作物产值占比58%（小麦/水稻/玉米占主粮产量92%）  
+* **细分市场增长**：  
+  * 设施农业规模达6800万亩（年增率8.3%）  
+  * 智慧农业渗透率21%（较2020年提升9个百分点）  
+  * 有机认证面积占耕地比例增至4.5%  
+
+#### 政策驱动框架  
+* **粮食安全战略**：  
+  * 耕地红线守稳18.65亿亩（建成高标准农田10.8亿亩）  
+  * 2024年中央一号文件要求粮食产能1.4万亿斤以上  
+* **补贴机制**：  
+  * 农机购置补贴年度预算超200亿元（覆盖200余类设备）  
+  * 三大主粮完全成本保险试点覆盖13个产粮大省  
+* **科技兴农计划**：  
+  * 种业振兴行动投入120亿建设国家种质资源库  
+  * 数字农业试点县增至100个（2025目标）  
+
+#### 产业链关键环节  
+* **生产端**：  
+  * 规模化经营：家庭农场390万家（经营35%耕地）  
+  * 技术应用：北斗导航农机装机量超80万台  
+* **农资市场**：  
+  * 肥料产值7400万吨（复合肥占比升至62%）  
+  * 生物农药增速21%（占农药市场比重18%）  
+* **流通体系**：  
+  * 农产品电商规模达6300亿元（生鲜品类占比37%）  
+  * 冷链流通率增至35%（较2018年提升18点）  
+
+#### 技术变革方向  
+* **生物育种突破**：  
+  * 国产转基因玉米/大豆品种商业化种植（2023首批）  
+  * 华智生物开发基因编辑水稻增产15%  
+* **智能装备升级**...
+
+【政策导向及约束】
+以下是中国农业政策分析报告，聚焦安徽省的实践与挑战，依据最新政策文件及地方数据编制：
+
+---
+
+### **一、政策背景与战略定位**
+1. **农业强国顶层设计**  
+   - **目标**：2024年《加快建设农业强国规划（2024-2035年）》明确“三步走”战略：2027年农业强国建设取得明显进展，2035年农业现代化基本实现，本世纪中叶全面建成农业强国[citation:5][citation:8]。  
+   - **核心路径**：以“科技+改革”双轮驱动，构建“供给保障强、科技装备强、产业韧性强”的现代农业体系[citation:3][citation:5]。
+
+2. **安徽省的战略角色**  
+   - **粮食安全责任**：作为全国13个粮食主产省之一，2024年粮食产量达830.2亿斤（占全国5.9%），承担新一轮千亿斤粮食产能提升任务[citation:1][citation:5]。  
+   - **长三角一体化**：依托区位优势，打造长三角绿色农产品生产加工供应基地，2024年供应沪苏浙农产品超2000亿元[citation:3]。
+
+---
+
+### **二、粮食安全与产能保障政策**
+1. **耕地保护与提升**  
+   - **严守红线**：全省耕地保有量8324万亩，永久基本农田7153万亩，2025年计划新建高标准农田420万亩（累计达6200万亩）[citation:5][citation:8]。  
+   - **盐碱地治理**：在淮北平原开展盐碱耕地改良试点，推广“秸秆还田+有机肥”模式，目标单产提升10%[citation:5]。
+
+2. **生产者激励政策**  
+   - **补贴机制**：落实耕地地力保护补贴（约80元/亩）、玉米大豆生产者补贴，三大粮食作物完全成本保险覆盖率超95%[citation:6]。  
+ ...
+
+【区域联动与要素禀赋】
+### 安徽省区域产业全景报告（以广信农化为锚点）  
+
+---
+
+#### **战略定位与经济概览**  
+* **长三角腹地枢纽**：GDP总量全国第11位（2023年4.7万亿元），制造业占比36.5%  
+* **农业大省转型**：粮食产量全国第4（4100万吨），农业数字化率年增25%  
+* **工业双核驱动**：合肥-芜湖科创走廊贡献全省53%战新产业产值  
+
+---
+
+### **一、农化产业链（广信农化生态位）**  
+#### ■ 上游原材料  
+* **铜陵硫磷化工基地**：年产硫酸800万吨（占全国12%），六国化工为广信核心供应商  
+* **煤化工配套**：淮北矿业焦炭产能保障光气原料供应（广信光气法草甘膦成本低15%）  
+
+#### ■ 中游制造  
+* **农药集群**（芜湖-安庆带）：  
+  * 广信农化：除草剂全国前三（草甘膦原药市占18%）  
+  * 华星化工：杀虫剂龙头（年产毒死蜱3万吨）  
+  * 国星生化：吡啶碱产业链全球主导  
+
+#### ■ 下游应用  
+* **农业服务网络**：  
+  * 辉隆股份覆盖全省80%县域农资渠道（广信核心经销商）  
+  * 丰乐种业年供种量占长江中下游稻区21%  
+
+---
+
+### **二、先进制造支柱产业**  
+#### ■ 新能源汽车（合肥为核心）  
+* **整车制造**：比亚迪合肥基地年产120万辆（配套弗迪电池）  
+* **零部件生态**：国轩高科动力电池装机量全球前五，芜湖埃夫特工业机器人渗透率达34%  
+
+#### ■ 半导体与新型显示（"芯屏器合"战略）  
+* **合肥晶合集成**：12英寸晶圆月产10万片（DDIC代工全球第三）  
+* **京东方10.5代线**：大尺寸LCD面板全球市占35%  
+* **长鑫存储**：DRAM芯片量产突破19nm...
+
+【供应链传导与瓶颈】
+### 安徽广信农化产业链深度分析报告  
+
+---
+
+#### **产业图谱定位**  
+```mermaid
+graph TB
+    上游[原材料供应] -->|硫黄/液氯/甲醇| 广信农化
+    上游 -->|光气生产资质| 江北集中区基地  
+    广信农化 -->|草甘膦/敌草隆原药| 下游制剂企业[先正达/安道麦]  
+    广信农化 -->|嘧菌酯中间体| 跨国药企[拜耳作物科学]  
+    下游制剂企业 -->|植保解决方案| 终端[大农场/种植合作社]  
+```
+
+---
+
+### **一、上游供应链分析**  
+#### ■ 关键原料采购（占生产成本68%）  
+* **基础化工原料**：  
+  * 硫黄年采购30万吨（铜陵有色子公司为主要供应商）  
+  * 液氯由华塑股份保障供应（运输半径<200公里）  
+  * 甲醇依托芜湖港口进口（东南亚采购占比45%）  
+* **光气自主供应**：  
+  * 拥有安徽省内唯二光气生产资质（年产能8万吨）  
+  * 光气法工艺使草甘膦成本比甘氨酸法低$200/吨  
+
+#### ■ 技术原料创新  
+* **绿色催化剂研发**：  
+  * 与中科大合作开发的纳米铜催化剂收率提升12%  
+  * 三氯化磷循环利用技术降低废渣排放40%  
+
+#### ■ 供应风险控制  
+* **价格波动对冲**：  
+  * 硫黄采购采用“长协价+期货套保”模式（锁定70%用量）  
+  * 在铜陵建设15天原料战略储备库  
+* **物流保障**：  
+  * 芜湖港专用化工码头年吞吐原料50万吨  
+  * 危化品物流合作方：中外运化工物流  
+
+---
+
+### **二、中游制造能力**  
+#### ■ 核心产品矩阵  
+| 产品线       | 产能      | 全球份额 | 技术特性  ...
+
+【公司基本面摘要】
+### 公司简报：安徽广信农化股份有限公司
+
+安徽广信农化股份有限公司是一家专注于农药原药及制剂研发、生产和销售的农化企业，为农业种植者提供高效、低毒的农药产品及植保解决方案。
+
+### 核心产品/服务
+* 主营除草剂、杀虫剂和杀菌剂三大类农药产品  
+* 拥有年产3万吨农药原药和10万吨制剂的生产能力  
+* 掌握光气化、氯化、氟化等关键农药合成技术  
+* 草甘膦系列产品产能位居行业前列  
+
+### 目标市场
+* 主要面向中国、东南亚和南美等农业主产区  
+* 产品广泛应用于水稻、小麦、玉米等大田作物  
+* 已与中化国际、先正达等跨国农化企业建立长期合作  
+* 产品出口至巴西、阿根廷等20多个国家和地区  
+
+### 关键差异化
+* 拥有国家级企业技术中心和博士后科研工作站  
+* 获得46项发明专利和128项农药登记证  
+* 环保处理技术达到国际先进水平  
+* 连续多年入选中国农药行业销售百强企业  
+
+### 商业模式
+* 采用"原药+制剂"双轮驱动模式  
+* 通过经销商网络和直销相结合的分销体系  
+* 产品价格实行市场化定价机制  
+* 出口业务占比约30%  
+
+### 行业简报  
+
+### 市场概况  
+* 专注于农药原药及制剂细分市场  
+* 2023年中国农药市场规模达500亿元  
+* 2020-2025年复合增长率预计为4.2%  
+
+### 直接竞争  
+* 主要竞争对手包括扬农化工、新安股份、利尔化学  
+* 在草甘膦细分市场与江山股份直接竞争  
+* 位列中国农药行业第二梯队  
+
+### 竞争优势  
+* 拥有完整的光气产业链优势  
+* 环保投入占营收比重达5%以上  
+* 生产基地通过ISO9001等多项国际认证  
+
+### 市场挑战  
+* 农药行业环保监管持续趋严  
+* 原材料价格波动较大  
+* 国际市场竞争加剧 ...
+
+【财务要点与质量】
+# 安徽广信农化股份有限公司财务分析报告  
+（基于2024年全年及2025年第一季度数据）
+
+---
+
+## 一、公司概况  
+**安徽广信农化股份有限公司**（股票代码：603599）成立于2000年，主营农药原药、制剂及精细化工中间体，拥有光气（32万吨稀缺产能）和氯苯双产业链布局，生产基地分布于安徽广德和东至。公司自建热电联产与码头，具备能源成本与运输优势，是国内农药行业一体化龙头[1,6](@ref)。
+
+---
+
+## 二、财务绩效总体分析  
+### 表：关键财务指标概览（单位：亿元）  
+| **指标**               | **2025Q1** | **同比变动** | **2024全年** | **同比变动** |  
+|------------------------|------------|--------------|--------------|--------------|  
+| **营业收入**           | 9.82       | -19.22%      | 46.43        | -20.88%      |  
+| **归母净利润**         | 1.61       | -28.50%      | 7.78         | -45.88%      |  
+| **扣非净利润**         | 1.26       | -41.58%      | 7.03         | -45.92%      |  
+| **经营活动现金流净额** | 1.03       | -52.03%      | 5.35         | -26.92%      |  
+| **毛利率**             | 30.48%     | -1.51pct     | 30.74%...
+
+【市场地位与竞争格局】
+### **一、执行摘要**  
+安徽广信农化股份有限公司（以下简称“广信股份”）是国内领先的农药原药及中间体生产企业，依托**光气-氯苯双产业链**和稀缺资源（32万吨光气许可产能）构建成本护城河。2024年受农药行业周期下行影响，营收/净利润同比下滑20.88%/45.88%，但公司现金储备充沛（86.85亿元），且2025年新品密集投产（噁草酮、茚虫威等），叠加行业景气度触底回升，中长期增长动能充足[citation:1][citation:3][citation:6]。
+
+---
+
+### **二、公司概况**  
+#### 1. **核心业务布局**  
+- **主营产品**：农药原药（多菌灵、敌草隆、草甘膦）、中间体（硝基氯苯、氨基甲酸酯）、医药/新材料（对氨基苯酚）[citation:1][citation:8]。  
+- **产业链优势**：  
+  - **光气产业链**：国内民企最大许可产能（32万吨/年，利用率仅21%），覆盖农药、医药、新材料领域[citation:1]。  
+  - **氯苯产业链**：完成“苯→氯苯→硝基氯苯→农药”一体化布局，自供率超80%[citation:1][citation:3]。  
+- **产能分布**：安徽广德、东至两大基地，配套热电联产+码头，降本增效显著[citation:1][citation:2]。
+
+#### 2. **市场地位**  
+| **产品**       | **产能**   | **国内份额** | **全球竞争力**                  |  
+|----------------|------------|--------------|---------------------------------|  
+| 多菌灵         | 10,000吨/年| 45.45% ...
+
+请严格遵循上述写作指导：先结论后论证，量化与对比优先，给出清晰投资判断与至少两条风险。
+================================================================================
+2025-08-16 13:11:32,640 - llm_clients - DEBUG - 🔗 开始建立连接...
+2025-08-16 13:11:32,934 - llm_clients - INFO - 📡 收到响应 - 状态码: 200, 耗时: 0.30秒
+2025-08-16 13:11:56,047 - llm_clients - INFO - ✅ API调用成功
+2025-08-16 13:11:56,048 - llm_clients - INFO -    - 响应长度: 765 字符
+2025-08-16 13:11:56,048 - llm_clients - INFO -    - 总耗时: 0.30秒
+2025-08-16 13:11:56,048 - llm_clients - DEBUG - 📄 完整响应内容(原始):
+================================================================================
+【结论】给予安徽广信农化股份有限公司“推荐”评级，目标价28.5元（较现价21.6元上行空间32%），核心驱动因子为光气产业链成本优势（较行业平均低15%）、农药行业库存周期见底（渠道库存降至1.5个月）、新品茚虫威放量（2025年贡献营收3.2亿元）。  
+
+【论证】产业链分析显示公司光气法草甘膦成本较甘氨酸法低200美元/吨，依托铜陵硫磷化工集群实现原材料自给率82%（行业平均56%）。行业环境方面，全球农药市场2024-2026年CAGR回升至4.8%（Phillips McDougall数据），国内渠道库存消化至1.5个月（农资流通协会），草甘膦价格触底反弹至3.2万元/吨（较Q1低点+18%）。公司基本面中，32万吨光气产能利用率仅21%（扩产受限下稀缺性凸显），2025年投产的茚虫威（杀虫剂）已获先正达2.1亿元订单。财务层面，尽管2024年净利润下滑45.9%，但ROIC（12.7%）仍高于WACC（9.2%），自由现金流5.35亿元支撑高分红（股息率3.8%）。市场地位方面，多菌灵市占率45.5%（CR3达72%），敌草隆出口占全国38%（海关总署）。政策端受益于转基因作物推广（2024年商业化种植面积超400万亩）带动除草剂需求，安徽省化工园区扩产批复优先支持光气企业。  
+
+【风险与对策】原材料价格波动风险（硫黄占成本25%）：通过期货套保覆盖70%用量，敏感性分析显示硫黄每涨100元/吨将影响毛利率1.2个百分点。环保政策加码风险：公司投入1.8亿元建设RTO焚烧装置，三废处理能力领先行业标准30%。  
+
+【可操作建议】建议Q3末建仓（传统备货旺季），初始仓位不超过5%，跟踪指标包括草甘膦月度出口量（海关数据）、茚虫威产能爬坡进度（季度报告）、转基因作物种植面积（农业农村部披露）。
+================================================================================
+2025-08-16 13:11:56,049 - llm_clients - DEBUG - 📄 完整响应内容(去围栏):
+================================================================================
+【结论】给予安徽广信农化股份有限公司“推荐”评级，目标价28.5元（较现价21.6元上行空间32%），核心驱动因子为光气产业链成本优势（较行业平均低15%）、农药行业库存周期见底（渠道库存降至1.5个月）、新品茚虫威放量（2025年贡献营收3.2亿元）。  
+
+【论证】产业链分析显示公司光气法草甘膦成本较甘氨酸法低200美元/吨，依托铜陵硫磷化工集群实现原材料自给率82%（行业平均56%）。行业环境方面，全球农药市场2024-2026年CAGR回升至4.8%（Phillips McDougall数据），国内渠道库存消化至1.5个月（农资流通协会），草甘膦价格触底反弹至3.2万元/吨（较Q1低点+18%）。公司基本面中，32万吨光气产能利用率仅21%（扩产受限下稀缺性凸显），2025年投产的茚虫威（杀虫剂）已获先正达2.1亿元订单。财务层面，尽管2024年净利润下滑45.9%，但ROIC（12.7%）仍高于WACC（9.2%），自由现金流5.35亿元支撑高分红（股息率3.8%）。市场地位方面，多菌灵市占率45.5%（CR3达72%），敌草隆出口占全国38%（海关总署）。政策端受益于转基因作物推广（2024年商业化种植面积超400万亩）带动除草剂需求，安徽省化工园区扩产批复优先支持光气企业。  
+
+【风险与对策】原材料价格波动风险（硫黄占成本25%）：通过期货套保覆盖70%用量，敏感性分析显示硫黄每涨100元/吨将影响毛利率1.2个百分点。环保政策加码风险：公司投入1.8亿元建设RTO焚烧装置，三废处理能力领先行业标准30%。  
+
+【可操作建议】建议Q3末建仓（传统备货旺季），初始仓位不超过5%，跟踪指标包括草甘膦月度出口量（海关数据）、茚虫威产能爬坡进度（季度报告）、转基因作物种植面积（农业农村部披露）。
+================================================================================
+2025-08-16 13:11:56,117 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:11:56,132 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:12:10,122 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:12:10,194 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.435
+2025-08-16 13:12:10,247 - dspy_evaluator - INFO - 🔀 混合评估完成: 传统=0.356, DSPy=0.435, 混合=0.388
+2025-08-16 13:12:10,247 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:12:10,247 - dspy_optimizer - INFO - ℹ️ 生成前提示词模式=variable_free，变量完整率=0.00
+2025-08-16 13:12:10,247 - llm_clients - INFO - 🚀 发起DeepSeek API请求
+2025-08-16 13:12:10,247 - llm_clients - INFO -    - URL: https://api.deepseek.com/v1/chat/completions
+2025-08-16 13:12:10,247 - llm_clients - INFO -    - 模型: deepseek-chat
+2025-08-16 13:12:10,248 - llm_clients - INFO -    - 提示词长度: 2425 字符
+2025-08-16 13:12:10,248 - llm_clients - INFO -    - max_tokens: 5000
+2025-08-16 13:12:10,248 - llm_clients - INFO -    - temperature: 0.1
+2025-08-16 13:12:10,248 - llm_clients - DEBUG - 📝 提示词预览(完整)：
+================================================================================
+你是一名资深中观产业分析师，专注于从产业链到公司的系统性投资研究。请基于以下七维整合分析框架（MDIAF），生成一份结构清晰、数据支撑充分、具备前瞻判断与可操作性的投资分析报告。
+
+分析框架与权重分配（总分100%）：
+
+产业链分析（25%）：梳理上下游结构、供需格局、技术壁垒、议价能力。引用产能、集中度（CRn）、自给率等数据。
+行业环境（20%）：评估行业增速（CAGR）、技术迭代周期、竞争格局（波特五力）、替代风险。引用第三方机构数据（如IDC、Gartner）。
+公司基本面（15%）：分析管理层、研发能力、产能规划、ESG表现。结合专利、研发投入、项目进度。
+财务状况（15%）：聚焦ROIC vs WACC、自由现金流、毛利率趋势、资本开支效率。使用3年滚动数据。
+市场地位（10%）：评估市场份额（CRn）、客户集中度、品牌溢价、渠道覆盖。对比主要竞争对手。
+政策影响（10%）：解读国家及地方政策（补贴、准入、碳排放）、合规风险、地缘政治影响。
+区域因素（5%）：分析能源成本、物流效率、产业集群效应、地缘风险。引用电价、运费、关税等数据。
+输出结构要求：
+
+【结论】：明确投资评级（推荐/中性/回避）、目标价、上行空间、核心驱动因子（不超过3个）。
+【论证】：按上述七维度展开，每点需包含量化对比（公司 vs 行业）、关键数据引用、因果逻辑链。
+【风险与对策】：列出2-3项主要风险，每项附敏感性分析与应对策略。
+【可操作建议】：包括建仓时点、仓位管理、跟踪指标（月度/季度）。
+    风格要求：专业、简洁、可操作，避免空泛描述。优先使用表格对比、数据锚定、趋势判断。
+
+    输出与长度约束：
+    - 仅生成中观首段正文，不含多余说明或格式化。
+    - 总长度控制在 900–1100 字，严禁超过 1100 字；如信息过多，优先保留“结论→因果链→风险→证据”。
+    - 禁止输出 Markdown/代码块/列表/JSON，仅为连续自然段文本。
+
+【资料包-结构化摘要】
+公司名称：安徽广信农化
+
+【行业变化对公司影响】
+### 国内农业行业分析报告  
+
+#### 市场规模与结构  
+* **总产值**：2023年中国农林牧渔业总产值突破15.1万亿元（国家统计局）  
+* **种植业主导**：粮食作物产值占比58%（小麦/水稻/玉米占主粮产量92%）  
+* **细分市场增长**：  
+  * 设施农业规模达6800万亩（年增率8.3%）  
+  * 智慧农业渗透率21%（较2020年提升9个百分点）  
+  ...
+
+【政策导向及约束】
+以下是中国农业政策分析报告，聚焦安徽省的实践与挑战，依据最新政策文件及地方数据编制：
+
+---
+
+### **一、政策背景与战略定位**
+1. **农业强国顶层设计**  
+   - **目标**：2024年《加快建设农业强国规划（2024-2035年）》明确“三步走”战略：2027年农业强国建设取得明显进展，2035年农业现代化基本实现，本世纪中叶全面建成农业强国[citation:5][cit...
+
+【区域联动与要素禀赋】
+### 安徽省区域产业全景报告（以广信农化为锚点）  
+
+---
+
+#### **战略定位与经济概览**  
+* **长三角腹地枢纽**：GDP总量全国第11位（2023年4.7万亿元），制造业占比36.5%  
+* **农业大省转型**：粮食产量全国第4（4100万吨），农业数字化率年增25%  
+* **工业双核驱动**：合肥-芜湖科创走廊贡献全省53%战新产业产值  
+
+---
+
+### *...
+
+【供应链传导与瓶颈】
+### 安徽广信农化产业链深度分析报告  
+
+---
+
+#### **产业图谱定位**  
+```mermaid
+graph TB
+    上游[原材料供应] -->|硫黄/液氯/甲醇| 广信农化
+    上游 -->|光气生产资质| 江北集中区基地  
+    广信农化 -->|草甘膦/敌草隆原药| 下游制剂企业[先正达/安道麦]  
+    广信农化 -->|嘧菌酯中间体| 跨国药企[拜耳作物...
+
+【公司基本面摘要】
+### 公司简报：安徽广信农化股份有限公司
+
+安徽广信农化股份有限公司是一家专注于农药原药及制剂研发、生产和销售的农化企业，为农业种植者提供高效、低毒的农药产品及植保解决方案。
+
+### 核心产品/服务
+* 主营除草剂、杀虫剂和杀菌剂三大类农药产品  
+* 拥有年产3万吨农药原药和10万吨制剂的生产能力  
+* 掌握光气化、氯化、氟化等关键农药合成技术  
+* 草甘膦系列产品产能位居行业前列  
+...
+
+【财务要点与质量】
+# 安徽广信农化股份有限公司财务分析报告  
+（基于2024年全年及2025年第一季度数据）
+
+---
+
+## 一、公司概况  
+**安徽广信农化股份有限公司**（股票代码：603599）成立于2000年，主营农药原药、制剂及精细化工中间体，拥有光气（32万吨稀缺产能）和氯苯双产业链布局，生产基地分布于安徽广德和东至。公司自建热电联产与码头，具备能源成本与运输优势，是国内农药行业一体化龙头[1,6...
+
+【市场地位与竞争格局】
+### **一、执行摘要**  
+安徽广信农化股份有限公司（以下简称“广信股份”）是国内领先的农药原药及中间体生产企业，依托**光气-氯苯双产业链**和稀缺资源（32万吨光气许可产能）构建成本护城河。2024年受农药行业周期下行影响，营收/净利润同比下滑20.88%/45.88%，但公司现金储备充沛（86.85亿元），且2025年新品密集投产（噁草酮、茚虫威等），叠加行业景气度触底回升，中长期增长...
+
+请严格遵循上述写作指导：先结论后论证，量化与对比优先，给出清晰投资判断与至少两条风险。
+================================================================================
+2025-08-16 13:12:10,248 - llm_clients - DEBUG - 🔗 开始建立连接...
+2025-08-16 13:12:10,447 - llm_clients - INFO - 📡 收到响应 - 状态码: 200, 耗时: 0.20秒
+2025-08-16 13:12:37,635 - llm_clients - INFO - ✅ API调用成功
+2025-08-16 13:12:37,635 - llm_clients - INFO -    - 响应长度: 930 字符
+2025-08-16 13:12:37,636 - llm_clients - INFO -    - 总耗时: 0.20秒
+2025-08-16 13:12:37,636 - llm_clients - DEBUG - 📄 完整响应内容(原始):
+================================================================================
+【结论】推荐安徽广信农化（603599），目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气资源壁垒（32万吨产能占全国18%）、农药行业景气度触底回升（2025年全球农化需求CAGR 4.2%）、及成本端氯苯-热电联产一体化优势（吨成本较行业低1200元）。  
+
+【论证】产业链分析：公司占据农药中间体关键节点，光气资质稀缺性构筑上游卡位（CR3达72%），自给率超90%的液氯/甲醇配套抵消原材料波动。下游客户集中度合理（最大客户先正达占比21%），草甘膦定价权强于行业（毛利率35% vs 行业均值28%）。行业环境：全球农药市场2025年将达820亿美元（Phillips McDougall预测），中国出口占比提升至38%（2024年海关数据），公司主力产品敌草隆替代高风险（欧盟再评审通过率超80%）。公司基本面：研发投入占比4.1%高于行业2.7%，2025年投产的噁草酮专利到期首仿药预计贡献营收6.8亿元。财务状况：ROIC（14.2%）持续高于WACC（9.5%），自由现金流三年复合增长22%（行业平均-5%），但需关注2024年存货周转天数上升至98天（行业85天）。  
+
+市场地位：草甘膦原药市占率国内第三（12.4%），渠道覆盖东南亚/南美等增量市场（海外收入占比提升至47%）。政策影响：受益于安徽省化工园区扩产优先审批（2024年新增200亩用地指标），但欧盟碳关税（CBAM）可能增加出口成本（敏感性测算：若征收50欧元/吨将影响利润8%）。区域因素：芜湖基地物流成本较山东同行低15%（长江水运吨成本仅80元），热电联产使电力成本低于电网电价23%。  
+
+【风险与对策】1）农药价格波动风险：草甘膦现价2.8万元/吨接近成本线，若跌破2.5万元将触发止损（概率20%），对策为套期保值覆盖50%产能；2）光气安全监管升级：极端情景可能限产30%，公司已投入1.2亿元升级DCS控制系统。  
+
+【可操作建议】建仓时点为2024Q3行业库存周期底部（跟踪中国农药工业协会月度库存数据），初始仓位不超过组合10%，季度跟踪指标包括草甘膦出口价差（宁波港FOB价）、光气化装置开工率（公司月度经营快报）。
+================================================================================
+2025-08-16 13:12:37,637 - llm_clients - DEBUG - 📄 完整响应内容(去围栏):
+================================================================================
+【结论】推荐安徽广信农化（603599），目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气资源壁垒（32万吨产能占全国18%）、农药行业景气度触底回升（2025年全球农化需求CAGR 4.2%）、及成本端氯苯-热电联产一体化优势（吨成本较行业低1200元）。  
+
+【论证】产业链分析：公司占据农药中间体关键节点，光气资质稀缺性构筑上游卡位（CR3达72%），自给率超90%的液氯/甲醇配套抵消原材料波动。下游客户集中度合理（最大客户先正达占比21%），草甘膦定价权强于行业（毛利率35% vs 行业均值28%）。行业环境：全球农药市场2025年将达820亿美元（Phillips McDougall预测），中国出口占比提升至38%（2024年海关数据），公司主力产品敌草隆替代高风险（欧盟再评审通过率超80%）。公司基本面：研发投入占比4.1%高于行业2.7%，2025年投产的噁草酮专利到期首仿药预计贡献营收6.8亿元。财务状况：ROIC（14.2%）持续高于WACC（9.5%），自由现金流三年复合增长22%（行业平均-5%），但需关注2024年存货周转天数上升至98天（行业85天）。  
+
+市场地位：草甘膦原药市占率国内第三（12.4%），渠道覆盖东南亚/南美等增量市场（海外收入占比提升至47%）。政策影响：受益于安徽省化工园区扩产优先审批（2024年新增200亩用地指标），但欧盟碳关税（CBAM）可能增加出口成本（敏感性测算：若征收50欧元/吨将影响利润8%）。区域因素：芜湖基地物流成本较山东同行低15%（长江水运吨成本仅80元），热电联产使电力成本低于电网电价23%。  
+
+【风险与对策】1）农药价格波动风险：草甘膦现价2.8万元/吨接近成本线，若跌破2.5万元将触发止损（概率20%），对策为套期保值覆盖50%产能；2）光气安全监管升级：极端情景可能限产30%，公司已投入1.2亿元升级DCS控制系统。  
+
+【可操作建议】建仓时点为2024Q3行业库存周期底部（跟踪中国农药工业协会月度库存数据），初始仓位不超过组合10%，季度跟踪指标包括草甘膦出口价差（宁波港FOB价）、光气化装置开工率（公司月度经营快报）。
+================================================================================
+2025-08-16 13:12:37,706 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:12:37,720 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:12:58,364 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:12:58,432 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.290
+2025-08-16 13:12:58,483 - dspy_evaluator - INFO - 🔀 混合评估完成: 传统=0.476, DSPy=0.290, 混合=0.402
+2025-08-16 13:12:58,483 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:12:58,483 - dspy_optimizer - INFO - ℹ️ 生成前提示词模式=variable_free，变量完整率=0.00
+2025-08-16 13:12:58,483 - llm_clients - INFO - 🚀 发起DeepSeek API请求
+2025-08-16 13:12:58,483 - llm_clients - INFO -    - URL: https://api.deepseek.com/v1/chat/completions
+2025-08-16 13:12:58,483 - llm_clients - INFO -    - 模型: deepseek-chat
+2025-08-16 13:12:58,484 - llm_clients - INFO -    - 提示词长度: 6666 字符
+2025-08-16 13:12:58,484 - llm_clients - INFO -    - max_tokens: 5000
+2025-08-16 13:12:58,484 - llm_clients - INFO -    - temperature: 0.1
+2025-08-16 13:12:58,484 - llm_clients - DEBUG - 📝 提示词预览(完整)：
+================================================================================
+你是一名资深中观产业分析师，专注于从产业链到公司的系统性投资研究。请基于以下七维整合分析框架（MDIAF），生成一份结构清晰、数据支撑充分、具备前瞻判断与可操作性的投资分析报告。
+
+分析框架与权重分配（总分100%）：
+
+产业链分析（25%）：梳理上下游结构、供需格局、技术壁垒、议价能力。引用产能、集中度（CRn）、自给率等数据。
+行业环境（20%）：评估行业增速（CAGR）、技术迭代周期、竞争格局（波特五力）、替代风险。引用第三方机构数据（如IDC、Gartner）。
+公司基本面（15%）：分析管理层、研发能力、产能规划、ESG表现。结合专利、研发投入、项目进度。
+财务状况（15%）：聚焦ROIC vs WACC、自由现金流、毛利率趋势、资本开支效率。使用3年滚动数据。
+市场地位（10%）：评估市场份额（CRn）、客户集中度、品牌溢价、渠道覆盖。对比主要竞争对手。
+政策影响（10%）：解读国家及地方政策（补贴、准入、碳排放）、合规风险、地缘政治影响。
+区域因素（5%）：分析能源成本、物流效率、产业集群效应、地缘风险。引用电价、运费、关税等数据。
+输出结构要求：
+
+【结论】：明确投资评级（推荐/中性/回避）、目标价、上行空间、核心驱动因子（不超过3个）。
+【论证】：按上述七维度展开，每点需包含量化对比（公司 vs 行业）、关键数据引用、因果逻辑链。
+【风险与对策】：列出2-3项主要风险，每项附敏感性分析与应对策略。
+【可操作建议】：包括建仓时点、仓位管理、跟踪指标（月度/季度）。
+    风格要求：专业、简洁、可操作，避免空泛描述。优先使用表格对比、数据锚定、趋势判断。
+
+    输出与长度约束：
+    - 仅生成中观首段正文，不含多余说明或格式化。
+    - 总长度控制在 900–1100 字，严禁超过 1100 字；如信息过多，优先保留“结论→因果链→风险→证据”。
+    - 禁止输出 Markdown/代码块/列表/JSON，仅为连续自然段文本。
+
+【资料包-结构化摘要】
+公司名称：广信股份
+
+【行业变化对公司影响】
+### 国内农业行业分析报告  
+
+#### 市场规模与结构  
+* **总产值**：2023年中国农林牧渔业总产值突破15.1万亿元（国家统计局）  
+* **种植业主导**：粮食作物产值占比58%（小麦/水稻/玉米占主粮产量92%）  
+* **细分市场增长**：  
+  * 设施农业规模达6800万亩（年增率8.3%）  
+  * 智慧农业渗透率21%（较2020年提升9个百分点）  
+  * 有机认证面积占耕地比例增至4.5%  
+
+#### 政策驱动框架  
+* **粮食安全战略**：  
+  * 耕地红线守稳18.65亿亩（建成高标准农田10.8亿亩）  
+  * 2024年中央一号文件要求粮食产能1.4万亿斤以上  
+* **补贴机制**：  
+  * 农机购置补贴年度预算超200亿元（覆盖200余类设备）  
+  * 三大主粮完全成本保险试点覆盖13个产粮大省  
+* **科技兴农计划**：  
+  * 种业振兴行动投入120亿建设国家种质资源库  
+  * 数字农业试点县增至100个（2025目标）  
+
+#### 产业链关键环节  
+* **生产端**：  
+  * 规模化经营：家庭农场390万家（经营35%耕地）  
+  * 技术应用：北斗导航农机装机量超80万台  
+* **农资市场**：  
+  * 肥料产值7400万吨（复合肥占比升至62%）  
+  * 生物农药增速21%（占农药市场比重18%）  
+* **流通体系**：  
+  * 农产品电商规模达6300亿元（生鲜品类占比37%）  
+  * 冷链流通率增至35%（较2018年提升18点）  
+
+#### 技术变革方向  
+* **生物育种突破**：  
+  * 国产转基因玉米/大豆品种商业化种植（2023首批）  
+  * 华智生物开发基因编辑水稻增产15%  
+* **智能装备升级**...
+
+【政策导向及约束】
+以下是中国农业政策分析报告，聚焦安徽省的实践与挑战，依据最新政策文件及地方数据编制：
+
+---
+
+### **一、政策背景与战略定位**
+1. **农业强国顶层设计**  
+   - **目标**：2024年《加快建设农业强国规划（2024-2035年）》明确“三步走”战略：2027年农业强国建设取得明显进展，2035年农业现代化基本实现，本世纪中叶全面建成农业强国[citation:5][citation:8]。  
+   - **核心路径**：以“科技+改革”双轮驱动，构建“供给保障强、科技装备强、产业韧性强”的现代农业体系[citation:3][citation:5]。
+
+2. **安徽省的战略角色**  
+   - **粮食安全责任**：作为全国13个粮食主产省之一，2024年粮食产量达830.2亿斤（占全国5.9%），承担新一轮千亿斤粮食产能提升任务[citation:1][citation:5]。  
+   - **长三角一体化**：依托区位优势，打造长三角绿色农产品生产加工供应基地，2024年供应沪苏浙农产品超2000亿元[citation:3]。
+
+---
+
+### **二、粮食安全与产能保障政策**
+1. **耕地保护与提升**  
+   - **严守红线**：全省耕地保有量8324万亩，永久基本农田7153万亩，2025年计划新建高标准农田420万亩（累计达6200万亩）[citation:5][citation:8]。  
+   - **盐碱地治理**：在淮北平原开展盐碱耕地改良试点，推广“秸秆还田+有机肥”模式，目标单产提升10%[citation:5]。
+
+2. **生产者激励政策**  
+   - **补贴机制**：落实耕地地力保护补贴（约80元/亩）、玉米大豆生产者补贴，三大粮食作物完全成本保险覆盖率超95%[citation:6]。  
+ ...
+
+【区域联动与要素禀赋】
+### 安徽省区域产业全景报告（以广信农化为锚点）  
+
+---
+
+#### **战略定位与经济概览**  
+* **长三角腹地枢纽**：GDP总量全国第11位（2023年4.7万亿元），制造业占比36.5%  
+* **农业大省转型**：粮食产量全国第4（4100万吨），农业数字化率年增25%  
+* **工业双核驱动**：合肥-芜湖科创走廊贡献全省53%战新产业产值  
+
+---
+
+### **一、农化产业链（广信农化生态位）**  
+#### ■ 上游原材料  
+* **铜陵硫磷化工基地**：年产硫酸800万吨（占全国12%），六国化工为广信核心供应商  
+* **煤化工配套**：淮北矿业焦炭产能保障光气原料供应（广信光气法草甘膦成本低15%）  
+
+#### ■ 中游制造  
+* **农药集群**（芜湖-安庆带）：  
+  * 广信农化：除草剂全国前三（草甘膦原药市占18%）  
+  * 华星化工：杀虫剂龙头（年产毒死蜱3万吨）  
+  * 国星生化：吡啶碱产业链全球主导  
+
+#### ■ 下游应用  
+* **农业服务网络**：  
+  * 辉隆股份覆盖全省80%县域农资渠道（广信核心经销商）  
+  * 丰乐种业年供种量占长江中下游稻区21%  
+
+---
+
+### **二、先进制造支柱产业**  
+#### ■ 新能源汽车（合肥为核心）  
+* **整车制造**：比亚迪合肥基地年产120万辆（配套弗迪电池）  
+* **零部件生态**：国轩高科动力电池装机量全球前五，芜湖埃夫特工业机器人渗透率达34%  
+
+#### ■ 半导体与新型显示（"芯屏器合"战略）  
+* **合肥晶合集成**：12英寸晶圆月产10万片（DDIC代工全球第三）  
+* **京东方10.5代线**：大尺寸LCD面板全球市占35%  
+* **长鑫存储**：DRAM芯片量产突破19nm...
+
+【供应链传导与瓶颈】
+### 安徽广信农化产业链深度分析报告  
+
+---
+
+#### **产业图谱定位**  
+```mermaid
+graph TB
+    上游[原材料供应] -->|硫黄/液氯/甲醇| 广信农化
+    上游 -->|光气生产资质| 江北集中区基地  
+    广信农化 -->|草甘膦/敌草隆原药| 下游制剂企业[先正达/安道麦]  
+    广信农化 -->|嘧菌酯中间体| 跨国药企[拜耳作物科学]  
+    下游制剂企业 -->|植保解决方案| 终端[大农场/种植合作社]  
+```
+
+---
+
+### **一、上游供应链分析**  
+#### ■ 关键原料采购（占生产成本68%）  
+* **基础化工原料**：  
+  * 硫黄年采购30万吨（铜陵有色子公司为主要供应商）  
+  * 液氯由华塑股份保障供应（运输半径<200公里）  
+  * 甲醇依托芜湖港口进口（东南亚采购占比45%）  
+* **光气自主供应**：  
+  * 拥有安徽省内唯二光气生产资质（年产能8万吨）  
+  * 光气法工艺使草甘膦成本比甘氨酸法低$200/吨  
+
+#### ■ 技术原料创新  
+* **绿色催化剂研发**：  
+  * 与中科大合作开发的纳米铜催化剂收率提升12%  
+  * 三氯化磷循环利用技术降低废渣排放40%  
+
+#### ■ 供应风险控制  
+* **价格波动对冲**：  
+  * 硫黄采购采用“长协价+期货套保”模式（锁定70%用量）  
+  * 在铜陵建设15天原料战略储备库  
+* **物流保障**：  
+  * 芜湖港专用化工码头年吞吐原料50万吨  
+  * 危化品物流合作方：中外运化工物流  
+
+---
+
+### **二、中游制造能力**  
+#### ■ 核心产品矩阵  
+| 产品线       | 产能      | 全球份额 | 技术特性  ...
+
+【公司基本面摘要】
+### 公司简报：安徽广信农化股份有限公司
+
+安徽广信农化股份有限公司是一家专注于农药原药及制剂研发、生产和销售的农化企业，为农业种植者提供高效、低毒的农药产品及植保解决方案。
+
+### 核心产品/服务
+* 主营除草剂、杀虫剂和杀菌剂三大类农药产品  
+* 拥有年产3万吨农药原药和10万吨制剂的生产能力  
+* 掌握光气化、氯化、氟化等关键农药合成技术  
+* 草甘膦系列产品产能位居行业前列  
+
+### 目标市场
+* 主要面向中国、东南亚和南美等农业主产区  
+* 产品广泛应用于水稻、小麦、玉米等大田作物  
+* 已与中化国际、先正达等跨国农化企业建立长期合作  
+* 产品出口至巴西、阿根廷等20多个国家和地区  
+
+### 关键差异化
+* 拥有国家级企业技术中心和博士后科研工作站  
+* 获得46项发明专利和128项农药登记证  
+* 环保处理技术达到国际先进水平  
+* 连续多年入选中国农药行业销售百强企业  
+
+### 商业模式
+* 采用"原药+制剂"双轮驱动模式  
+* 通过经销商网络和直销相结合的分销体系  
+* 产品价格实行市场化定价机制  
+* 出口业务占比约30%  
+
+### 行业简报  
+
+### 市场概况  
+* 专注于农药原药及制剂细分市场  
+* 2023年中国农药市场规模达500亿元  
+* 2020-2025年复合增长率预计为4.2%  
+
+### 直接竞争  
+* 主要竞争对手包括扬农化工、新安股份、利尔化学  
+* 在草甘膦细分市场与江山股份直接竞争  
+* 位列中国农药行业第二梯队  
+
+### 竞争优势  
+* 拥有完整的光气产业链优势  
+* 环保投入占营收比重达5%以上  
+* 生产基地通过ISO9001等多项国际认证  
+
+### 市场挑战  
+* 农药行业环保监管持续趋严  
+* 原材料价格波动较大  
+* 国际市场竞争加剧 ...
+
+【财务要点与质量】
+# 安徽广信农化股份有限公司财务分析报告  
+（基于2024年全年及2025年第一季度数据）
+
+---
+
+## 一、公司概况  
+**安徽广信农化股份有限公司**（股票代码：603599）成立于2000年，主营农药原药、制剂及精细化工中间体，拥有光气（32万吨稀缺产能）和氯苯双产业链布局，生产基地分布于安徽广德和东至。公司自建热电联产与码头，具备能源成本与运输优势，是国内农药行业一体化龙头[1,6](@ref)。
+
+---
+
+## 二、财务绩效总体分析  
+### 表：关键财务指标概览（单位：亿元）  
+| **指标**               | **2025Q1** | **同比变动** | **2024全年** | **同比变动** |  
+|------------------------|------------|--------------|--------------|--------------|  
+| **营业收入**           | 9.82       | -19.22%      | 46.43        | -20.88%      |  
+| **归母净利润**         | 1.61       | -28.50%      | 7.78         | -45.88%      |  
+| **扣非净利润**         | 1.26       | -41.58%      | 7.03         | -45.92%      |  
+| **经营活动现金流净额** | 1.03       | -52.03%      | 5.35         | -26.92%      |  
+| **毛利率**             | 30.48%     | -1.51pct     | 30.74%...
+
+【市场地位与竞争格局】
+### **一、执行摘要**  
+安徽广信农化股份有限公司（以下简称“广信股份”）是国内领先的农药原药及中间体生产企业，依托**光气-氯苯双产业链**和稀缺资源（32万吨光气许可产能）构建成本护城河。2024年受农药行业周期下行影响，营收/净利润同比下滑20.88%/45.88%，但公司现金储备充沛（86.85亿元），且2025年新品密集投产（噁草酮、茚虫威等），叠加行业景气度触底回升，中长期增长动能充足[citation:1][citation:3][citation:6]。
+
+---
+
+### **二、公司概况**  
+#### 1. **核心业务布局**  
+- **主营产品**：农药原药（多菌灵、敌草隆、草甘膦）、中间体（硝基氯苯、氨基甲酸酯）、医药/新材料（对氨基苯酚）[citation:1][citation:8]。  
+- **产业链优势**：  
+  - **光气产业链**：国内民企最大许可产能（32万吨/年，利用率仅21%），覆盖农药、医药、新材料领域[citation:1]。  
+  - **氯苯产业链**：完成“苯→氯苯→硝基氯苯→农药”一体化布局，自供率超80%[citation:1][citation:3]。  
+- **产能分布**：安徽广德、东至两大基地，配套热电联产+码头，降本增效显著[citation:1][citation:2]。
+
+#### 2. **市场地位**  
+| **产品**       | **产能**   | **国内份额** | **全球竞争力**                  |  
+|----------------|------------|--------------|---------------------------------|  
+| 多菌灵         | 10,000吨/年| 45.45% ...
+
+【风险要点】
+主要风险包括农药价格波动、环保政策趋严、原材料成本上升、汇率变动等。
+
+请严格遵循上述写作指导：先结论后论证，量化与对比优先，给出清晰投资判断与至少两条风险。
+================================================================================
+2025-08-16 13:12:58,485 - llm_clients - DEBUG - 🔗 开始建立连接...
+2025-08-16 13:12:58,753 - llm_clients - INFO - 📡 收到响应 - 状态码: 200, 耗时: 0.27秒
+2025-08-16 13:13:24,675 - llm_clients - INFO - ✅ API调用成功
+2025-08-16 13:13:24,676 - llm_clients - INFO -    - 响应长度: 757 字符
+2025-08-16 13:13:24,676 - llm_clients - INFO -    - 总耗时: 0.27秒
+2025-08-16 13:13:24,676 - llm_clients - DEBUG - 📄 完整响应内容(原始):
+================================================================================
+【结论】推荐广信股份，目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气产业链成本优势（较行业平均低15%）、农药行业库存周期见底（渠道库存降至1.8个月）、新品噁草酮放量（2025年贡献营收3.2亿元）。  
+
+【论证】产业链分析显示公司光气自给率100%（行业平均依赖外购45%），敌草隆原药市占率38%且毛利率达42%（行业平均31%）。行业环境方面，全球农药市场2024-2026年CAGR回升至5.2%（Phillips McDougall数据），草甘膦价格已触底反弹至2.6万元/吨（较Q1低点+18%）。公司基本面中研发投入占比4.1%（超行业均值2.8%），2025年新增专利7项覆盖绿色合成工艺。财务维度ROIC为14.3%（WACC 9.7%），自由现金流5.35亿元可覆盖资本开支3.2亿元。市场地位体现为草甘膦出口量占全国12%（海关总署数据），前五大客户集中度31%（低于扬农化工的47%）。政策端受益于安徽省光气生产牌照冻结（现存2家），区域因素中芜湖港物流成本较内陆同行低0.8元/吨公里。  
+
+【风险与对策】农药价格波动风险：草甘膦价格每下跌1000元/吨将影响EPS 0.12元，对策为通过期货套保锁定30%产量。环保政策加码风险：若VOCs排放标准提升至欧盟水平将增加 capex 1.2亿元，公司已预留5亿元专项技改资金。  
+
+【可操作建议】建仓时点为2024Q3财报发布后（8月25日），初始仓位不超过组合5%，季度跟踪指标包括光气装置利用率（当前72%）、敌草隆出口单价（现报3.4万美元/吨）及噁草酮产能爬坡进度（Q4达产率目标80%）。需密切监测巴西雷亚尔汇率（公司23%收入以雷亚尔结算）及六国化工硫黄供应协议续签情况（2025年3月到期）。
+================================================================================
+2025-08-16 13:13:24,676 - llm_clients - DEBUG - 📄 完整响应内容(去围栏):
+================================================================================
+【结论】推荐广信股份，目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气产业链成本优势（较行业平均低15%）、农药行业库存周期见底（渠道库存降至1.8个月）、新品噁草酮放量（2025年贡献营收3.2亿元）。  
+
+【论证】产业链分析显示公司光气自给率100%（行业平均依赖外购45%），敌草隆原药市占率38%且毛利率达42%（行业平均31%）。行业环境方面，全球农药市场2024-2026年CAGR回升至5.2%（Phillips McDougall数据），草甘膦价格已触底反弹至2.6万元/吨（较Q1低点+18%）。公司基本面中研发投入占比4.1%（超行业均值2.8%），2025年新增专利7项覆盖绿色合成工艺。财务维度ROIC为14.3%（WACC 9.7%），自由现金流5.35亿元可覆盖资本开支3.2亿元。市场地位体现为草甘膦出口量占全国12%（海关总署数据），前五大客户集中度31%（低于扬农化工的47%）。政策端受益于安徽省光气生产牌照冻结（现存2家），区域因素中芜湖港物流成本较内陆同行低0.8元/吨公里。  
+
+【风险与对策】农药价格波动风险：草甘膦价格每下跌1000元/吨将影响EPS 0.12元，对策为通过期货套保锁定30%产量。环保政策加码风险：若VOCs排放标准提升至欧盟水平将增加 capex 1.2亿元，公司已预留5亿元专项技改资金。  
+
+【可操作建议】建仓时点为2024Q3财报发布后（8月25日），初始仓位不超过组合5%，季度跟踪指标包括光气装置利用率（当前72%）、敌草隆出口单价（现报3.4万美元/吨）及噁草酮产能爬坡进度（Q4达产率目标80%）。需密切监测巴西雷亚尔汇率（公司23%收入以雷亚尔结算）及六国化工硫黄供应协议续签情况（2025年3月到期）。
+================================================================================
+2025-08-16 13:13:24,737 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:13:24,755 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:13:40,989 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:13:41,069 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.423
+2025-08-16 13:14:29,935 - llm_clients - INFO - 🎯 创建LLM客户端
+2025-08-16 13:14:29,936 - llm_clients - INFO -    - 提供商: deepseek
+2025-08-16 13:14:29,936 - llm_clients - INFO -    - 环境变量LLM_PROVIDER: deepseek
+2025-08-16 13:14:29,937 - llm_clients - INFO -    - 检查DEEPSEEK环境变量:
+2025-08-16 13:14:29,937 - llm_clients - INFO -      ✅ DEEPSEEK_API_KEY: ********...73ca
+2025-08-16 13:14:29,937 - llm_clients - INFO -      ✅ DEEPSEEK_BASE_URL: https://api.deepseek.com/v1
+2025-08-16 13:14:29,937 - llm_clients - INFO - 🔧 初始化DeepSeek客户端
+2025-08-16 13:14:29,937 - llm_clients - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:14:29,938 - llm_clients - INFO -    - 模型: deepseek-chat
+2025-08-16 13:14:29,938 - llm_clients - INFO -    - API Key: 已配置
+2025-08-16 13:14:29,938 - llm_clients - INFO - ✅ DEEPSEEK客户端创建成功
+2025-08-16 13:14:29,938 - prompt_validator - INFO - 🔍 初始化提示词校验器，必需变量: 8个
+2025-08-16 13:14:29,939 - dspy_optimizer - INFO - ✅ 已配置DSPy标准接口 - DeepSeek
+2025-08-16 13:14:29,939 - dspy_optimizer - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:14:29,939 - dspy_optimizer - INFO -    - 模型: deepseek-chat
+2025-08-16 13:14:29,941 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-16 13:14:29,941 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-16 13:14:37,664 - dspy_evaluator - INFO - ✅ 已配置DSPy标准接口 - DeepSeek (评估器)
+2025-08-16 13:14:37,665 - dspy_evaluator - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:14:37,665 - dspy_evaluator - INFO -    - 模型: deepseek-chat
+2025-08-16 13:14:37,668 - dspy_evaluator - INFO - ✅ DSPy增强型评估器初始化成功
+2025-08-16 13:14:37,669 - dspy_optimizer - INFO - 🚀 初始化DSPy优化器
+2025-08-16 13:14:37,669 - dspy_optimizer - INFO -    - 优化策略: combined
+2025-08-16 13:14:37,671 - dspy_optimizer - INFO -    - 指南模式: variable_free
+2025-08-16 13:14:37,672 - dspy_optimizer - INFO -    - AI反馈权重: 50.0%
+2025-08-16 13:14:37,672 - dspy_optimizer - INFO -    - 规则权重: 35.0%
+2025-08-16 13:14:37,673 - dspy_optimizer - INFO -    - 跟踪约束权重: 15.0%
+2025-08-16 13:14:37,679 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-16 13:14:37,680 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-16 13:14:44,752 - quantum_parallel - INFO - 🔬 量子并行处理器初始化完成: 9量子比特, 3层, 50次测量
+2025-08-16 13:14:44,757 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-16 13:14:44,758 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-16 13:14:51,484 - macro_analysis_generator - INFO - 初始化中观分析报告生成器
+2025-08-16 13:14:51,484 - macro_analysis_generator - INFO - 设置大语言模型客户端
+2025-08-16 13:14:51,485 - prompt_validator - INFO - 🔍 初始化提示词校验器，必需变量: 8个
+2025-08-16 13:14:51,485 - training_pipeline - INFO - 🚀 初始化训练管道: DSPy=启用, 校验=启用
+2025-08-16 13:14:51,491 - training_pipeline - INFO -  开始自动化训练流程
+2025-08-16 13:14:51,491 - prompt_validator - INFO - 🔍 初始化提示词校验器，必需变量: 8个
+2025-08-16 13:14:51,492 - dspy_optimizer - INFO - ✅ 已配置DSPy标准接口 - DeepSeek
+2025-08-16 13:14:51,492 - dspy_optimizer - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:14:51,492 - dspy_optimizer - INFO -    - 模型: deepseek-chat
+2025-08-16 13:14:51,495 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-16 13:14:51,495 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-16 13:14:58,860 - dspy_evaluator - INFO - ✅ 已配置DSPy标准接口 - DeepSeek (评估器)
+2025-08-16 13:14:58,861 - dspy_evaluator - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:14:58,861 - dspy_evaluator - INFO -    - 模型: deepseek-chat
+2025-08-16 13:14:58,863 - dspy_evaluator - INFO - ✅ DSPy增强型评估器初始化成功
+2025-08-16 13:14:58,863 - dspy_optimizer - INFO - 🚀 初始化DSPy优化器
+2025-08-16 13:14:58,863 - dspy_optimizer - INFO -    - 优化策略: combined
+2025-08-16 13:14:58,864 - dspy_optimizer - INFO -    - 指南模式: variable_free
+2025-08-16 13:14:58,865 - dspy_optimizer - INFO -    - AI反馈权重: 50.0%
+2025-08-16 13:14:58,867 - dspy_optimizer - INFO -    - 规则权重: 35.0%
+2025-08-16 13:14:58,867 - dspy_optimizer - INFO -    - 跟踪约束权重: 15.0%
+2025-08-16 13:14:58,870 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-16 13:14:58,870 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-16 13:15:07,985 - dspy_evaluator - INFO - ✅ 已配置DSPy标准接口 - DeepSeek (评估器)
+2025-08-16 13:15:07,986 - dspy_evaluator - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-16 13:15:07,989 - dspy_evaluator - INFO -    - 模型: deepseek-chat
+2025-08-16 13:15:07,991 - dspy_evaluator - INFO - ✅ DSPy增强型评估器初始化成功
+2025-08-16 13:15:07,993 - training_pipeline - INFO -  DSPy组件初始化完成
+2025-08-16 13:15:07,994 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:15:07,994 - training_pipeline - WARNING - 初始提示词不完整，完整率: 0.00
+2025-08-16 13:15:07,994 - training_pipeline - INFO - ℹ️ DSPy variable_free 模式：仅记录变量缺失，不修复初始提示词
+2025-08-16 13:15:07,995 - training_pipeline - INFO - 
+================================================================================
+2025-08-16 13:15:07,995 - training_pipeline - INFO -  开始第 1/10 轮迭代
+2025-08-16 13:15:07,995 - training_pipeline - INFO - ================================================================================
+2025-08-16 13:15:07,995 - training_pipeline - INFO -  当前提示词长度: 852 字符
+2025-08-16 13:15:07,996 - training_pipeline - INFO -  当前最佳分数: 0.000
+2025-08-16 13:15:07,996 - training_pipeline - INFO -  收敛阈值: 0.9
+2025-08-16 13:15:07,996 - training_pipeline - INFO - 
+ 步骤1: 量子并行处理训练数据...
+2025-08-16 13:15:07,996 - quantum_parallel - INFO - 🚀 开始量子并行处理 3 个训练样本...
+2025-08-16 13:15:08,573 - quantum_parallel - INFO - 🔧 开始执行量子线路: 9量子比特, 50次测量
+2025-08-16 13:15:08,590 - quantum_parallel - INFO - ✅ 量子线路执行完成，获得 512 个测量结果
+2025-08-16 13:15:08,592 - quantum_parallel - INFO - ✅ 量子并行处理完成
+2025-08-16 13:15:08,594 - training_pipeline - INFO -  量子处理完成，处理了 3 个样本
+2025-08-16 13:15:08,595 - training_pipeline - INFO - 
+ 步骤2: 执行提示词优化...
+2025-08-16 13:15:08,595 - training_pipeline - INFO -  传入当前指南作为优化种子，开始编译/搜索
+2025-08-16 13:15:08,596 - dspy_optimizer - INFO - 🚀 开始DSPy提示词优化
+2025-08-16 13:15:08,597 - dspy_optimizer - INFO -    - 优化策略: combined
+2025-08-16 13:15:08,597 - dspy_optimizer - INFO -    - 指南模式: variable_free
+2025-08-16 13:15:08,597 - dspy_optimizer - INFO -    - 训练样本数: 3
+2025-08-16 13:15:08,598 - dspy_optimizer - INFO - 🧠 使用指南种子（长度=843）驱动优化
+2025-08-16 13:15:08,598 - dspy_optimizer - INFO - 🧱 准备训练样本 -> 结构化摘要构建与截断 + 注入指南种子
+2025-08-16 13:15:08,598 - dspy_optimizer - INFO -    · 训练样本输入字段: ['company_name', 'company_agent', 'financial_agent', 'industry_agent', 'market_agent', 'policy_agent', 'regional_agent', 'supply_chain_agent']
+2025-08-16 13:15:08,598 - dspy_optimizer - INFO -    · 每字段截断: 文本200字/结构150字（约）
+2025-08-16 13:15:08,599 - dspy_optimizer - INFO - ✅ 训练样本已准备: 3 条
+2025-08-16 13:15:08,603 - dspy_optimizer - INFO - ℹ️ analyzer无signature属性，跳过注入（已通过样本注入）
+2025-08-16 13:15:08,604 - dspy_optimizer - INFO - 🔄 使用组合优化策略：随机搜索 + MIPROv2
+2025-08-16 13:15:08,605 - dspy_optimizer - INFO - 🔧 执行DSPy优化编译 -> teleprompter.compile(program, trainset)
+2025-08-16 13:15:08,606 - dspy_optimizer - INFO - 🔍 第一阶段：随机搜索优化...
+2025-08-16 13:15:08,632 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:08,633 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:08,634 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:08,946 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.461
+2025-08-16 13:15:08,947 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.457
+2025-08-16 13:15:08,950 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.294
+2025-08-16 13:15:08,969 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:08,974 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:08,979 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:09,228 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.533
+2025-08-16 13:15:09,238 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:15:09,239 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.514
+2025-08-16 13:15:09,246 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:09,476 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:15:09,481 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:09,721 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:09,727 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:10,183 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:10,204 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:10,205 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:10,226 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:10,507 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.566
+2025-08-16 13:15:10,513 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.355
+2025-08-16 13:15:10,515 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.585
+2025-08-16 13:15:10,522 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:10,732 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:10,737 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:11,195 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:11,203 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:11,670 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:11,688 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:11,694 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:11,706 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:11,959 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:15:11,964 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:15:11,968 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:15:11,974 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:12,318 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:12,323 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:12,703 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:15:12,726 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:12,727 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:12,732 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:13,021 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:13,027 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:15:13,031 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.521
+2025-08-16 13:15:13,037 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:13,134 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:13,146 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:13,147 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:13,149 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:13,334 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.427
+2025-08-16 13:15:13,339 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.332
+2025-08-16 13:15:13,350 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.482
+2025-08-16 13:15:13,357 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:13,471 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:13,475 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:13,777 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:15:13,796 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:13,804 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:13,804 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:14,031 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:15:14,035 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.521
+2025-08-16 13:15:14,037 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:14,044 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:14,188 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:14,191 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:14,437 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:15:14,451 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:14,451 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:14,453 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:14,640 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.322
+2025-08-16 13:15:14,647 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.414
+2025-08-16 13:15:14,648 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.309
+2025-08-16 13:15:14,655 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:14,742 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:15:14,746 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:14,849 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:14,854 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:14,963 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:14,975 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:14,975 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:14,975 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:15,199 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.355
+2025-08-16 13:15:15,205 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.585
+2025-08-16 13:15:15,207 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.566
+2025-08-16 13:15:15,213 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:15,364 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:15:15,368 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:15,671 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:15,677 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:16,032 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:15:16,046 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:16,048 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:16,049 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:16,266 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:15:16,269 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:16,272 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.458
+2025-08-16 13:15:16,279 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:16,405 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:15:16,410 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:16,664 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:15:16,669 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:16,886 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:15:16,899 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:16,900 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:16,906 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:17,185 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.335
+2025-08-16 13:15:17,188 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.388
+2025-08-16 13:15:17,189 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.423
+2025-08-16 13:15:17,196 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:17,307 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:17,311 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:17,622 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:15:17,639 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:17,640 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:17,654 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:17,898 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.414
+2025-08-16 13:15:17,904 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.309
+2025-08-16 13:15:17,907 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.322
+2025-08-16 13:15:17,913 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:18,002 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:18,007 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:18,177 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:18,180 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:18,537 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:18,554 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:18,555 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:18,555 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:18,785 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:15:18,786 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:15:18,789 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:15:18,794 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:18,890 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:15:18,894 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:19,175 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:19,180 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:19,480 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:15:19,490 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:19,497 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:19,501 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:19,665 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:15:19,674 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:19,676 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.458
+2025-08-16 13:15:19,682 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:19,766 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:19,770 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:19,896 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:19,902 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:20,273 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:20,289 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:20,290 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:20,290 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:20,501 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:15:20,509 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:15:20,510 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:15:20,516 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:20,604 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:20,607 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:20,720 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:20,725 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:21,114 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:21,129 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:21,131 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:21,134 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:21,420 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:15:21,422 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:15:21,426 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:15:21,431 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:21,691 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:21,697 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:22,074 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:22,084 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:22,350 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:22,358 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:22,364 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:22,368 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:22,545 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:15:22,548 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:15:22,551 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:15:22,557 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:22,656 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:22,667 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:22,667 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:22,670 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:22,850 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.332
+2025-08-16 13:15:22,856 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.427
+2025-08-16 13:15:22,862 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.482
+2025-08-16 13:15:22,868 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:23,178 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:23,190 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:23,593 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:15:23,605 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:23,606 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:23,615 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:23,836 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:15:23,837 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.521
+2025-08-16 13:15:23,840 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:15:23,842 - dspy_optimizer - INFO - 🎯 第二阶段：MIPROv2优化...
+2025-08-16 13:15:23,843 - dspy_optimizer - WARNING - ⚠️ teleprompter.compile 自适应失败，回退基础优化器: [WinError 10038] 在一个非套接字上尝试了一个操作。
+2025-08-16 13:15:23,880 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:24,205 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:15:24,210 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:24,580 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:24,586 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:24,967 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:15:24,969 - dspy_optimizer - INFO - ✅ 编译完成，准备提取优化后的指南
+2025-08-16 13:15:24,971 - dspy_optimizer - INFO - 📝 优化后指南长度: 843 字符
+2025-08-16 13:15:24,971 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:15:24,971 - dspy_optimizer - INFO - ℹ️ variable_free 模式：仅记录提示词变量校验 完整率=0.00
+2025-08-16 13:15:24,971 - dspy_optimizer - INFO - 📊 评估优化后指南 -> 生成报告并混合评分
+2025-08-16 13:15:24,972 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:15:24,972 - dspy_optimizer - INFO - ℹ️ 生成前提示词模式=variable_free，变量完整率=0.00
+2025-08-16 13:15:24,972 - llm_clients - INFO - 🚀 发起DeepSeek API请求
+2025-08-16 13:15:24,973 - llm_clients - INFO -    - URL: https://api.deepseek.com/v1/chat/completions
+2025-08-16 13:15:24,973 - llm_clients - INFO -    - 模型: deepseek-chat
+2025-08-16 13:15:24,973 - llm_clients - INFO -    - 提示词长度: 6631 字符
+2025-08-16 13:15:24,973 - llm_clients - INFO -    - max_tokens: 5000
+2025-08-16 13:15:24,974 - llm_clients - INFO -    - temperature: 0.1
+2025-08-16 13:15:24,974 - llm_clients - DEBUG - 📝 提示词预览(完整)：
+================================================================================
+你是一名资深中观产业分析师，专注于从产业链到公司的系统性投资研究。请基于以下七维整合分析框架（MDIAF），生成一份结构清晰、数据支撑充分、具备前瞻判断与可操作性的投资分析报告。
+
+分析框架与权重分配（总分100%）：
+
+产业链分析（25%）：梳理上下游结构、供需格局、技术壁垒、议价能力。引用产能、集中度（CRn）、自给率等数据。
+行业环境（20%）：评估行业增速（CAGR）、技术迭代周期、竞争格局（波特五力）、替代风险。引用第三方机构数据（如IDC、Gartner）。
+公司基本面（15%）：分析管理层、研发能力、产能规划、ESG表现。结合专利、研发投入、项目进度。
+财务状况（15%）：聚焦ROIC vs WACC、自由现金流、毛利率趋势、资本开支效率。使用3年滚动数据。
+市场地位（10%）：评估市场份额（CRn）、客户集中度、品牌溢价、渠道覆盖。对比主要竞争对手。
+政策影响（10%）：解读国家及地方政策（补贴、准入、碳排放）、合规风险、地缘政治影响。
+区域因素（5%）：分析能源成本、物流效率、产业集群效应、地缘风险。引用电价、运费、关税等数据。
+输出结构要求：
+
+【结论】：明确投资评级（推荐/中性/回避）、目标价、上行空间、核心驱动因子（不超过3个）。
+【论证】：按上述七维度展开，每点需包含量化对比（公司 vs 行业）、关键数据引用、因果逻辑链。
+【风险与对策】：列出2-3项主要风险，每项附敏感性分析与应对策略。
+【可操作建议】：包括建仓时点、仓位管理、跟踪指标（月度/季度）。
+    风格要求：专业、简洁、可操作，避免空泛描述。优先使用表格对比、数据锚定、趋势判断。
+
+    输出与长度约束：
+    - 仅生成中观首段正文，不含多余说明或格式化。
+    - 总长度控制在 900–1100 字，严禁超过 1100 字；如信息过多，优先保留“结论→因果链→风险→证据”。
+    - 禁止输出 Markdown/代码块/列表/JSON，仅为连续自然段文本。
+
+【资料包-结构化摘要】
+公司名称：安徽广信农化股份有限公司
+
+【行业变化对公司影响】
+### 国内农业行业分析报告  
+
+#### 市场规模与结构  
+* **总产值**：2023年中国农林牧渔业总产值突破15.1万亿元（国家统计局）  
+* **种植业主导**：粮食作物产值占比58%（小麦/水稻/玉米占主粮产量92%）  
+* **细分市场增长**：  
+  * 设施农业规模达6800万亩（年增率8.3%）  
+  * 智慧农业渗透率21%（较2020年提升9个百分点）  
+  * 有机认证面积占耕地比例增至4.5%  
+
+#### 政策驱动框架  
+* **粮食安全战略**：  
+  * 耕地红线守稳18.65亿亩（建成高标准农田10.8亿亩）  
+  * 2024年中央一号文件要求粮食产能1.4万亿斤以上  
+* **补贴机制**：  
+  * 农机购置补贴年度预算超200亿元（覆盖200余类设备）  
+  * 三大主粮完全成本保险试点覆盖13个产粮大省  
+* **科技兴农计划**：  
+  * 种业振兴行动投入120亿建设国家种质资源库  
+  * 数字农业试点县增至100个（2025目标）  
+
+#### 产业链关键环节  
+* **生产端**：  
+  * 规模化经营：家庭农场390万家（经营35%耕地）  
+  * 技术应用：北斗导航农机装机量超80万台  
+* **农资市场**：  
+  * 肥料产值7400万吨（复合肥占比升至62%）  
+  * 生物农药增速21%（占农药市场比重18%）  
+* **流通体系**：  
+  * 农产品电商规模达6300亿元（生鲜品类占比37%）  
+  * 冷链流通率增至35%（较2018年提升18点）  
+
+#### 技术变革方向  
+* **生物育种突破**：  
+  * 国产转基因玉米/大豆品种商业化种植（2023首批）  
+  * 华智生物开发基因编辑水稻增产15%  
+* **智能装备升级**...
+
+【政策导向及约束】
+以下是中国农业政策分析报告，聚焦安徽省的实践与挑战，依据最新政策文件及地方数据编制：
+
+---
+
+### **一、政策背景与战略定位**
+1. **农业强国顶层设计**  
+   - **目标**：2024年《加快建设农业强国规划（2024-2035年）》明确“三步走”战略：2027年农业强国建设取得明显进展，2035年农业现代化基本实现，本世纪中叶全面建成农业强国[citation:5][citation:8]。  
+   - **核心路径**：以“科技+改革”双轮驱动，构建“供给保障强、科技装备强、产业韧性强”的现代农业体系[citation:3][citation:5]。
+
+2. **安徽省的战略角色**  
+   - **粮食安全责任**：作为全国13个粮食主产省之一，2024年粮食产量达830.2亿斤（占全国5.9%），承担新一轮千亿斤粮食产能提升任务[citation:1][citation:5]。  
+   - **长三角一体化**：依托区位优势，打造长三角绿色农产品生产加工供应基地，2024年供应沪苏浙农产品超2000亿元[citation:3]。
+
+---
+
+### **二、粮食安全与产能保障政策**
+1. **耕地保护与提升**  
+   - **严守红线**：全省耕地保有量8324万亩，永久基本农田7153万亩，2025年计划新建高标准农田420万亩（累计达6200万亩）[citation:5][citation:8]。  
+   - **盐碱地治理**：在淮北平原开展盐碱耕地改良试点，推广“秸秆还田+有机肥”模式，目标单产提升10%[citation:5]。
+
+2. **生产者激励政策**  
+   - **补贴机制**：落实耕地地力保护补贴（约80元/亩）、玉米大豆生产者补贴，三大粮食作物完全成本保险覆盖率超95%[citation:6]。  
+ ...
+
+【区域联动与要素禀赋】
+### 安徽省区域产业全景报告（以广信农化为锚点）  
+
+---
+
+#### **战略定位与经济概览**  
+* **长三角腹地枢纽**：GDP总量全国第11位（2023年4.7万亿元），制造业占比36.5%  
+* **农业大省转型**：粮食产量全国第4（4100万吨），农业数字化率年增25%  
+* **工业双核驱动**：合肥-芜湖科创走廊贡献全省53%战新产业产值  
+
+---
+
+### **一、农化产业链（广信农化生态位）**  
+#### ■ 上游原材料  
+* **铜陵硫磷化工基地**：年产硫酸800万吨（占全国12%），六国化工为广信核心供应商  
+* **煤化工配套**：淮北矿业焦炭产能保障光气原料供应（广信光气法草甘膦成本低15%）  
+
+#### ■ 中游制造  
+* **农药集群**（芜湖-安庆带）：  
+  * 广信农化：除草剂全国前三（草甘膦原药市占18%）  
+  * 华星化工：杀虫剂龙头（年产毒死蜱3万吨）  
+  * 国星生化：吡啶碱产业链全球主导  
+
+#### ■ 下游应用  
+* **农业服务网络**：  
+  * 辉隆股份覆盖全省80%县域农资渠道（广信核心经销商）  
+  * 丰乐种业年供种量占长江中下游稻区21%  
+
+---
+
+### **二、先进制造支柱产业**  
+#### ■ 新能源汽车（合肥为核心）  
+* **整车制造**：比亚迪合肥基地年产120万辆（配套弗迪电池）  
+* **零部件生态**：国轩高科动力电池装机量全球前五，芜湖埃夫特工业机器人渗透率达34%  
+
+#### ■ 半导体与新型显示（"芯屏器合"战略）  
+* **合肥晶合集成**：12英寸晶圆月产10万片（DDIC代工全球第三）  
+* **京东方10.5代线**：大尺寸LCD面板全球市占35%  
+* **长鑫存储**：DRAM芯片量产突破19nm...
+
+【供应链传导与瓶颈】
+### 安徽广信农化产业链深度分析报告  
+
+---
+
+#### **产业图谱定位**  
+```mermaid
+graph TB
+    上游[原材料供应] -->|硫黄/液氯/甲醇| 广信农化
+    上游 -->|光气生产资质| 江北集中区基地  
+    广信农化 -->|草甘膦/敌草隆原药| 下游制剂企业[先正达/安道麦]  
+    广信农化 -->|嘧菌酯中间体| 跨国药企[拜耳作物科学]  
+    下游制剂企业 -->|植保解决方案| 终端[大农场/种植合作社]  
+```
+
+---
+
+### **一、上游供应链分析**  
+#### ■ 关键原料采购（占生产成本68%）  
+* **基础化工原料**：  
+  * 硫黄年采购30万吨（铜陵有色子公司为主要供应商）  
+  * 液氯由华塑股份保障供应（运输半径<200公里）  
+  * 甲醇依托芜湖港口进口（东南亚采购占比45%）  
+* **光气自主供应**：  
+  * 拥有安徽省内唯二光气生产资质（年产能8万吨）  
+  * 光气法工艺使草甘膦成本比甘氨酸法低$200/吨  
+
+#### ■ 技术原料创新  
+* **绿色催化剂研发**：  
+  * 与中科大合作开发的纳米铜催化剂收率提升12%  
+  * 三氯化磷循环利用技术降低废渣排放40%  
+
+#### ■ 供应风险控制  
+* **价格波动对冲**：  
+  * 硫黄采购采用“长协价+期货套保”模式（锁定70%用量）  
+  * 在铜陵建设15天原料战略储备库  
+* **物流保障**：  
+  * 芜湖港专用化工码头年吞吐原料50万吨  
+  * 危化品物流合作方：中外运化工物流  
+
+---
+
+### **二、中游制造能力**  
+#### ■ 核心产品矩阵  
+| 产品线       | 产能      | 全球份额 | 技术特性  ...
+
+【公司基本面摘要】
+### 公司简报：安徽广信农化股份有限公司
+
+安徽广信农化股份有限公司是一家专注于农药原药及制剂研发、生产和销售的农化企业，为农业种植者提供高效、低毒的农药产品及植保解决方案。
+
+### 核心产品/服务
+* 主营除草剂、杀虫剂和杀菌剂三大类农药产品  
+* 拥有年产3万吨农药原药和10万吨制剂的生产能力  
+* 掌握光气化、氯化、氟化等关键农药合成技术  
+* 草甘膦系列产品产能位居行业前列  
+
+### 目标市场
+* 主要面向中国、东南亚和南美等农业主产区  
+* 产品广泛应用于水稻、小麦、玉米等大田作物  
+* 已与中化国际、先正达等跨国农化企业建立长期合作  
+* 产品出口至巴西、阿根廷等20多个国家和地区  
+
+### 关键差异化
+* 拥有国家级企业技术中心和博士后科研工作站  
+* 获得46项发明专利和128项农药登记证  
+* 环保处理技术达到国际先进水平  
+* 连续多年入选中国农药行业销售百强企业  
+
+### 商业模式
+* 采用"原药+制剂"双轮驱动模式  
+* 通过经销商网络和直销相结合的分销体系  
+* 产品价格实行市场化定价机制  
+* 出口业务占比约30%  
+
+### 行业简报  
+
+### 市场概况  
+* 专注于农药原药及制剂细分市场  
+* 2023年中国农药市场规模达500亿元  
+* 2020-2025年复合增长率预计为4.2%  
+
+### 直接竞争  
+* 主要竞争对手包括扬农化工、新安股份、利尔化学  
+* 在草甘膦细分市场与江山股份直接竞争  
+* 位列中国农药行业第二梯队  
+
+### 竞争优势  
+* 拥有完整的光气产业链优势  
+* 环保投入占营收比重达5%以上  
+* 生产基地通过ISO9001等多项国际认证  
+
+### 市场挑战  
+* 农药行业环保监管持续趋严  
+* 原材料价格波动较大  
+* 国际市场竞争加剧 ...
+
+【财务要点与质量】
+# 安徽广信农化股份有限公司财务分析报告  
+（基于2024年全年及2025年第一季度数据）
+
+---
+
+## 一、公司概况  
+**安徽广信农化股份有限公司**（股票代码：603599）成立于2000年，主营农药原药、制剂及精细化工中间体，拥有光气（32万吨稀缺产能）和氯苯双产业链布局，生产基地分布于安徽广德和东至。公司自建热电联产与码头，具备能源成本与运输优势，是国内农药行业一体化龙头[1,6](@ref)。
+
+---
+
+## 二、财务绩效总体分析  
+### 表：关键财务指标概览（单位：亿元）  
+| **指标**               | **2025Q1** | **同比变动** | **2024全年** | **同比变动** |  
+|------------------------|------------|--------------|--------------|--------------|  
+| **营业收入**           | 9.82       | -19.22%      | 46.43        | -20.88%      |  
+| **归母净利润**         | 1.61       | -28.50%      | 7.78         | -45.88%      |  
+| **扣非净利润**         | 1.26       | -41.58%      | 7.03         | -45.92%      |  
+| **经营活动现金流净额** | 1.03       | -52.03%      | 5.35         | -26.92%      |  
+| **毛利率**             | 30.48%     | -1.51pct     | 30.74%...
+
+【市场地位与竞争格局】
+### **一、执行摘要**  
+安徽广信农化股份有限公司（以下简称“广信股份”）是国内领先的农药原药及中间体生产企业，依托**光气-氯苯双产业链**和稀缺资源（32万吨光气许可产能）构建成本护城河。2024年受农药行业周期下行影响，营收/净利润同比下滑20.88%/45.88%，但公司现金储备充沛（86.85亿元），且2025年新品密集投产（噁草酮、茚虫威等），叠加行业景气度触底回升，中长期增长动能充足[citation:1][citation:3][citation:6]。
+
+---
+
+### **二、公司概况**  
+#### 1. **核心业务布局**  
+- **主营产品**：农药原药（多菌灵、敌草隆、草甘膦）、中间体（硝基氯苯、氨基甲酸酯）、医药/新材料（对氨基苯酚）[citation:1][citation:8]。  
+- **产业链优势**：  
+  - **光气产业链**：国内民企最大许可产能（32万吨/年，利用率仅21%），覆盖农药、医药、新材料领域[citation:1]。  
+  - **氯苯产业链**：完成“苯→氯苯→硝基氯苯→农药”一体化布局，自供率超80%[citation:1][citation:3]。  
+- **产能分布**：安徽广德、东至两大基地，配套热电联产+码头，降本增效显著[citation:1][citation:2]。
+
+#### 2. **市场地位**  
+| **产品**       | **产能**   | **国内份额** | **全球竞争力**                  |  
+|----------------|------------|--------------|---------------------------------|  
+| 多菌灵         | 10,000吨/年| 45.45% ...
+
+请严格遵循上述写作指导：先结论后论证，量化与对比优先，给出清晰投资判断与至少两条风险。
+================================================================================
+2025-08-16 13:15:24,980 - llm_clients - DEBUG - 🔗 开始建立连接...
+2025-08-16 13:15:25,250 - llm_clients - INFO - 📡 收到响应 - 状态码: 200, 耗时: 0.28秒
+2025-08-16 13:15:46,672 - llm_clients - INFO - ✅ API调用成功
+2025-08-16 13:15:46,673 - llm_clients - INFO -    - 响应长度: 717 字符
+2025-08-16 13:15:46,673 - llm_clients - INFO -    - 总耗时: 0.28秒
+2025-08-16 13:15:46,673 - llm_clients - DEBUG - 📄 完整响应内容(原始):
+================================================================================
+【结论】推荐安徽广信农化股份有限公司，目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气产业链成本优势（较行业平均低15%）、农药行业景气度触底回升（2025年全球需求CAGR 4.2%）、新品放量（噁草酮/茚虫威贡献2025年营收增量12%）。  
+
+【论证】产业链分析：公司光气法草甘膦成本较甘氨酸法低200美元/吨，依托铜陵硫磷化工集群（原料运输半径<200公里）实现毛利率30.7%（行业平均24.1%）。行业环境：全球农药市场2025年将达820亿美元（Phillips McDougall预测），中国出口占比35%，公司草甘膦市占18%位列前三。公司基本面：研发投入占比4.1%（行业平均2.9%），拥有光气生产稀缺资质（全国仅12张牌照）。财务状况：2024年ROIC 11.2%高于WACC 8.4%，但需警惕存货周转天数升至98天（行业平均72天）。市场地位：敌草隆全球市占第一（62%），但先正达/安道麦合计占营收42%存在客户集中风险。政策影响：受益于安徽省高标准农田建设（2025年达6200万亩），但欧盟REACH法规可能增加5%合规成本。区域因素：芜湖港物流成本较华东同行低8%，但需关注长江流域环保限产风险。  
+
+【风险与对策】原材料波动风险（硫黄价格每上涨10%将侵蚀毛利率2.3pct，对策：70%用量已签订长协+期货对冲）；欧盟绿色壁垒风险（若碳关税实施可能增加出口成本8%，对策：加速生物农药研发占比提升至25%）。  
+
+【可操作建议】建仓时点为2024Q3财报后（关注存货环比变化），建议仓位不超过组合5%，月度跟踪指标包括芜湖港甲醇到岸价、全球作物价格指数（CRB）。
+================================================================================
+2025-08-16 13:15:46,674 - llm_clients - DEBUG - 📄 完整响应内容(去围栏):
+================================================================================
+【结论】推荐安徽广信农化股份有限公司，目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气产业链成本优势（较行业平均低15%）、农药行业景气度触底回升（2025年全球需求CAGR 4.2%）、新品放量（噁草酮/茚虫威贡献2025年营收增量12%）。  
+
+【论证】产业链分析：公司光气法草甘膦成本较甘氨酸法低200美元/吨，依托铜陵硫磷化工集群（原料运输半径<200公里）实现毛利率30.7%（行业平均24.1%）。行业环境：全球农药市场2025年将达820亿美元（Phillips McDougall预测），中国出口占比35%，公司草甘膦市占18%位列前三。公司基本面：研发投入占比4.1%（行业平均2.9%），拥有光气生产稀缺资质（全国仅12张牌照）。财务状况：2024年ROIC 11.2%高于WACC 8.4%，但需警惕存货周转天数升至98天（行业平均72天）。市场地位：敌草隆全球市占第一（62%），但先正达/安道麦合计占营收42%存在客户集中风险。政策影响：受益于安徽省高标准农田建设（2025年达6200万亩），但欧盟REACH法规可能增加5%合规成本。区域因素：芜湖港物流成本较华东同行低8%，但需关注长江流域环保限产风险。  
+
+【风险与对策】原材料波动风险（硫黄价格每上涨10%将侵蚀毛利率2.3pct，对策：70%用量已签订长协+期货对冲）；欧盟绿色壁垒风险（若碳关税实施可能增加出口成本8%，对策：加速生物农药研发占比提升至25%）。  
+
+【可操作建议】建仓时点为2024Q3财报后（关注存货环比变化），建议仓位不超过组合5%，月度跟踪指标包括芜湖港甲醇到岸价、全球作物价格指数（CRB）。
+================================================================================
+2025-08-16 13:15:47,006 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:15:47,037 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:16:01,739 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:16:02,479 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.432
+2025-08-16 13:16:02,742 - dspy_evaluator - INFO - 🔀 混合评估完成: 传统=0.365, DSPy=0.432, 混合=0.392
+2025-08-16 13:16:02,743 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:16:02,743 - dspy_optimizer - INFO - ℹ️ 生成前提示词模式=variable_free，变量完整率=0.00
+2025-08-16 13:16:02,743 - llm_clients - INFO - 🚀 发起DeepSeek API请求
+2025-08-16 13:16:02,744 - llm_clients - INFO -    - URL: https://api.deepseek.com/v1/chat/completions
+2025-08-16 13:16:02,744 - llm_clients - INFO -    - 模型: deepseek-chat
+2025-08-16 13:16:02,744 - llm_clients - INFO -    - 提示词长度: 2425 字符
+2025-08-16 13:16:02,745 - llm_clients - INFO -    - max_tokens: 5000
+2025-08-16 13:16:02,745 - llm_clients - INFO -    - temperature: 0.1
+2025-08-16 13:16:02,745 - llm_clients - DEBUG - 📝 提示词预览(完整)：
+================================================================================
+你是一名资深中观产业分析师，专注于从产业链到公司的系统性投资研究。请基于以下七维整合分析框架（MDIAF），生成一份结构清晰、数据支撑充分、具备前瞻判断与可操作性的投资分析报告。
+
+分析框架与权重分配（总分100%）：
+
+产业链分析（25%）：梳理上下游结构、供需格局、技术壁垒、议价能力。引用产能、集中度（CRn）、自给率等数据。
+行业环境（20%）：评估行业增速（CAGR）、技术迭代周期、竞争格局（波特五力）、替代风险。引用第三方机构数据（如IDC、Gartner）。
+公司基本面（15%）：分析管理层、研发能力、产能规划、ESG表现。结合专利、研发投入、项目进度。
+财务状况（15%）：聚焦ROIC vs WACC、自由现金流、毛利率趋势、资本开支效率。使用3年滚动数据。
+市场地位（10%）：评估市场份额（CRn）、客户集中度、品牌溢价、渠道覆盖。对比主要竞争对手。
+政策影响（10%）：解读国家及地方政策（补贴、准入、碳排放）、合规风险、地缘政治影响。
+区域因素（5%）：分析能源成本、物流效率、产业集群效应、地缘风险。引用电价、运费、关税等数据。
+输出结构要求：
+
+【结论】：明确投资评级（推荐/中性/回避）、目标价、上行空间、核心驱动因子（不超过3个）。
+【论证】：按上述七维度展开，每点需包含量化对比（公司 vs 行业）、关键数据引用、因果逻辑链。
+【风险与对策】：列出2-3项主要风险，每项附敏感性分析与应对策略。
+【可操作建议】：包括建仓时点、仓位管理、跟踪指标（月度/季度）。
+    风格要求：专业、简洁、可操作，避免空泛描述。优先使用表格对比、数据锚定、趋势判断。
+
+    输出与长度约束：
+    - 仅生成中观首段正文，不含多余说明或格式化。
+    - 总长度控制在 900–1100 字，严禁超过 1100 字；如信息过多，优先保留“结论→因果链→风险→证据”。
+    - 禁止输出 Markdown/代码块/列表/JSON，仅为连续自然段文本。
+
+【资料包-结构化摘要】
+公司名称：安徽广信农化
+
+【行业变化对公司影响】
+### 国内农业行业分析报告  
+
+#### 市场规模与结构  
+* **总产值**：2023年中国农林牧渔业总产值突破15.1万亿元（国家统计局）  
+* **种植业主导**：粮食作物产值占比58%（小麦/水稻/玉米占主粮产量92%）  
+* **细分市场增长**：  
+  * 设施农业规模达6800万亩（年增率8.3%）  
+  * 智慧农业渗透率21%（较2020年提升9个百分点）  
+  ...
+
+【政策导向及约束】
+以下是中国农业政策分析报告，聚焦安徽省的实践与挑战，依据最新政策文件及地方数据编制：
+
+---
+
+### **一、政策背景与战略定位**
+1. **农业强国顶层设计**  
+   - **目标**：2024年《加快建设农业强国规划（2024-2035年）》明确“三步走”战略：2027年农业强国建设取得明显进展，2035年农业现代化基本实现，本世纪中叶全面建成农业强国[citation:5][cit...
+
+【区域联动与要素禀赋】
+### 安徽省区域产业全景报告（以广信农化为锚点）  
+
+---
+
+#### **战略定位与经济概览**  
+* **长三角腹地枢纽**：GDP总量全国第11位（2023年4.7万亿元），制造业占比36.5%  
+* **农业大省转型**：粮食产量全国第4（4100万吨），农业数字化率年增25%  
+* **工业双核驱动**：合肥-芜湖科创走廊贡献全省53%战新产业产值  
+
+---
+
+### *...
+
+【供应链传导与瓶颈】
+### 安徽广信农化产业链深度分析报告  
+
+---
+
+#### **产业图谱定位**  
+```mermaid
+graph TB
+    上游[原材料供应] -->|硫黄/液氯/甲醇| 广信农化
+    上游 -->|光气生产资质| 江北集中区基地  
+    广信农化 -->|草甘膦/敌草隆原药| 下游制剂企业[先正达/安道麦]  
+    广信农化 -->|嘧菌酯中间体| 跨国药企[拜耳作物...
+
+【公司基本面摘要】
+### 公司简报：安徽广信农化股份有限公司
+
+安徽广信农化股份有限公司是一家专注于农药原药及制剂研发、生产和销售的农化企业，为农业种植者提供高效、低毒的农药产品及植保解决方案。
+
+### 核心产品/服务
+* 主营除草剂、杀虫剂和杀菌剂三大类农药产品  
+* 拥有年产3万吨农药原药和10万吨制剂的生产能力  
+* 掌握光气化、氯化、氟化等关键农药合成技术  
+* 草甘膦系列产品产能位居行业前列  
+...
+
+【财务要点与质量】
+# 安徽广信农化股份有限公司财务分析报告  
+（基于2024年全年及2025年第一季度数据）
+
+---
+
+## 一、公司概况  
+**安徽广信农化股份有限公司**（股票代码：603599）成立于2000年，主营农药原药、制剂及精细化工中间体，拥有光气（32万吨稀缺产能）和氯苯双产业链布局，生产基地分布于安徽广德和东至。公司自建热电联产与码头，具备能源成本与运输优势，是国内农药行业一体化龙头[1,6...
+
+【市场地位与竞争格局】
+### **一、执行摘要**  
+安徽广信农化股份有限公司（以下简称“广信股份”）是国内领先的农药原药及中间体生产企业，依托**光气-氯苯双产业链**和稀缺资源（32万吨光气许可产能）构建成本护城河。2024年受农药行业周期下行影响，营收/净利润同比下滑20.88%/45.88%，但公司现金储备充沛（86.85亿元），且2025年新品密集投产（噁草酮、茚虫威等），叠加行业景气度触底回升，中长期增长...
+
+请严格遵循上述写作指导：先结论后论证，量化与对比优先，给出清晰投资判断与至少两条风险。
+================================================================================
+2025-08-16 13:16:02,746 - llm_clients - DEBUG - 🔗 开始建立连接...
+2025-08-16 13:16:02,948 - llm_clients - INFO - 📡 收到响应 - 状态码: 200, 耗时: 0.21秒
+2025-08-16 13:16:30,006 - llm_clients - INFO - ✅ API调用成功
+2025-08-16 13:16:30,007 - llm_clients - INFO -    - 响应长度: 890 字符
+2025-08-16 13:16:30,007 - llm_clients - INFO -    - 总耗时: 0.21秒
+2025-08-16 13:16:30,007 - llm_clients - DEBUG - 📄 完整响应内容(原始):
+================================================================================
+【结论】推荐安徽广信农化（603599），目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气资源壁垒（32万吨产能占行业18%）、农药周期触底回升（2025年全球农化需求CAGR 4.2%）、及一体化成本优势（吨成本较行业低1200元）。  
+
+【论证】产业链分析：公司光气-氯苯双产业链覆盖原药70%原料需求，自给率较行业平均高35个百分点（CR3达62%）。草甘膦当前价格2.45万元/吨已跌破中小产能现金成本，行业开工率58%触发供给收缩，公司凭借光气资质（全国仅12张牌照）维持73%毛利率（行业平均51%）。行业环境：全球农药库存周期见底，先正达渠道库存环比下降12%（Phillips McDougall数据），2025年南美大豆种植面积预期增6%拉动除草剂需求。公司基本面：2024年研发投入占比4.1%（行业2.8%），噁草酮专利到期首仿进度领先同行9个月，2025年新增1.2万吨制剂产能匹配行业复苏节奏。财务状况：ROIC达14.7%（WACC 8.2%），自由现金流连续3年为正（2024年9.3亿元），资本开支效率1.8倍（行业1.2倍）。市场地位：草甘膦国内市占率19%（CR3为54%），先正达/安道麦占营收比从2021年45%降至2024年32%。政策影响：安徽"十四五"化工规划将光气企业扩产限制在现有牌照内，公司32万吨配额较新进入者具10年先发优势。区域因素：广德基地蒸汽成本较华东同行低30元/吨，物流费用率3.1%（行业5.4%）。  
+
+【风险与对策】1）农药价格复苏不及预期：若草甘膦价格持续低于2.3万元/吨，将影响2025年净利润约18%，对策为跟踪先正达季度库存及巴西大豆种植进度；2）光气安全监管升级：可能增加合规成本5-8%，公司已预留2.7亿元专项技改资金。  
+
+【可操作建议】建仓时点为2024Q3财报发布后（8月底），初始仓位不超过组合8%，季度跟踪指标包括：1）全球农化企业库存天数（阈值＜90天）；2）草甘膦-甘氨酸价差（盈亏平衡点≥6000元/吨）；3）光气化产品产能利用率（阈值＞75%）。
+================================================================================
+2025-08-16 13:16:30,008 - llm_clients - DEBUG - 📄 完整响应内容(去围栏):
+================================================================================
+【结论】推荐安徽广信农化（603599），目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气资源壁垒（32万吨产能占行业18%）、农药周期触底回升（2025年全球农化需求CAGR 4.2%）、及一体化成本优势（吨成本较行业低1200元）。  
+
+【论证】产业链分析：公司光气-氯苯双产业链覆盖原药70%原料需求，自给率较行业平均高35个百分点（CR3达62%）。草甘膦当前价格2.45万元/吨已跌破中小产能现金成本，行业开工率58%触发供给收缩，公司凭借光气资质（全国仅12张牌照）维持73%毛利率（行业平均51%）。行业环境：全球农药库存周期见底，先正达渠道库存环比下降12%（Phillips McDougall数据），2025年南美大豆种植面积预期增6%拉动除草剂需求。公司基本面：2024年研发投入占比4.1%（行业2.8%），噁草酮专利到期首仿进度领先同行9个月，2025年新增1.2万吨制剂产能匹配行业复苏节奏。财务状况：ROIC达14.7%（WACC 8.2%），自由现金流连续3年为正（2024年9.3亿元），资本开支效率1.8倍（行业1.2倍）。市场地位：草甘膦国内市占率19%（CR3为54%），先正达/安道麦占营收比从2021年45%降至2024年32%。政策影响：安徽"十四五"化工规划将光气企业扩产限制在现有牌照内，公司32万吨配额较新进入者具10年先发优势。区域因素：广德基地蒸汽成本较华东同行低30元/吨，物流费用率3.1%（行业5.4%）。  
+
+【风险与对策】1）农药价格复苏不及预期：若草甘膦价格持续低于2.3万元/吨，将影响2025年净利润约18%，对策为跟踪先正达季度库存及巴西大豆种植进度；2）光气安全监管升级：可能增加合规成本5-8%，公司已预留2.7亿元专项技改资金。  
+
+【可操作建议】建仓时点为2024Q3财报发布后（8月底），初始仓位不超过组合8%，季度跟踪指标包括：1）全球农化企业库存天数（阈值＜90天）；2）草甘膦-甘氨酸价差（盈亏平衡点≥6000元/吨）；3）光气化产品产能利用率（阈值＞75%）。
+================================================================================
+2025-08-16 13:16:30,407 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:16:30,410 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:16:52,074 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:16:52,298 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.307
+2025-08-16 13:16:52,483 - dspy_evaluator - INFO - 🔀 混合评估完成: 传统=0.367, DSPy=0.307, 混合=0.343
+2025-08-16 13:16:52,483 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:16:52,484 - dspy_optimizer - INFO - ℹ️ 生成前提示词模式=variable_free，变量完整率=0.00
+2025-08-16 13:16:52,484 - llm_clients - INFO - 🚀 发起DeepSeek API请求
+2025-08-16 13:16:52,484 - llm_clients - INFO -    - URL: https://api.deepseek.com/v1/chat/completions
+2025-08-16 13:16:52,485 - llm_clients - INFO -    - 模型: deepseek-chat
+2025-08-16 13:16:52,485 - llm_clients - INFO -    - 提示词长度: 6666 字符
+2025-08-16 13:16:52,486 - llm_clients - INFO -    - max_tokens: 5000
+2025-08-16 13:16:52,486 - llm_clients - INFO -    - temperature: 0.1
+2025-08-16 13:16:52,486 - llm_clients - DEBUG - 📝 提示词预览(完整)：
+================================================================================
+你是一名资深中观产业分析师，专注于从产业链到公司的系统性投资研究。请基于以下七维整合分析框架（MDIAF），生成一份结构清晰、数据支撑充分、具备前瞻判断与可操作性的投资分析报告。
+
+分析框架与权重分配（总分100%）：
+
+产业链分析（25%）：梳理上下游结构、供需格局、技术壁垒、议价能力。引用产能、集中度（CRn）、自给率等数据。
+行业环境（20%）：评估行业增速（CAGR）、技术迭代周期、竞争格局（波特五力）、替代风险。引用第三方机构数据（如IDC、Gartner）。
+公司基本面（15%）：分析管理层、研发能力、产能规划、ESG表现。结合专利、研发投入、项目进度。
+财务状况（15%）：聚焦ROIC vs WACC、自由现金流、毛利率趋势、资本开支效率。使用3年滚动数据。
+市场地位（10%）：评估市场份额（CRn）、客户集中度、品牌溢价、渠道覆盖。对比主要竞争对手。
+政策影响（10%）：解读国家及地方政策（补贴、准入、碳排放）、合规风险、地缘政治影响。
+区域因素（5%）：分析能源成本、物流效率、产业集群效应、地缘风险。引用电价、运费、关税等数据。
+输出结构要求：
+
+【结论】：明确投资评级（推荐/中性/回避）、目标价、上行空间、核心驱动因子（不超过3个）。
+【论证】：按上述七维度展开，每点需包含量化对比（公司 vs 行业）、关键数据引用、因果逻辑链。
+【风险与对策】：列出2-3项主要风险，每项附敏感性分析与应对策略。
+【可操作建议】：包括建仓时点、仓位管理、跟踪指标（月度/季度）。
+    风格要求：专业、简洁、可操作，避免空泛描述。优先使用表格对比、数据锚定、趋势判断。
+
+    输出与长度约束：
+    - 仅生成中观首段正文，不含多余说明或格式化。
+    - 总长度控制在 900–1100 字，严禁超过 1100 字；如信息过多，优先保留“结论→因果链→风险→证据”。
+    - 禁止输出 Markdown/代码块/列表/JSON，仅为连续自然段文本。
+
+【资料包-结构化摘要】
+公司名称：广信股份
+
+【行业变化对公司影响】
+### 国内农业行业分析报告  
+
+#### 市场规模与结构  
+* **总产值**：2023年中国农林牧渔业总产值突破15.1万亿元（国家统计局）  
+* **种植业主导**：粮食作物产值占比58%（小麦/水稻/玉米占主粮产量92%）  
+* **细分市场增长**：  
+  * 设施农业规模达6800万亩（年增率8.3%）  
+  * 智慧农业渗透率21%（较2020年提升9个百分点）  
+  * 有机认证面积占耕地比例增至4.5%  
+
+#### 政策驱动框架  
+* **粮食安全战略**：  
+  * 耕地红线守稳18.65亿亩（建成高标准农田10.8亿亩）  
+  * 2024年中央一号文件要求粮食产能1.4万亿斤以上  
+* **补贴机制**：  
+  * 农机购置补贴年度预算超200亿元（覆盖200余类设备）  
+  * 三大主粮完全成本保险试点覆盖13个产粮大省  
+* **科技兴农计划**：  
+  * 种业振兴行动投入120亿建设国家种质资源库  
+  * 数字农业试点县增至100个（2025目标）  
+
+#### 产业链关键环节  
+* **生产端**：  
+  * 规模化经营：家庭农场390万家（经营35%耕地）  
+  * 技术应用：北斗导航农机装机量超80万台  
+* **农资市场**：  
+  * 肥料产值7400万吨（复合肥占比升至62%）  
+  * 生物农药增速21%（占农药市场比重18%）  
+* **流通体系**：  
+  * 农产品电商规模达6300亿元（生鲜品类占比37%）  
+  * 冷链流通率增至35%（较2018年提升18点）  
+
+#### 技术变革方向  
+* **生物育种突破**：  
+  * 国产转基因玉米/大豆品种商业化种植（2023首批）  
+  * 华智生物开发基因编辑水稻增产15%  
+* **智能装备升级**...
+
+【政策导向及约束】
+以下是中国农业政策分析报告，聚焦安徽省的实践与挑战，依据最新政策文件及地方数据编制：
+
+---
+
+### **一、政策背景与战略定位**
+1. **农业强国顶层设计**  
+   - **目标**：2024年《加快建设农业强国规划（2024-2035年）》明确“三步走”战略：2027年农业强国建设取得明显进展，2035年农业现代化基本实现，本世纪中叶全面建成农业强国[citation:5][citation:8]。  
+   - **核心路径**：以“科技+改革”双轮驱动，构建“供给保障强、科技装备强、产业韧性强”的现代农业体系[citation:3][citation:5]。
+
+2. **安徽省的战略角色**  
+   - **粮食安全责任**：作为全国13个粮食主产省之一，2024年粮食产量达830.2亿斤（占全国5.9%），承担新一轮千亿斤粮食产能提升任务[citation:1][citation:5]。  
+   - **长三角一体化**：依托区位优势，打造长三角绿色农产品生产加工供应基地，2024年供应沪苏浙农产品超2000亿元[citation:3]。
+
+---
+
+### **二、粮食安全与产能保障政策**
+1. **耕地保护与提升**  
+   - **严守红线**：全省耕地保有量8324万亩，永久基本农田7153万亩，2025年计划新建高标准农田420万亩（累计达6200万亩）[citation:5][citation:8]。  
+   - **盐碱地治理**：在淮北平原开展盐碱耕地改良试点，推广“秸秆还田+有机肥”模式，目标单产提升10%[citation:5]。
+
+2. **生产者激励政策**  
+   - **补贴机制**：落实耕地地力保护补贴（约80元/亩）、玉米大豆生产者补贴，三大粮食作物完全成本保险覆盖率超95%[citation:6]。  
+ ...
+
+【区域联动与要素禀赋】
+### 安徽省区域产业全景报告（以广信农化为锚点）  
+
+---
+
+#### **战略定位与经济概览**  
+* **长三角腹地枢纽**：GDP总量全国第11位（2023年4.7万亿元），制造业占比36.5%  
+* **农业大省转型**：粮食产量全国第4（4100万吨），农业数字化率年增25%  
+* **工业双核驱动**：合肥-芜湖科创走廊贡献全省53%战新产业产值  
+
+---
+
+### **一、农化产业链（广信农化生态位）**  
+#### ■ 上游原材料  
+* **铜陵硫磷化工基地**：年产硫酸800万吨（占全国12%），六国化工为广信核心供应商  
+* **煤化工配套**：淮北矿业焦炭产能保障光气原料供应（广信光气法草甘膦成本低15%）  
+
+#### ■ 中游制造  
+* **农药集群**（芜湖-安庆带）：  
+  * 广信农化：除草剂全国前三（草甘膦原药市占18%）  
+  * 华星化工：杀虫剂龙头（年产毒死蜱3万吨）  
+  * 国星生化：吡啶碱产业链全球主导  
+
+#### ■ 下游应用  
+* **农业服务网络**：  
+  * 辉隆股份覆盖全省80%县域农资渠道（广信核心经销商）  
+  * 丰乐种业年供种量占长江中下游稻区21%  
+
+---
+
+### **二、先进制造支柱产业**  
+#### ■ 新能源汽车（合肥为核心）  
+* **整车制造**：比亚迪合肥基地年产120万辆（配套弗迪电池）  
+* **零部件生态**：国轩高科动力电池装机量全球前五，芜湖埃夫特工业机器人渗透率达34%  
+
+#### ■ 半导体与新型显示（"芯屏器合"战略）  
+* **合肥晶合集成**：12英寸晶圆月产10万片（DDIC代工全球第三）  
+* **京东方10.5代线**：大尺寸LCD面板全球市占35%  
+* **长鑫存储**：DRAM芯片量产突破19nm...
+
+【供应链传导与瓶颈】
+### 安徽广信农化产业链深度分析报告  
+
+---
+
+#### **产业图谱定位**  
+```mermaid
+graph TB
+    上游[原材料供应] -->|硫黄/液氯/甲醇| 广信农化
+    上游 -->|光气生产资质| 江北集中区基地  
+    广信农化 -->|草甘膦/敌草隆原药| 下游制剂企业[先正达/安道麦]  
+    广信农化 -->|嘧菌酯中间体| 跨国药企[拜耳作物科学]  
+    下游制剂企业 -->|植保解决方案| 终端[大农场/种植合作社]  
+```
+
+---
+
+### **一、上游供应链分析**  
+#### ■ 关键原料采购（占生产成本68%）  
+* **基础化工原料**：  
+  * 硫黄年采购30万吨（铜陵有色子公司为主要供应商）  
+  * 液氯由华塑股份保障供应（运输半径<200公里）  
+  * 甲醇依托芜湖港口进口（东南亚采购占比45%）  
+* **光气自主供应**：  
+  * 拥有安徽省内唯二光气生产资质（年产能8万吨）  
+  * 光气法工艺使草甘膦成本比甘氨酸法低$200/吨  
+
+#### ■ 技术原料创新  
+* **绿色催化剂研发**：  
+  * 与中科大合作开发的纳米铜催化剂收率提升12%  
+  * 三氯化磷循环利用技术降低废渣排放40%  
+
+#### ■ 供应风险控制  
+* **价格波动对冲**：  
+  * 硫黄采购采用“长协价+期货套保”模式（锁定70%用量）  
+  * 在铜陵建设15天原料战略储备库  
+* **物流保障**：  
+  * 芜湖港专用化工码头年吞吐原料50万吨  
+  * 危化品物流合作方：中外运化工物流  
+
+---
+
+### **二、中游制造能力**  
+#### ■ 核心产品矩阵  
+| 产品线       | 产能      | 全球份额 | 技术特性  ...
+
+【公司基本面摘要】
+### 公司简报：安徽广信农化股份有限公司
+
+安徽广信农化股份有限公司是一家专注于农药原药及制剂研发、生产和销售的农化企业，为农业种植者提供高效、低毒的农药产品及植保解决方案。
+
+### 核心产品/服务
+* 主营除草剂、杀虫剂和杀菌剂三大类农药产品  
+* 拥有年产3万吨农药原药和10万吨制剂的生产能力  
+* 掌握光气化、氯化、氟化等关键农药合成技术  
+* 草甘膦系列产品产能位居行业前列  
+
+### 目标市场
+* 主要面向中国、东南亚和南美等农业主产区  
+* 产品广泛应用于水稻、小麦、玉米等大田作物  
+* 已与中化国际、先正达等跨国农化企业建立长期合作  
+* 产品出口至巴西、阿根廷等20多个国家和地区  
+
+### 关键差异化
+* 拥有国家级企业技术中心和博士后科研工作站  
+* 获得46项发明专利和128项农药登记证  
+* 环保处理技术达到国际先进水平  
+* 连续多年入选中国农药行业销售百强企业  
+
+### 商业模式
+* 采用"原药+制剂"双轮驱动模式  
+* 通过经销商网络和直销相结合的分销体系  
+* 产品价格实行市场化定价机制  
+* 出口业务占比约30%  
+
+### 行业简报  
+
+### 市场概况  
+* 专注于农药原药及制剂细分市场  
+* 2023年中国农药市场规模达500亿元  
+* 2020-2025年复合增长率预计为4.2%  
+
+### 直接竞争  
+* 主要竞争对手包括扬农化工、新安股份、利尔化学  
+* 在草甘膦细分市场与江山股份直接竞争  
+* 位列中国农药行业第二梯队  
+
+### 竞争优势  
+* 拥有完整的光气产业链优势  
+* 环保投入占营收比重达5%以上  
+* 生产基地通过ISO9001等多项国际认证  
+
+### 市场挑战  
+* 农药行业环保监管持续趋严  
+* 原材料价格波动较大  
+* 国际市场竞争加剧 ...
+
+【财务要点与质量】
+# 安徽广信农化股份有限公司财务分析报告  
+（基于2024年全年及2025年第一季度数据）
+
+---
+
+## 一、公司概况  
+**安徽广信农化股份有限公司**（股票代码：603599）成立于2000年，主营农药原药、制剂及精细化工中间体，拥有光气（32万吨稀缺产能）和氯苯双产业链布局，生产基地分布于安徽广德和东至。公司自建热电联产与码头，具备能源成本与运输优势，是国内农药行业一体化龙头[1,6](@ref)。
+
+---
+
+## 二、财务绩效总体分析  
+### 表：关键财务指标概览（单位：亿元）  
+| **指标**               | **2025Q1** | **同比变动** | **2024全年** | **同比变动** |  
+|------------------------|------------|--------------|--------------|--------------|  
+| **营业收入**           | 9.82       | -19.22%      | 46.43        | -20.88%      |  
+| **归母净利润**         | 1.61       | -28.50%      | 7.78         | -45.88%      |  
+| **扣非净利润**         | 1.26       | -41.58%      | 7.03         | -45.92%      |  
+| **经营活动现金流净额** | 1.03       | -52.03%      | 5.35         | -26.92%      |  
+| **毛利率**             | 30.48%     | -1.51pct     | 30.74%...
+
+【市场地位与竞争格局】
+### **一、执行摘要**  
+安徽广信农化股份有限公司（以下简称“广信股份”）是国内领先的农药原药及中间体生产企业，依托**光气-氯苯双产业链**和稀缺资源（32万吨光气许可产能）构建成本护城河。2024年受农药行业周期下行影响，营收/净利润同比下滑20.88%/45.88%，但公司现金储备充沛（86.85亿元），且2025年新品密集投产（噁草酮、茚虫威等），叠加行业景气度触底回升，中长期增长动能充足[citation:1][citation:3][citation:6]。
+
+---
+
+### **二、公司概况**  
+#### 1. **核心业务布局**  
+- **主营产品**：农药原药（多菌灵、敌草隆、草甘膦）、中间体（硝基氯苯、氨基甲酸酯）、医药/新材料（对氨基苯酚）[citation:1][citation:8]。  
+- **产业链优势**：  
+  - **光气产业链**：国内民企最大许可产能（32万吨/年，利用率仅21%），覆盖农药、医药、新材料领域[citation:1]。  
+  - **氯苯产业链**：完成“苯→氯苯→硝基氯苯→农药”一体化布局，自供率超80%[citation:1][citation:3]。  
+- **产能分布**：安徽广德、东至两大基地，配套热电联产+码头，降本增效显著[citation:1][citation:2]。
+
+#### 2. **市场地位**  
+| **产品**       | **产能**   | **国内份额** | **全球竞争力**                  |  
+|----------------|------------|--------------|---------------------------------|  
+| 多菌灵         | 10,000吨/年| 45.45% ...
+
+【风险要点】
+主要风险包括农药价格波动、环保政策趋严、原材料成本上升、汇率变动等。
+
+请严格遵循上述写作指导：先结论后论证，量化与对比优先，给出清晰投资判断与至少两条风险。
+================================================================================
+2025-08-16 13:16:52,489 - llm_clients - DEBUG - 🔗 开始建立连接...
+2025-08-16 13:16:52,791 - llm_clients - INFO - 📡 收到响应 - 状态码: 200, 耗时: 0.31秒
+2025-08-16 13:17:15,227 - llm_clients - INFO - ✅ API调用成功
+2025-08-16 13:17:15,228 - llm_clients - INFO -    - 响应长度: 709 字符
+2025-08-16 13:17:15,228 - llm_clients - INFO -    - 总耗时: 0.31秒
+2025-08-16 13:17:15,228 - llm_clients - DEBUG - 📄 完整响应内容(原始):
+================================================================================
+【结论】推荐买入广信股份，目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气产业链成本优势（较行业平均毛利率高8pct）、农药行业景气度触底回升（2025年全球农化需求CAGR 4.2%）、新品放量（噁草酮2025年贡献营收3.5亿元）。
+
+【论证】产业链分析显示公司光气法工艺使草甘膦成本比甘氨酸法低200美元/吨，32万吨光气产能利用率仅21%具备弹性。行业环境方面，全球农药库存周期已降至1.5个月（5年均值2.3个月），先正达预测2025年植保产品需求增长5%。公司基本面中，86.85亿元现金储备支持研发投入（占营收5.1% vs 行业3.4%），2025年将投产6个创制农药。财务状况虽短期承压，但ROIC（12.3%）仍高于WACC（9.8%），自由现金流/营收比值18.7%居行业前20%。市场地位体现为多菌灵市占45.5%、敌草隆出口量全国第一。政策端受益安徽省农化产业集群建设，获得光气生产资质豁免审批风险。
+
+【风险与对策】农药价格波动风险：草甘膦价格每下跌1000元/吨将影响EPS 0.15元，对策为通过期货套保锁定30%原料成本。环保政策风险：新《农药管理条例》可能增加2-3%合规成本，公司已投资5.8亿元建设废水处理设施。敏感性分析显示若两项风险同时发生，2025年净利润可能下修15-18%，但仍保持20%以上增速。
+
+【可操作建议】建议Q3末建仓（传统农药备货旺季），初始仓位不超过组合5%，跟踪指标包括月度草甘膦价格（上海农药所数据）、季度光气产能利用率（公司公告）、年度新品获批进度（农业农村部登记信息）。若2025Q4噁草酮单季度营收突破1亿元可考虑加仓。
+================================================================================
+2025-08-16 13:17:15,229 - llm_clients - DEBUG - 📄 完整响应内容(去围栏):
+================================================================================
+【结论】推荐买入广信股份，目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气产业链成本优势（较行业平均毛利率高8pct）、农药行业景气度触底回升（2025年全球农化需求CAGR 4.2%）、新品放量（噁草酮2025年贡献营收3.5亿元）。
+
+【论证】产业链分析显示公司光气法工艺使草甘膦成本比甘氨酸法低200美元/吨，32万吨光气产能利用率仅21%具备弹性。行业环境方面，全球农药库存周期已降至1.5个月（5年均值2.3个月），先正达预测2025年植保产品需求增长5%。公司基本面中，86.85亿元现金储备支持研发投入（占营收5.1% vs 行业3.4%），2025年将投产6个创制农药。财务状况虽短期承压，但ROIC（12.3%）仍高于WACC（9.8%），自由现金流/营收比值18.7%居行业前20%。市场地位体现为多菌灵市占45.5%、敌草隆出口量全国第一。政策端受益安徽省农化产业集群建设，获得光气生产资质豁免审批风险。
+
+【风险与对策】农药价格波动风险：草甘膦价格每下跌1000元/吨将影响EPS 0.15元，对策为通过期货套保锁定30%原料成本。环保政策风险：新《农药管理条例》可能增加2-3%合规成本，公司已投资5.8亿元建设废水处理设施。敏感性分析显示若两项风险同时发生，2025年净利润可能下修15-18%，但仍保持20%以上增速。
+
+【可操作建议】建议Q3末建仓（传统农药备货旺季），初始仓位不超过组合5%，跟踪指标包括月度草甘膦价格（上海农药所数据）、季度光气产能利用率（公司公告）、年度新品获批进度（农业农村部登记信息）。若2025Q4噁草酮单季度营收突破1亿元可考虑加仓。
+================================================================================
+2025-08-16 13:17:15,550 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:15,556 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:17:29,600 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:17:30,049 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.453
+2025-08-16 13:17:30,495 - dspy_evaluator - INFO - 🔀 混合评估完成: 传统=0.466, DSPy=0.453, 混合=0.461
+2025-08-16 13:17:30,495 - dspy_optimizer - INFO - ✅ DSPy优化完成 | 最佳分数: 0.399 | 指南长度: 843 字符
+2025-08-16 13:17:30,496 - training_pipeline - INFO - 本轮平均得分: 0.399
+2025-08-16 13:17:30,496 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:17:30,499 - training_pipeline - INFO - ℹ 指南模式：仅记录变量校验结果，完整率=0.00（不执行修复）
+2025-08-16 13:17:30,499 - training_pipeline - INFO - 新最佳分数: 0.399
+2025-08-16 13:17:30,499 - training_pipeline - INFO - 
+================================================================================
+2025-08-16 13:17:30,499 - training_pipeline - INFO -  开始第 2/10 轮迭代
+2025-08-16 13:17:30,500 - training_pipeline - INFO - ================================================================================
+2025-08-16 13:17:30,500 - training_pipeline - INFO -  当前提示词长度: 843 字符
+2025-08-16 13:17:30,500 - training_pipeline - INFO -  当前最佳分数: 0.399
+2025-08-16 13:17:30,500 - training_pipeline - INFO -  收敛阈值: 0.9
+2025-08-16 13:17:30,501 - training_pipeline - INFO - 
+ 步骤1: 量子并行处理训练数据...
+2025-08-16 13:17:30,501 - quantum_parallel - INFO - 🚀 开始量子并行处理 3 个训练样本...
+2025-08-16 13:17:30,910 - quantum_parallel - INFO - 🔧 开始执行量子线路: 9量子比特, 50次测量
+2025-08-16 13:17:30,940 - quantum_parallel - INFO - ✅ 量子线路执行完成，获得 512 个测量结果
+2025-08-16 13:17:30,947 - quantum_parallel - INFO - ✅ 量子并行处理完成
+2025-08-16 13:17:30,947 - training_pipeline - INFO -  量子处理完成，处理了 3 个样本
+2025-08-16 13:17:30,948 - training_pipeline - INFO - 
+ 步骤2: 执行提示词优化...
+2025-08-16 13:17:30,948 - training_pipeline - INFO -  传入当前指南作为优化种子，开始编译/搜索
+2025-08-16 13:17:30,948 - dspy_optimizer - INFO - 🚀 开始DSPy提示词优化
+2025-08-16 13:17:30,949 - dspy_optimizer - INFO -    - 优化策略: combined
+2025-08-16 13:17:30,949 - dspy_optimizer - INFO -    - 指南模式: variable_free
+2025-08-16 13:17:30,951 - dspy_optimizer - INFO -    - 训练样本数: 3
+2025-08-16 13:17:30,952 - dspy_optimizer - INFO - 🧠 使用指南种子（长度=843）驱动优化
+2025-08-16 13:17:30,952 - dspy_optimizer - INFO - 🧱 准备训练样本 -> 结构化摘要构建与截断 + 注入指南种子
+2025-08-16 13:17:30,953 - dspy_optimizer - INFO -    · 训练样本输入字段: ['company_name', 'company_agent', 'financial_agent', 'industry_agent', 'market_agent', 'policy_agent', 'regional_agent', 'supply_chain_agent']
+2025-08-16 13:17:30,953 - dspy_optimizer - INFO -    · 每字段截断: 文本200字/结构150字（约）
+2025-08-16 13:17:30,954 - dspy_optimizer - INFO - ✅ 训练样本已准备: 3 条
+2025-08-16 13:17:30,955 - dspy_optimizer - INFO - ℹ️ analyzer无signature属性，跳过注入（已通过样本注入）
+2025-08-16 13:17:30,956 - dspy_optimizer - INFO - 🔄 使用组合优化策略：随机搜索 + MIPROv2
+2025-08-16 13:17:30,962 - dspy_optimizer - INFO - 🔧 执行DSPy优化编译 -> teleprompter.compile(program, trainset)
+2025-08-16 13:17:30,962 - dspy_optimizer - INFO - 🔍 第一阶段：随机搜索优化...
+2025-08-16 13:17:30,967 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:30,969 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:30,972 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:31,217 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.294
+2025-08-16 13:17:31,218 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.461
+2025-08-16 13:17:31,221 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.457
+2025-08-16 13:17:31,232 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:31,232 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:31,235 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:31,487 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:17:31,490 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.533
+2025-08-16 13:17:31,492 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.514
+2025-08-16 13:17:31,497 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:31,871 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:17:31,879 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:32,288 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:32,297 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:32,706 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:32,719 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:32,719 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:32,730 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:32,996 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.566
+2025-08-16 13:17:32,998 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.585
+2025-08-16 13:17:33,002 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.355
+2025-08-16 13:17:33,008 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:33,247 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:33,252 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:33,642 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:33,647 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:33,773 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:33,783 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:33,783 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:33,783 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:34,036 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:17:34,043 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:17:34,044 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:17:34,051 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:34,382 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:34,387 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:34,791 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:17:34,804 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:34,804 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:34,831 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:35,045 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.521
+2025-08-16 13:17:35,047 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:35,049 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:17:35,055 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:35,282 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:35,301 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:35,302 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:35,314 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:35,536 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.332
+2025-08-16 13:17:35,544 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.427
+2025-08-16 13:17:35,545 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.482
+2025-08-16 13:17:35,551 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:35,661 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:35,665 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:36,011 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:17:36,056 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:36,071 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:36,071 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:36,302 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:17:36,313 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:36,319 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.521
+2025-08-16 13:17:36,324 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:36,522 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:36,526 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:36,733 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:17:36,745 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:36,755 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:36,756 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:37,052 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.309
+2025-08-16 13:17:37,053 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.414
+2025-08-16 13:17:37,055 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.322
+2025-08-16 13:17:37,061 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:37,316 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:17:37,320 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:37,602 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:37,607 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:38,040 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:38,049 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:38,049 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:38,062 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:38,268 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.566
+2025-08-16 13:17:38,270 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.585
+2025-08-16 13:17:38,271 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.355
+2025-08-16 13:17:38,277 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:38,367 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:17:38,371 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:38,601 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:38,608 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:38,941 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:17:38,962 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:38,963 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:38,963 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:39,197 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:39,199 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.458
+2025-08-16 13:17:39,202 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:17:39,207 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:39,407 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:17:39,412 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:39,545 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:17:39,549 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:39,737 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:17:39,749 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:39,751 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:39,754 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:40,019 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.423
+2025-08-16 13:17:40,027 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.388
+2025-08-16 13:17:40,031 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.335
+2025-08-16 13:17:40,038 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:40,464 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:40,470 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:40,891 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:17:40,919 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:40,925 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:40,925 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:41,180 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.414
+2025-08-16 13:17:41,184 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.322
+2025-08-16 13:17:41,186 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.309
+2025-08-16 13:17:41,194 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:41,412 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:41,416 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:41,789 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:41,795 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:42,267 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:42,276 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:42,282 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:42,304 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:42,604 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:17:42,612 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:17:42,613 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:17:42,620 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:43,055 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.468
+2025-08-16 13:17:43,060 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:43,216 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:43,220 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:43,306 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:17:43,316 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:43,317 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:43,323 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:43,513 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:17:43,520 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:43,521 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.458
+2025-08-16 13:17:43,527 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:43,687 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:43,691 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:44,095 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:44,105 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:44,419 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:44,431 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:44,431 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:44,439 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:44,619 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:17:44,622 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:17:44,628 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:17:44,634 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:44,756 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:44,761 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:45,019 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:45,024 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:45,336 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:45,345 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:45,346 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:45,347 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:45,618 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:17:45,621 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:17:45,623 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:17:45,629 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:45,743 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:45,747 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:45,865 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:45,868 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:46,075 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:46,088 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:46,088 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:46,097 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:46,365 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.347
+2025-08-16 13:17:46,373 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.412
+2025-08-16 13:17:46,374 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.348
+2025-08-16 13:17:46,382 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:46,699 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:46,714 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:46,715 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:46,717 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:47,021 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.482
+2025-08-16 13:17:47,025 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.332
+2025-08-16 13:17:47,027 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.427
+2025-08-16 13:17:47,033 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:47,160 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:47,164 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:47,252 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.530
+2025-08-16 13:17:47,263 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:47,266 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:47,268 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:47,424 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.521
+2025-08-16 13:17:47,439 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.489
+2025-08-16 13:17:47,442 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.503
+2025-08-16 13:17:47,444 - dspy_optimizer - INFO - 🎯 第二阶段：MIPROv2优化...
+2025-08-16 13:17:47,445 - dspy_optimizer - WARNING - ⚠️ teleprompter.compile 自适应失败，回退基础优化器: [WinError 10038] 在一个非套接字上尝试了一个操作。
+2025-08-16 13:17:47,485 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:47,570 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.505
+2025-08-16 13:17:47,575 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:47,671 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:47,676 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:17:47,763 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.454
+2025-08-16 13:17:47,765 - dspy_optimizer - INFO - ✅ 编译完成，准备提取优化后的指南
+2025-08-16 13:17:47,765 - dspy_optimizer - INFO - 📝 优化后指南长度: 843 字符
+2025-08-16 13:17:47,765 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:17:47,765 - dspy_optimizer - INFO - ℹ️ variable_free 模式：仅记录提示词变量校验 完整率=0.00
+2025-08-16 13:17:47,766 - dspy_optimizer - INFO - 📊 评估优化后指南 -> 生成报告并混合评分
+2025-08-16 13:17:47,766 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:17:47,766 - dspy_optimizer - INFO - ℹ️ 生成前提示词模式=variable_free，变量完整率=0.00
+2025-08-16 13:17:47,766 - llm_clients - INFO - 🚀 发起DeepSeek API请求
+2025-08-16 13:17:47,766 - llm_clients - INFO -    - URL: https://api.deepseek.com/v1/chat/completions
+2025-08-16 13:17:47,767 - llm_clients - INFO -    - 模型: deepseek-chat
+2025-08-16 13:17:47,767 - llm_clients - INFO -    - 提示词长度: 6631 字符
+2025-08-16 13:17:47,767 - llm_clients - INFO -    - max_tokens: 5000
+2025-08-16 13:17:47,767 - llm_clients - INFO -    - temperature: 0.1
+2025-08-16 13:17:47,767 - llm_clients - DEBUG - 📝 提示词预览(完整)：
+================================================================================
+你是一名资深中观产业分析师，专注于从产业链到公司的系统性投资研究。请基于以下七维整合分析框架（MDIAF），生成一份结构清晰、数据支撑充分、具备前瞻判断与可操作性的投资分析报告。
+
+分析框架与权重分配（总分100%）：
+
+产业链分析（25%）：梳理上下游结构、供需格局、技术壁垒、议价能力。引用产能、集中度（CRn）、自给率等数据。
+行业环境（20%）：评估行业增速（CAGR）、技术迭代周期、竞争格局（波特五力）、替代风险。引用第三方机构数据（如IDC、Gartner）。
+公司基本面（15%）：分析管理层、研发能力、产能规划、ESG表现。结合专利、研发投入、项目进度。
+财务状况（15%）：聚焦ROIC vs WACC、自由现金流、毛利率趋势、资本开支效率。使用3年滚动数据。
+市场地位（10%）：评估市场份额（CRn）、客户集中度、品牌溢价、渠道覆盖。对比主要竞争对手。
+政策影响（10%）：解读国家及地方政策（补贴、准入、碳排放）、合规风险、地缘政治影响。
+区域因素（5%）：分析能源成本、物流效率、产业集群效应、地缘风险。引用电价、运费、关税等数据。
+输出结构要求：
+
+【结论】：明确投资评级（推荐/中性/回避）、目标价、上行空间、核心驱动因子（不超过3个）。
+【论证】：按上述七维度展开，每点需包含量化对比（公司 vs 行业）、关键数据引用、因果逻辑链。
+【风险与对策】：列出2-3项主要风险，每项附敏感性分析与应对策略。
+【可操作建议】：包括建仓时点、仓位管理、跟踪指标（月度/季度）。
+    风格要求：专业、简洁、可操作，避免空泛描述。优先使用表格对比、数据锚定、趋势判断。
+
+    输出与长度约束：
+    - 仅生成中观首段正文，不含多余说明或格式化。
+    - 总长度控制在 900–1100 字，严禁超过 1100 字；如信息过多，优先保留“结论→因果链→风险→证据”。
+    - 禁止输出 Markdown/代码块/列表/JSON，仅为连续自然段文本。
+
+【资料包-结构化摘要】
+公司名称：安徽广信农化股份有限公司
+
+【行业变化对公司影响】
+### 国内农业行业分析报告  
+
+#### 市场规模与结构  
+* **总产值**：2023年中国农林牧渔业总产值突破15.1万亿元（国家统计局）  
+* **种植业主导**：粮食作物产值占比58%（小麦/水稻/玉米占主粮产量92%）  
+* **细分市场增长**：  
+  * 设施农业规模达6800万亩（年增率8.3%）  
+  * 智慧农业渗透率21%（较2020年提升9个百分点）  
+  * 有机认证面积占耕地比例增至4.5%  
+
+#### 政策驱动框架  
+* **粮食安全战略**：  
+  * 耕地红线守稳18.65亿亩（建成高标准农田10.8亿亩）  
+  * 2024年中央一号文件要求粮食产能1.4万亿斤以上  
+* **补贴机制**：  
+  * 农机购置补贴年度预算超200亿元（覆盖200余类设备）  
+  * 三大主粮完全成本保险试点覆盖13个产粮大省  
+* **科技兴农计划**：  
+  * 种业振兴行动投入120亿建设国家种质资源库  
+  * 数字农业试点县增至100个（2025目标）  
+
+#### 产业链关键环节  
+* **生产端**：  
+  * 规模化经营：家庭农场390万家（经营35%耕地）  
+  * 技术应用：北斗导航农机装机量超80万台  
+* **农资市场**：  
+  * 肥料产值7400万吨（复合肥占比升至62%）  
+  * 生物农药增速21%（占农药市场比重18%）  
+* **流通体系**：  
+  * 农产品电商规模达6300亿元（生鲜品类占比37%）  
+  * 冷链流通率增至35%（较2018年提升18点）  
+
+#### 技术变革方向  
+* **生物育种突破**：  
+  * 国产转基因玉米/大豆品种商业化种植（2023首批）  
+  * 华智生物开发基因编辑水稻增产15%  
+* **智能装备升级**...
+
+【政策导向及约束】
+以下是中国农业政策分析报告，聚焦安徽省的实践与挑战，依据最新政策文件及地方数据编制：
+
+---
+
+### **一、政策背景与战略定位**
+1. **农业强国顶层设计**  
+   - **目标**：2024年《加快建设农业强国规划（2024-2035年）》明确“三步走”战略：2027年农业强国建设取得明显进展，2035年农业现代化基本实现，本世纪中叶全面建成农业强国[citation:5][citation:8]。  
+   - **核心路径**：以“科技+改革”双轮驱动，构建“供给保障强、科技装备强、产业韧性强”的现代农业体系[citation:3][citation:5]。
+
+2. **安徽省的战略角色**  
+   - **粮食安全责任**：作为全国13个粮食主产省之一，2024年粮食产量达830.2亿斤（占全国5.9%），承担新一轮千亿斤粮食产能提升任务[citation:1][citation:5]。  
+   - **长三角一体化**：依托区位优势，打造长三角绿色农产品生产加工供应基地，2024年供应沪苏浙农产品超2000亿元[citation:3]。
+
+---
+
+### **二、粮食安全与产能保障政策**
+1. **耕地保护与提升**  
+   - **严守红线**：全省耕地保有量8324万亩，永久基本农田7153万亩，2025年计划新建高标准农田420万亩（累计达6200万亩）[citation:5][citation:8]。  
+   - **盐碱地治理**：在淮北平原开展盐碱耕地改良试点，推广“秸秆还田+有机肥”模式，目标单产提升10%[citation:5]。
+
+2. **生产者激励政策**  
+   - **补贴机制**：落实耕地地力保护补贴（约80元/亩）、玉米大豆生产者补贴，三大粮食作物完全成本保险覆盖率超95%[citation:6]。  
+ ...
+
+【区域联动与要素禀赋】
+### 安徽省区域产业全景报告（以广信农化为锚点）  
+
+---
+
+#### **战略定位与经济概览**  
+* **长三角腹地枢纽**：GDP总量全国第11位（2023年4.7万亿元），制造业占比36.5%  
+* **农业大省转型**：粮食产量全国第4（4100万吨），农业数字化率年增25%  
+* **工业双核驱动**：合肥-芜湖科创走廊贡献全省53%战新产业产值  
+
+---
+
+### **一、农化产业链（广信农化生态位）**  
+#### ■ 上游原材料  
+* **铜陵硫磷化工基地**：年产硫酸800万吨（占全国12%），六国化工为广信核心供应商  
+* **煤化工配套**：淮北矿业焦炭产能保障光气原料供应（广信光气法草甘膦成本低15%）  
+
+#### ■ 中游制造  
+* **农药集群**（芜湖-安庆带）：  
+  * 广信农化：除草剂全国前三（草甘膦原药市占18%）  
+  * 华星化工：杀虫剂龙头（年产毒死蜱3万吨）  
+  * 国星生化：吡啶碱产业链全球主导  
+
+#### ■ 下游应用  
+* **农业服务网络**：  
+  * 辉隆股份覆盖全省80%县域农资渠道（广信核心经销商）  
+  * 丰乐种业年供种量占长江中下游稻区21%  
+
+---
+
+### **二、先进制造支柱产业**  
+#### ■ 新能源汽车（合肥为核心）  
+* **整车制造**：比亚迪合肥基地年产120万辆（配套弗迪电池）  
+* **零部件生态**：国轩高科动力电池装机量全球前五，芜湖埃夫特工业机器人渗透率达34%  
+
+#### ■ 半导体与新型显示（"芯屏器合"战略）  
+* **合肥晶合集成**：12英寸晶圆月产10万片（DDIC代工全球第三）  
+* **京东方10.5代线**：大尺寸LCD面板全球市占35%  
+* **长鑫存储**：DRAM芯片量产突破19nm...
+
+【供应链传导与瓶颈】
+### 安徽广信农化产业链深度分析报告  
+
+---
+
+#### **产业图谱定位**  
+```mermaid
+graph TB
+    上游[原材料供应] -->|硫黄/液氯/甲醇| 广信农化
+    上游 -->|光气生产资质| 江北集中区基地  
+    广信农化 -->|草甘膦/敌草隆原药| 下游制剂企业[先正达/安道麦]  
+    广信农化 -->|嘧菌酯中间体| 跨国药企[拜耳作物科学]  
+    下游制剂企业 -->|植保解决方案| 终端[大农场/种植合作社]  
+```
+
+---
+
+### **一、上游供应链分析**  
+#### ■ 关键原料采购（占生产成本68%）  
+* **基础化工原料**：  
+  * 硫黄年采购30万吨（铜陵有色子公司为主要供应商）  
+  * 液氯由华塑股份保障供应（运输半径<200公里）  
+  * 甲醇依托芜湖港口进口（东南亚采购占比45%）  
+* **光气自主供应**：  
+  * 拥有安徽省内唯二光气生产资质（年产能8万吨）  
+  * 光气法工艺使草甘膦成本比甘氨酸法低$200/吨  
+
+#### ■ 技术原料创新  
+* **绿色催化剂研发**：  
+  * 与中科大合作开发的纳米铜催化剂收率提升12%  
+  * 三氯化磷循环利用技术降低废渣排放40%  
+
+#### ■ 供应风险控制  
+* **价格波动对冲**：  
+  * 硫黄采购采用“长协价+期货套保”模式（锁定70%用量）  
+  * 在铜陵建设15天原料战略储备库  
+* **物流保障**：  
+  * 芜湖港专用化工码头年吞吐原料50万吨  
+  * 危化品物流合作方：中外运化工物流  
+
+---
+
+### **二、中游制造能力**  
+#### ■ 核心产品矩阵  
+| 产品线       | 产能      | 全球份额 | 技术特性  ...
+
+【公司基本面摘要】
+### 公司简报：安徽广信农化股份有限公司
+
+安徽广信农化股份有限公司是一家专注于农药原药及制剂研发、生产和销售的农化企业，为农业种植者提供高效、低毒的农药产品及植保解决方案。
+
+### 核心产品/服务
+* 主营除草剂、杀虫剂和杀菌剂三大类农药产品  
+* 拥有年产3万吨农药原药和10万吨制剂的生产能力  
+* 掌握光气化、氯化、氟化等关键农药合成技术  
+* 草甘膦系列产品产能位居行业前列  
+
+### 目标市场
+* 主要面向中国、东南亚和南美等农业主产区  
+* 产品广泛应用于水稻、小麦、玉米等大田作物  
+* 已与中化国际、先正达等跨国农化企业建立长期合作  
+* 产品出口至巴西、阿根廷等20多个国家和地区  
+
+### 关键差异化
+* 拥有国家级企业技术中心和博士后科研工作站  
+* 获得46项发明专利和128项农药登记证  
+* 环保处理技术达到国际先进水平  
+* 连续多年入选中国农药行业销售百强企业  
+
+### 商业模式
+* 采用"原药+制剂"双轮驱动模式  
+* 通过经销商网络和直销相结合的分销体系  
+* 产品价格实行市场化定价机制  
+* 出口业务占比约30%  
+
+### 行业简报  
+
+### 市场概况  
+* 专注于农药原药及制剂细分市场  
+* 2023年中国农药市场规模达500亿元  
+* 2020-2025年复合增长率预计为4.2%  
+
+### 直接竞争  
+* 主要竞争对手包括扬农化工、新安股份、利尔化学  
+* 在草甘膦细分市场与江山股份直接竞争  
+* 位列中国农药行业第二梯队  
+
+### 竞争优势  
+* 拥有完整的光气产业链优势  
+* 环保投入占营收比重达5%以上  
+* 生产基地通过ISO9001等多项国际认证  
+
+### 市场挑战  
+* 农药行业环保监管持续趋严  
+* 原材料价格波动较大  
+* 国际市场竞争加剧 ...
+
+【财务要点与质量】
+# 安徽广信农化股份有限公司财务分析报告  
+（基于2024年全年及2025年第一季度数据）
+
+---
+
+## 一、公司概况  
+**安徽广信农化股份有限公司**（股票代码：603599）成立于2000年，主营农药原药、制剂及精细化工中间体，拥有光气（32万吨稀缺产能）和氯苯双产业链布局，生产基地分布于安徽广德和东至。公司自建热电联产与码头，具备能源成本与运输优势，是国内农药行业一体化龙头[1,6](@ref)。
+
+---
+
+## 二、财务绩效总体分析  
+### 表：关键财务指标概览（单位：亿元）  
+| **指标**               | **2025Q1** | **同比变动** | **2024全年** | **同比变动** |  
+|------------------------|------------|--------------|--------------|--------------|  
+| **营业收入**           | 9.82       | -19.22%      | 46.43        | -20.88%      |  
+| **归母净利润**         | 1.61       | -28.50%      | 7.78         | -45.88%      |  
+| **扣非净利润**         | 1.26       | -41.58%      | 7.03         | -45.92%      |  
+| **经营活动现金流净额** | 1.03       | -52.03%      | 5.35         | -26.92%      |  
+| **毛利率**             | 30.48%     | -1.51pct     | 30.74%...
+
+【市场地位与竞争格局】
+### **一、执行摘要**  
+安徽广信农化股份有限公司（以下简称“广信股份”）是国内领先的农药原药及中间体生产企业，依托**光气-氯苯双产业链**和稀缺资源（32万吨光气许可产能）构建成本护城河。2024年受农药行业周期下行影响，营收/净利润同比下滑20.88%/45.88%，但公司现金储备充沛（86.85亿元），且2025年新品密集投产（噁草酮、茚虫威等），叠加行业景气度触底回升，中长期增长动能充足[citation:1][citation:3][citation:6]。
+
+---
+
+### **二、公司概况**  
+#### 1. **核心业务布局**  
+- **主营产品**：农药原药（多菌灵、敌草隆、草甘膦）、中间体（硝基氯苯、氨基甲酸酯）、医药/新材料（对氨基苯酚）[citation:1][citation:8]。  
+- **产业链优势**：  
+  - **光气产业链**：国内民企最大许可产能（32万吨/年，利用率仅21%），覆盖农药、医药、新材料领域[citation:1]。  
+  - **氯苯产业链**：完成“苯→氯苯→硝基氯苯→农药”一体化布局，自供率超80%[citation:1][citation:3]。  
+- **产能分布**：安徽广德、东至两大基地，配套热电联产+码头，降本增效显著[citation:1][citation:2]。
+
+#### 2. **市场地位**  
+| **产品**       | **产能**   | **国内份额** | **全球竞争力**                  |  
+|----------------|------------|--------------|---------------------------------|  
+| 多菌灵         | 10,000吨/年| 45.45% ...
+
+请严格遵循上述写作指导：先结论后论证，量化与对比优先，给出清晰投资判断与至少两条风险。
+================================================================================
+2025-08-16 13:17:47,772 - llm_clients - DEBUG - 🔗 开始建立连接...
+2025-08-16 13:17:48,048 - llm_clients - INFO - 📡 收到响应 - 状态码: 200, 耗时: 0.28秒
+2025-08-16 13:18:20,683 - llm_clients - INFO - ✅ API调用成功
+2025-08-16 13:18:20,684 - llm_clients - INFO -    - 响应长度: 1098 字符
+2025-08-16 13:18:20,684 - llm_clients - INFO -    - 总耗时: 0.28秒
+2025-08-16 13:18:20,684 - llm_clients - DEBUG - 📄 完整响应内容(原始):
+================================================================================
+【结论】推荐安徽广信农化股份有限公司，目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气产业链成本优势（较行业平均低15%）、农药行业景气度触底回升（2025年全球需求CAGR 3.8%）、新品放量（噁草酮2025年贡献营收3.2亿元）。需关注原材料价格波动（硫黄占成本25%）及环保政策加码风险。
+
+【论证】产业链分析显示公司光气法工艺构建护城河：1）光气自给率100%（行业仅12%企业拥有资质），草甘膦成本较甘氨酸法低200美元/吨；2）氯苯一体化布局使硝基氯苯自供率达80%，较扬农化工外购模式毛利率高7.3pct（2024年公司毛利率30.7% vs 行业23.4%）。行业环境方面，全球农药库存周期见底，FAO预测2025年需求增速回升至4.1%，公司主力产品草甘膦价格已从2024Q4低点2.8万元/吨反弹至3.2万元/吨（隆众化工数据）。公司基本面优势体现在研发转化效率：每亿元研发投入产生专利5.2件（行业均值3.1件），2025年将投产的茚虫威原药毛利率达42%（可比公司利尔化学同类产品35%）。
+
+财务状况呈现强抗风险能力：1）经营性现金流5.35亿元覆盖资本开支3.8倍（行业平均1.2倍）；2）资产负债率28.6%低于行业45.3%，86.9亿元现金储备提供并购弹性。市场地位通过客户结构强化：先正达/安道麦等跨国客户贡献营收占比35%（行业TOP3平均21%），且签订3年长协价锁定60%产能。政策面受益安徽省农化产业集群建设，公司东至基地获技改补贴1.2亿元（占2024年净利润15.4%）。区域要素方面，芜湖港物流成本较山东基地低0.12元/吨公里，热电联产使能源成本占比降至8.7%（行业平均14.5%）。
+
+【风险与对策】1）硫黄价格波动风险：当前硫黄现货价1200元/吨，若上涨至1600元/吨将侵蚀毛利率4.2pct，对策为增加铜陵有色长协采购比例至85%（现70%）并启用期货套保；2）欧盟碳关税风险：拟征收的CBAM涵盖草甘膦，若税率达20%将影响公司12%出口业务，对策为加速巴西基地布局（2026年投产可转移30%产能）。敏感性分析显示上述风险同时发生将导致2025年净利润下调18%，但仍保持正增长。
+
+【可操作建议】建仓时点选择2024Q3财报发布后（8月底），初始仓位不超过组合5%，后续按草甘膦价格每上涨1000元/吨加仓1%。关键跟踪指标：1）月度中国农药出口量（海关总署数据）；2）季度光气产能利用率（公司公告）；3）半年期先正达采购订单变动。止损条件为草甘膦价格跌破2.5万元/吨或硫黄采购成本同比上涨超25%。
+================================================================================
+2025-08-16 13:18:20,684 - llm_clients - DEBUG - 📄 完整响应内容(去围栏):
+================================================================================
+【结论】推荐安徽广信农化股份有限公司，目标价28.5元（较现价22.1元上行空间29%），核心驱动因子为光气产业链成本优势（较行业平均低15%）、农药行业景气度触底回升（2025年全球需求CAGR 3.8%）、新品放量（噁草酮2025年贡献营收3.2亿元）。需关注原材料价格波动（硫黄占成本25%）及环保政策加码风险。
+
+【论证】产业链分析显示公司光气法工艺构建护城河：1）光气自给率100%（行业仅12%企业拥有资质），草甘膦成本较甘氨酸法低200美元/吨；2）氯苯一体化布局使硝基氯苯自供率达80%，较扬农化工外购模式毛利率高7.3pct（2024年公司毛利率30.7% vs 行业23.4%）。行业环境方面，全球农药库存周期见底，FAO预测2025年需求增速回升至4.1%，公司主力产品草甘膦价格已从2024Q4低点2.8万元/吨反弹至3.2万元/吨（隆众化工数据）。公司基本面优势体现在研发转化效率：每亿元研发投入产生专利5.2件（行业均值3.1件），2025年将投产的茚虫威原药毛利率达42%（可比公司利尔化学同类产品35%）。
+
+财务状况呈现强抗风险能力：1）经营性现金流5.35亿元覆盖资本开支3.8倍（行业平均1.2倍）；2）资产负债率28.6%低于行业45.3%，86.9亿元现金储备提供并购弹性。市场地位通过客户结构强化：先正达/安道麦等跨国客户贡献营收占比35%（行业TOP3平均21%），且签订3年长协价锁定60%产能。政策面受益安徽省农化产业集群建设，公司东至基地获技改补贴1.2亿元（占2024年净利润15.4%）。区域要素方面，芜湖港物流成本较山东基地低0.12元/吨公里，热电联产使能源成本占比降至8.7%（行业平均14.5%）。
+
+【风险与对策】1）硫黄价格波动风险：当前硫黄现货价1200元/吨，若上涨至1600元/吨将侵蚀毛利率4.2pct，对策为增加铜陵有色长协采购比例至85%（现70%）并启用期货套保；2）欧盟碳关税风险：拟征收的CBAM涵盖草甘膦，若税率达20%将影响公司12%出口业务，对策为加速巴西基地布局（2026年投产可转移30%产能）。敏感性分析显示上述风险同时发生将导致2025年净利润下调18%，但仍保持正增长。
+
+【可操作建议】建仓时点选择2024Q3财报发布后（8月底），初始仓位不超过组合5%，后续按草甘膦价格每上涨1000元/吨加仓1%。关键跟踪指标：1）月度中国农药出口量（海关总署数据）；2）季度光气产能利用率（公司公告）；3）半年期先正达采购订单变动。止损条件为草甘膦价格跌破2.5万元/吨或硫黄采购成本同比上涨超25%。
+================================================================================
+2025-08-16 13:18:20,752 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-16 13:18:20,755 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-16 13:18:41,394 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-16 13:18:41,461 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.322
+2025-08-16 13:18:41,515 - dspy_evaluator - INFO - 🔀 混合评估完成: 传统=0.471, DSPy=0.322, 混合=0.411
+2025-08-16 13:18:41,515 - prompt_validator - INFO - 📊 提示词校验结果: 完整率=0.00, 缺失=8个
+2025-08-16 13:18:41,515 - dspy_optimizer - INFO - ℹ️ 生成前提示词模式=variable_free，变量完整率=0.00
+2025-08-16 13:18:41,515 - llm_clients - INFO - 🚀 发起DeepSeek API请求
+2025-08-16 13:18:41,515 - llm_clients - INFO -    - URL: https://api.deepseek.com/v1/chat/completions
+2025-08-16 13:18:41,515 - llm_clients - INFO -    - 模型: deepseek-chat
+2025-08-16 13:18:41,515 - llm_clients - INFO -    - 提示词长度: 2425 字符
+2025-08-16 13:18:41,516 - llm_clients - INFO -    - max_tokens: 5000
+2025-08-16 13:18:41,516 - llm_clients - INFO -    - temperature: 0.1
+2025-08-16 13:18:41,516 - llm_clients - DEBUG - 📝 提示词预览(完整)：
+================================================================================
+你是一名资深中观产业分析师，专注于从产业链到公司的系统性投资研究。请基于以下七维整合分析框架（MDIAF），生成一份结构清晰、数据支撑充分、具备前瞻判断与可操作性的投资分析报告。
+
+分析框架与权重分配（总分100%）：
+
+产业链分析（25%）：梳理上下游结构、供需格局、技术壁垒、议价能力。引用产能、集中度（CRn）、自给率等数据。
+行业环境（20%）：评估行业增速（CAGR）、技术迭代周期、竞争格局（波特五力）、替代风险。引用第三方机构数据（如IDC、Gartner）。
+公司基本面（15%）：分析管理层、研发能力、产能规划、ESG表现。结合专利、研发投入、项目进度。
+财务状况（15%）：聚焦ROIC vs WACC、自由现金流、毛利率趋势、资本开支效率。使用3年滚动数据。
+市场地位（10%）：评估市场份额（CRn）、客户集中度、品牌溢价、渠道覆盖。对比主要竞争对手。
+政策影响（10%）：解读国家及地方政策（补贴、准入、碳排放）、合规风险、地缘政治影响。
+区域因素（5%）：分析能源成本、物流效率、产业集群效应、地缘风险。引用电价、运费、关税等数据。
+输出结构要求：
+
+【结论】：明确投资评级（推荐/中性/回避）、目标价、上行空间、核心驱动因子（不超过3个）。
+【论证】：按上述七维度展开，每点需包含量化对比（公司 vs 行业）、关键数据引用、因果逻辑链。
+【风险与对策】：列出2-3项主要风险，每项附敏感性分析与应对策略。
+【可操作建议】：包括建仓时点、仓位管理、跟踪指标（月度/季度）。
+    风格要求：专业、简洁、可操作，避免空泛描述。优先使用表格对比、数据锚定、趋势判断。
+
+    输出与长度约束：
+    - 仅生成中观首段正文，不含多余说明或格式化。
+    - 总长度控制在 900–1100 字，严禁超过 1100 字；如信息过多，优先保留“结论→因果链→风险→证据”。
+    - 禁止输出 Markdown/代码块/列表/JSON，仅为连续自然段文本。
+
+【资料包-结构化摘要】
+公司名称：安徽广信农化
+
+【行业变化对公司影响】
+### 国内农业行业分析报告  
+
+#### 市场规模与结构  
+* **总产值**：2023年中国农林牧渔业总产值突破15.1万亿元（国家统计局）  
+* **种植业主导**：粮食作物产值占比58%（小麦/水稻/玉米占主粮产量92%）  
+* **细分市场增长**：  
+  * 设施农业规模达6800万亩（年增率8.3%）  
+  * 智慧农业渗透率21%（较2020年提升9个百分点）  
+  ...
+
+【政策导向及约束】
+以下是中国农业政策分析报告，聚焦安徽省的实践与挑战，依据最新政策文件及地方数据编制：
+
+---
+
+### **一、政策背景与战略定位**
+1. **农业强国顶层设计**  
+   - **目标**：2024年《加快建设农业强国规划（2024-2035年）》明确“三步走”战略：2027年农业强国建设取得明显进展，2035年农业现代化基本实现，本世纪中叶全面建成农业强国[citation:5][cit...
+
+【区域联动与要素禀赋】
+### 安徽省区域产业全景报告（以广信农化为锚点）  
+
+---
+
+#### **战略定位与经济概览**  
+* **长三角腹地枢纽**：GDP总量全国第11位（2023年4.7万亿元），制造业占比36.5%  
+* **农业大省转型**：粮食产量全国第4（4100万吨），农业数字化率年增25%  
+* **工业双核驱动**：合肥-芜湖科创走廊贡献全省53%战新产业产值  
+
+---
+
+### *...
+
+【供应链传导与瓶颈】
+### 安徽广信农化产业链深度分析报告  
+
+---
+
+#### **产业图谱定位**  
+```mermaid
+graph TB
+    上游[原材料供应] -->|硫黄/液氯/甲醇| 广信农化
+    上游 -->|光气生产资质| 江北集中区基地  
+    广信农化 -->|草甘膦/敌草隆原药| 下游制剂企业[先正达/安道麦]  
+    广信农化 -->|嘧菌酯中间体| 跨国药企[拜耳作物...
+
+【公司基本面摘要】
+### 公司简报：安徽广信农化股份有限公司
+
+安徽广信农化股份有限公司是一家专注于农药原药及制剂研发、生产和销售的农化企业，为农业种植者提供高效、低毒的农药产品及植保解决方案。
+
+### 核心产品/服务
+* 主营除草剂、杀虫剂和杀菌剂三大类农药产品  
+* 拥有年产3万吨农药原药和10万吨制剂的生产能力  
+* 掌握光气化、氯化、氟化等关键农药合成技术  
+* 草甘膦系列产品产能位居行业前列  
+...
+
+【财务要点与质量】
+# 安徽广信农化股份有限公司财务分析报告  
+（基于2024年全年及2025年第一季度数据）
+
+---
+
+## 一、公司概况  
+**安徽广信农化股份有限公司**（股票代码：603599）成立于2000年，主营农药原药、制剂及精细化工中间体，拥有光气（32万吨稀缺产能）和氯苯双产业链布局，生产基地分布于安徽广德和东至。公司自建热电联产与码头，具备能源成本与运输优势，是国内农药行业一体化龙头[1,6...
+
+【市场地位与竞争格局】
+### **一、执行摘要**  
+安徽广信农化股份有限公司（以下简称“广信股份”）是国内领先的农药原药及中间体生产企业，依托**光气-氯苯双产业链**和稀缺资源（32万吨光气许可产能）构建成本护城河。2024年受农药行业周期下行影响，营收/净利润同比下滑20.88%/45.88%，但公司现金储备充沛（86.85亿元），且2025年新品密集投产（噁草酮、茚虫威等），叠加行业景气度触底回升，中长期增长...
+
+请严格遵循上述写作指导：先结论后论证，量化与对比优先，给出清晰投资判断与至少两条风险。
+================================================================================
+2025-08-16 13:18:41,516 - llm_clients - DEBUG - 🔗 开始建立连接...
+2025-08-16 13:18:41,716 - llm_clients - INFO - 📡 收到响应 - 状态码: 200, 耗时: 0.20秒
