@@ -137,225 +137,143 @@ class DSPyEnhancedEvaluator(MacroAnalysisEvaluator):
             logger.info("📊 使用传统评估模式")
     
     def _configure_dspy_lm(self):
-        """配置DSPy语言模型"""
-        if self.llm_client:
-            # 使用自定义LLM适配器（与dspy_optimizer.py中相同的逻辑，兼容 prompt/messages）
-            class CustomDSPyLM(dspy.LM):
-                def __init__(self, llm_client):
-                    self.llm_client = llm_client
-                    super().__init__("custom-llm-evaluator")
-                
-                async def generate(self, prompt=None, messages=None, **kwargs):
-                    # 兼容 DSPy 传入 messages 的情况
-                    if prompt is None and messages:
-                        prompt = self._messages_to_prompt(messages)
-                    if prompt is None:
-                        prompt = ""
-                    if hasattr(self.llm_client, "generate"):
-                        return await self.llm_client.generate(prompt, **kwargs)
-                    elif hasattr(self.llm_client, "generate_text"):
-                        return await self.llm_client.generate_text(prompt, **kwargs)
-                    else:
-                        return ""
-                
-                def __call__(self, prompt=None, messages=None, *args, **kwargs):
-                    # 始终在独立后台线程与事件循环中运行，避免 "This event loop is already running"
-                    import threading
-                    import asyncio as _asyncio
-                    import json as _json
-                    result_holder = {'result': None}
-                    error_holder = {'error': None}
-
-                    def _worker():
-                        try:
-                            loop = _asyncio.new_event_loop()
-                            _asyncio.set_event_loop(loop)
-                            async def _task():
-                                return await self.generate(prompt=prompt, messages=messages, **kwargs)
-                            res = loop.run_until_complete(_task())
-                            # 返回原始LM输出，便于排查解析问题
-                            result_holder['result'] = res
-                        except Exception as _e:
-                            error_holder['error'] = _e
-                        finally:
-                            try:
-                                loop.close()
-                            except Exception:
-                                pass
-
-                    t = threading.Thread(target=_worker, daemon=True)
-                    t.start()
-                    t.join()
-                    if error_holder['error'] is not None:
-                        raise error_holder['error']
-                    return result_holder['result']
-                
-                # --- 输出净化管道：将原始LM输出转换为严格JSON ---
-                def _sanitize_to_strict_json(self, raw_output):
-                    import re as _re
-                    import json as _json
-                    try:
-                        import json5 as _json5
-                    except Exception:
-                        _json5 = None
-
-                    # 1) 统一为字符串
-                    if isinstance(raw_output, (dict, list)):
-                        data = raw_output
-                    else:
-                        text = str(raw_output or "").strip()
-                        # 去除```json ... ```围栏，保留内部
-                        fence_match = _re.search(r"```(?:json)?\s*([\s\S]*?)```", text, _re.IGNORECASE)
-                        if fence_match:
-                            text = fence_match.group(1).strip()
-
-                        # 提取最大平衡JSON片段
-                        json_str = self._extract_largest_balanced_json(text)
-                        if not json_str:
-                            # 无法提取，直接报错
-                            raise ValueError("LM输出中未找到有效的JSON片段")
-
-                        # 宽松解析：先json，失败再json5
-                        try:
-                            data = _json.loads(json_str)
-                        except Exception:
-                            if _json5 is not None:
-                                try:
-                                    data = _json5.loads(json_str)
-                                except Exception as _e:
-                                    raise ValueError(f"LM输出JSON解析失败(json5)：{_e}")
-                            else:
-                                # 常见非法值替换后再试
-                                cleaned = json_str
-                                cleaned = cleaned.replace("NaN", "null").replace("Infinity", "null").replace("-Infinity", "null")
-                                try:
-                                    data = _json.loads(cleaned)
-                                except Exception as _e:
-                                    raise ValueError(f"LM输出JSON解析失败：{_e}")
-
-                    # 2) 纠正与补全字段
-                    payload = self._normalize_payload(data)
-                    return _json.dumps(payload, ensure_ascii=False)
-
-                def _extract_largest_balanced_json(self, text: str) -> str:
-                    in_str = False
-                    escape = False
-                    brace = 0
-                    start = -1
-                    best = ""
-                    for i, ch in enumerate(text):
-                        if in_str:
-                            if escape:
-                                escape = False
-                            elif ch == "\\":
-                                escape = True
-                            elif ch in ('"', "'"):
-                                in_str = False
-                            continue
-                        else:
-                            if ch in ('"', "'"):
-                                in_str = True
-                                continue
-                            if ch == '{':
-                                if brace == 0:
-                                    start = i
-                                brace += 1
-                            elif ch == '}':
-                                if brace > 0:
-                                    brace -= 1
-                                    if brace == 0 and start >= 0:
-                                        candidate = text[start:i+1]
-                                        if len(candidate) > len(best):
-                                            best = candidate
-                                        start = -1
-                    return best.strip()
-
-                def _build_default_payload(self, raw_text: str) -> dict:
-                    brief = (raw_text or "").strip()
-                    if len(brief) > 200:
-                        brief = brief[:200]
-                    return {
-                        "reasoning": brief or "格式不合规，已使用默认评分。",
-                        "quality_scores": {
-                            "systemic_thinking": 0.5,
-                            "multi_dimensional_integration": 0.5,
-                            "investment_insight": 0.5,
-                            "cross_industry_perspective": 0.5,
-                            "structure_completeness": 0.5,
-                            "risk_coverage": 0.5,
-                            "template_similarity": 0.5
-                        },
-                        "improvement_suggestions": [],
-                        "overall_assessment": ""
-                    }
-
-                def _normalize_payload(self, data: Any) -> dict:
-                    import math as _math
-                    def _to_float01(v):
-                        try:
-                            if isinstance(v, str):
-                                s = v.strip()
-                                if s.endswith('%'):
-                                    val = float(s[:-1]) / 100.0
-                                else:
-                                    val = float(s)
-                            else:
-                                val = float(v)
-                            if _math.isnan(val) or _math.isinf(val):
-                                return 0.5
-                            return max(0.0, min(1.0, val))
-                        except Exception:
-                            return 0.5
-
-                    reasoning = ""
-                    suggestions = []
-                    assessment = ""
-                    scores = {}
-
-                    if isinstance(data, dict):
-                        reasoning = str(data.get("reasoning", "") or "")
-                        assessment = str(data.get("overall_assessment", "") or "")
-                        raw_sugg = data.get("improvement_suggestions", [])
-                        if isinstance(raw_sugg, list):
-                            suggestions = [str(x) for x in raw_sugg if str(x).strip()]
-                        elif isinstance(raw_sugg, str):
-                            suggestions = [s.strip() for s in raw_sugg.split('\n') if s.strip()]
-                        raw_scores = data.get("quality_scores", {})
-                        if isinstance(raw_scores, dict):
-                            scores = raw_scores
-
-                    # 补全七项分数并裁剪
-                    keys = [
-                        "systemic_thinking",
-                        "multi_dimensional_integration",
-                        "investment_insight",
-                        "cross_industry_perspective",
-                        "structure_completeness",
-                        "risk_coverage",
-                        "template_similarity",
-                    ]
-                    norm_scores = {}
-                    for k in keys:
-                        norm_scores[k] = _to_float01(scores.get(k, 0.5))
-                   
-                    # 不施加长度约束，直接返回
-                    return {
-                        "reasoning": reasoning,
-                        "quality_scores": norm_scores,
-                        "improvement_suggestions": suggestions,
-                        "overall_assessment": assessment,
-                    }
-                
-                def _messages_to_prompt(self, messages):
-                    parts = []
-                    for m in messages or []:
-                        role = m.get("role", "user")
-                        content = m.get("content", "")
-                        parts.append(f"[{role}] {content}")
-                    return "\n".join(parts) or ""
+        """配置DSPy的语言模型 - 使用标准接口"""
+        try:
+            import os
             
-            custom_lm = CustomDSPyLM(self.llm_client)
-            dspy.configure(lm=custom_lm)
+            # 从环境变量获取配置
+            provider = os.getenv("LLM_PROVIDER", "deepseek").lower()
+            
+            if provider == "deepseek":
+                api_key = os.getenv("DEEPSEEK_API_KEY")
+                api_base = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1")
+                model = "deepseek-chat"
+                
+                if not api_key:
+                    raise ValueError("DEEPSEEK_API_KEY environment variable is required")
+                
+                # 使用DSPy标准接口配置DeepSeek
+                dspy.configure(
+                    lm=dspy.LM(
+                        model=f'openai/{model}',  # 使用OpenAI兼容格式
+                        api_key=api_key,
+                        api_base=api_base,
+                        max_tokens=5000,
+                        temperature=0.1
+                    )
+                )
+                logger.info(f"✅ 已配置DSPy标准接口 - DeepSeek (评估器)")
+                logger.info(f"   - API端点: {api_base}")
+                logger.info(f"   - 模型: {model}")
+                
+            elif provider == "openai":
+                api_key = os.getenv("OPENAI_API_KEY")
+                model = os.getenv("OPENAI_MODEL", "gpt-3.5-turbo")
+                
+                if not api_key:
+                    raise ValueError("OPENAI_API_KEY environment variable is required")
+                
+                dspy.configure(
+                    lm=dspy.LM(
+                        model=f'openai/{model}',
+                        api_key=api_key,
+                        max_tokens=2000,
+                        temperature=0.1
+                    )
+                )
+                logger.info(f"✅ 已配置DSPy标准接口 - OpenAI (评估器)")
+                logger.info(f"   - 模型: {model}")
+                
+            else:
+                # 回退到自定义适配器（如果需要）
+                if self.llm_client:
+                    logger.warning(f"⚠️  未支持的LLM提供商: {provider}，使用自定义适配器")
+                    # 这里可以保留原来的CustomDSPyLM逻辑作为备用
+                    self._configure_custom_lm()
+                else:
+                    raise ValueError(f"不支持的LLM提供商: {provider}")
+            
+        except Exception as e:
+            logger.error(f"❌ 配置DSPy语言模型失败: {e}")
+            # 如果标准接口失败，尝试使用自定义适配器作为备用
+            if self.llm_client:
+                logger.info("🔄 回退到自定义适配器")
+                self._configure_custom_lm()
+            else:
+                raise
+
+    def _configure_custom_lm(self):
+        """备用：配置自定义LM适配器"""
+        try:
+            if self.llm_client:
+                # 使用自定义LLM适配器（与dspy_optimizer.py中相同的逻辑，兼容 prompt/messages）
+                class CustomDSPyLM(dspy.LM):
+                    def __init__(self, llm_client):
+                        self.llm_client = llm_client
+                        super().__init__("custom-llm-evaluator")
+                    
+                    async def generate(self, prompt=None, messages=None, **kwargs):
+                        # 兼容 DSPy 传入 messages 的情况
+                        if prompt is None and messages:
+                            prompt = self._messages_to_prompt(messages)
+                        if prompt is None:
+                            prompt = ""
+                        if hasattr(self.llm_client, "generate"):
+                            return await self.llm_client.generate(prompt, **kwargs)
+                        elif hasattr(self.llm_client, "generate_text"):
+                            return await self.llm_client.generate_text(prompt, **kwargs)
+                        else:
+                            return ""
+                    
+                    def __call__(self, prompt=None, messages=None, *args, **kwargs):
+                        # 始终在独立后台线程与事件循环中运行，避免 "This event loop is already running"
+                        import threading
+                        import asyncio as _asyncio
+                        import json as _json
+                        result_holder = {'result': None}
+                        error_holder = {'error': None}
+
+                        def _worker():
+                            try:
+                                loop = _asyncio.new_event_loop()
+                                _asyncio.set_event_loop(loop)
+                                async def _task():
+                                    return await self.generate(prompt=prompt, messages=messages, **kwargs)
+                                res = loop.run_until_complete(_task())
+                                # 返回原始LM输出，便于排查解析问题
+                                result_holder['result'] = res
+                            except Exception as _e:
+                                error_holder['error'] = _e
+                            finally:
+                                try:
+                                    loop.close()
+                                except Exception:
+                                    pass
+
+                        t = threading.Thread(target=_worker, daemon=True)
+                        t.start()
+                        t.join()
+                        if error_holder['error'] is not None:
+                            raise error_holder['error']
+                        return result_holder['result']
+                    
+                    def _messages_to_prompt(self, messages):
+                        parts = []
+                        for m in messages or []:
+                            role = m.get("role", "user")
+                            content = m.get("content", "")
+                            parts.append(f"[{role}] {content}")
+                        return "\n".join(parts) or ""
+                
+                custom_lm = CustomDSPyLM(self.llm_client)
+                dspy.configure(lm=custom_lm)
+                logger.info("✅ 已配置自定义DSPy语言模型 (评估器)")
+            else:
+                # 使用默认配置（需要用户自行配置OpenAI等）
+                logger.warning("⚠️  未提供LLM客户端，请确保已配置DSPy的默认语言模型")
+        
+        except Exception as e:
+            logger.error(f"❌ 配置DSPy语言模型失败: {e}")
     
     async def evaluate_with_dspy(self, generated_report: str, template_report: str) -> Dict[str, Any]:
         """

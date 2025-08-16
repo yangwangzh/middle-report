@@ -56,6 +56,9 @@ class MacroAnalysisSignature(dspy.Signature):
     输入为拼接后的指南+输入摘要，输出为中观分析文本
     """
     input_data = dspy.InputField(desc="结构化输入摘要与指南")
+    
+    # 按照DSPy期望的严格顺序定义输出字段
+    reasoning = dspy.OutputField(desc="分析推理过程")
     macro_analysis = dspy.OutputField(desc="中观分析报告")
 
 
@@ -122,7 +125,73 @@ class DSPyPromptOptimizer:
         logger.info(f"   - 跟踪约束权重: {self.metric_config['trace_constraint_weight']:.1%}")
     
     def _configure_dspy_lm(self):
-        """配置DSPy的语言模型"""
+        """配置DSPy的语言模型 - 使用标准接口"""
+        try:
+            import os
+            
+            # 从环境变量获取配置
+            provider = os.getenv("LLM_PROVIDER", "deepseek").lower()
+            
+            if provider == "deepseek":
+                api_key = os.getenv("DEEPSEEK_API_KEY")
+                api_base = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1")
+                model = "deepseek-chat"
+                
+                if not api_key:
+                    raise ValueError("DEEPSEEK_API_KEY environment variable is required")
+                
+                # 使用DSPy标准接口配置DeepSeek
+                dspy.configure(
+                    lm=dspy.LM(
+                        model=f'openai/{model}',  # 使用OpenAI兼容格式
+                        api_key=api_key,
+                        api_base=api_base,
+                        max_tokens=5000,
+                        temperature=0.1
+                    )
+                )
+                logger.info(f"✅ 已配置DSPy标准接口 - DeepSeek")
+                logger.info(f"   - API端点: {api_base}")
+                logger.info(f"   - 模型: {model}")
+                
+            elif provider == "openai":
+                api_key = os.getenv("OPENAI_API_KEY")
+                model = os.getenv("OPENAI_MODEL", "gpt-3.5-turbo")
+                
+                if not api_key:
+                    raise ValueError("OPENAI_API_KEY environment variable is required")
+                
+                dspy.configure(
+                    lm=dspy.LM(
+                        model=f'openai/{model}',
+                        api_key=api_key,
+                        max_tokens=2000,
+                        temperature=0.1
+                    )
+                )
+                logger.info(f"✅ 已配置DSPy标准接口 - OpenAI")
+                logger.info(f"   - 模型: {model}")
+                
+            else:
+                # 回退到自定义适配器（如果需要）
+                if self.llm_client:
+                    logger.warning(f"⚠️  未支持的LLM提供商: {provider}，使用自定义适配器")
+                    # 这里可以保留原来的CustomDSPyLM逻辑作为备用
+                    self._configure_custom_lm()
+                else:
+                    raise ValueError(f"不支持的LLM提供商: {provider}")
+            
+        except Exception as e:
+            logger.error(f"❌ 配置DSPy语言模型失败: {e}")
+            # 如果标准接口失败，尝试使用自定义适配器作为备用
+            if self.llm_client:
+                logger.info("🔄 回退到自定义适配器")
+                self._configure_custom_lm()
+            else:
+                raise
+
+    def _configure_custom_lm(self):
+        """备用：配置自定义LM适配器"""
         try:
             if self.llm_client:
                 # 创建自定义的DSPy语言模型适配器（兼容prompt/messages）
@@ -249,14 +318,43 @@ class DSPyPromptOptimizer:
             return 0.5
 
     def _evaluate_with_dspy_sync(self, generated_text: str, template_text: str) -> Dict[str, Any]:
-        """同步包装对 DSPyEnhancedEvaluator.evaluate_with_dspy 的调用，失败回退到传统评估。"""
+        """同步包装对 DSPyEnhancedEvaluator.evaluate_with_dspy 的调用，使用独立线程避免事件循环冲突。"""
         try:
-            loop = asyncio.get_event_loop()
-        except RuntimeError:
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-        try:
-            return loop.run_until_complete(self.dspy_evaluator.evaluate_with_dspy(generated_text, template_text))
+            import threading
+            import asyncio as _asyncio
+            
+            result_holder = {'result': None}
+            error_holder = {'error': None}
+
+            def _worker():
+                try:
+                    # 创建新的事件循环，避免与主线程冲突
+                    loop = _asyncio.new_event_loop()
+                    _asyncio.set_event_loop(loop)
+                    
+                    async def _task():
+                        return await self.dspy_evaluator.evaluate_with_dspy(generated_text, template_text)
+                    
+                    result = loop.run_until_complete(_task())
+                    result_holder['result'] = result
+                except Exception as _e:
+                    error_holder['error'] = _e
+                finally:
+                    try:
+                        loop.close()
+                    except Exception:
+                        pass
+
+            # 在独立线程中运行异步评估
+            t = threading.Thread(target=_worker, daemon=True)
+            t.start()
+            t.join()
+
+            if error_holder['error'] is not None:
+                raise error_holder['error']
+            
+            return result_holder['result']
+            
         except Exception as e:
             logger.error(f"❌ 同步DSPy评估调用失败，回退传统评估: {e}")
             return self.dspy_evaluator.evaluate(generated_text, template_text)
@@ -505,31 +603,31 @@ class DSPyPromptOptimizer:
             # 回退到基础BootstrapFewShot
             return dspy.teleprompt.BootstrapFewShot(
                 metric=self._evaluation_metric,
-                max_bootstrapped_demos=5,
-                max_labeled_demos=5
+                max_bootstrapped_demos=1,
+                max_labeled_demos=1
             )
         try:
             sig = inspect.signature(Tele)
             params = sig.parameters
             kwargs = {
                 'metric': self._evaluation_metric,
-                'max_bootstrapped_demos': 5,
-                'max_labeled_demos': 5,
+                'max_bootstrapped_demos': 1,
+                'max_labeled_demos': 1 ,
             }
             # 仅在目标版本支持时才传入这些参数
             if 'num_candidates' in params:
-                kwargs['num_candidates'] = 10
+                kwargs['num_candidates'] = 1
             if 'num_threads' in params:
-                kwargs['num_threads'] = 4
+                kwargs['num_threads'] = 1
             if 'num_trials' in params:
-                kwargs['num_trials'] = 10
+                kwargs['num_trials'] = 1
             return Tele(**kwargs)
         except Exception as e:
             logger.warning(f"⚠️ RandomSearch优化器参数不兼容，回退基础配置: {e}")
             return dspy.teleprompt.BootstrapFewShot(
                 metric=self._evaluation_metric,
-                max_bootstrapped_demos=8,
-                max_labeled_demos=8
+                max_bootstrapped_demos=1,
+                max_labeled_demos=1
             )
     
     def _create_mipro_optimizer(self):
@@ -539,33 +637,33 @@ class DSPyPromptOptimizer:
             logger.warning("⚠️ 未找到 MIPROv2，回退到 BootstrapFewShot")
             return dspy.teleprompt.BootstrapFewShot(
                 metric=self._evaluation_metric,
-                max_bootstrapped_demos=5,
-                max_labeled_demos=5
+                max_bootstrapped_demos=1,
+                max_labeled_demos=1
             )
         try:
             sig = inspect.signature(MIPRO)
             params = sig.parameters
             kwargs = {
                 'metric': self._evaluation_metric,
-                'max_bootstrapped_demos': 5,
-                'max_labeled_demos': 5,
+                'max_bootstrapped_demos': 1,
+                'max_labeled_demos': 1,
             }
             # 根据可用参数进行设置
             if 'num_candidate_programs' in params:
-                kwargs['num_candidate_programs'] = 10
+                kwargs['num_candidate_programs'] = 1
             if 'num_programs' in params:
-                kwargs['num_programs'] = 10
+                kwargs['num_programs'] = 1
             if 'num_threads' in params:
-                kwargs['num_threads'] = 4
+                kwargs['num_threads'] = 1
             if 'num_trials' in params:
-                kwargs['num_trials'] = 10
+                kwargs['num_trials'] = 1
             return MIPRO(**kwargs)
         except Exception as e:
             logger.warning(f"⚠️ MIPROv2参数不兼容，回退基础配置: {e}")
             return dspy.teleprompt.BootstrapFewShot(
                 metric=self._evaluation_metric,
-                max_bootstrapped_demos=8,
-                max_labeled_demos=8
+                max_bootstrapped_demos=1,
+                max_labeled_demos=1
             )
     
     def _create_combined_optimizer(self):
