@@ -33,6 +33,8 @@ class QualityAssessmentSignature(dspy.Signature):
     template_report = dspy.InputField(desc="标准模板报告")
     evaluation_criteria = dspy.InputField(desc="评估标准和维度")
     
+    # 按照DSPy期望的顺序定义输出字段
+    reasoning = dspy.OutputField(desc="评估推理过程，解释评分依据")
     quality_scores = dspy.OutputField(desc="各维度质量评分，JSON格式：{systemic_thinking: 0.8, multi_dimensional_integration: 0.9, ...}")
     improvement_suggestions = dspy.OutputField(desc="具体的改进建议列表")
     overall_assessment = dspy.OutputField(desc="总体质量评估和建议")
@@ -444,6 +446,9 @@ class DSPyEnhancedEvaluator(MacroAnalysisEvaluator):
             import json
             import re
             
+            logger.debug(f"Prediction对象结构: {dir(prediction)}")
+            logger.debug(f"Prediction.quality_scores: {getattr(prediction, 'quality_scores', '无此字段')}")
+
             # 提取质量分数
             quality_scores_text = prediction.quality_scores if hasattr(prediction, 'quality_scores') else "{}"
             
