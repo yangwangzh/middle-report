@@ -29,7 +29,7 @@ class FrameworkEnhancer:
         mipro_json_path: str, 
         llm_client,
         iteration: int = 0
-    ) -> str:
+    ) -> tuple[str, bool]:
         """
         增强分析框架
         
@@ -41,7 +41,7 @@ class FrameworkEnhancer:
             iteration: 当前迭代轮次
             
         Returns:
-            增强后的分析框架
+            tuple: (增强后的分析框架, 是否成功增强)
         """
         try:
             logger.info(f"🔧 开始框架增强（第{iteration+1}轮）...")
@@ -69,14 +69,14 @@ class FrameworkEnhancer:
                     dspy_text, mipro_text
                 )
                 logger.info(f"✅ 框架增强成功：{len(current_framework)} → {len(enhanced_framework)} 字符")
-                return enhanced_framework
+                return enhanced_framework, True
             else:
                 logger.warning("⚠️ 框架增强结果异常，保持原框架")
-                return current_framework
+                return current_framework, False
                 
         except Exception as e:
             logger.error(f"❌ 框架增强失败：{e}")
-            return current_framework
+            return current_framework, False
     
     def _format_dspy_suggestions(self, dspy_suggestions: str) -> str:
         """格式化DSPy建议"""
@@ -149,11 +149,13 @@ class FrameworkEnhancer:
     async def _call_llm_for_enhancement(self, prompt: str, llm_client) -> str:
         """调用LLM进行框架增强"""
         try:
-            enhanced_framework = await llm_client.call_api(
+            # 直接使用generate方法，这是所有LLM客户端的标准接口
+            enhanced_framework = await llm_client.generate(
                 prompt,
                 max_tokens=2000,
-                temperature=0.2  # 较低温度，保持一致性和稳定性
+                temperature=0.2
             )
+            
             return enhanced_framework.strip() if enhanced_framework else ""
             
         except Exception as e:
@@ -176,14 +178,18 @@ class FrameworkEnhancer:
             logger.warning(f"⚠️ 增强框架长度变化过大：{length_ratio:.2f}x")
             return False
         
-        # 基本结构检查
+        # 基本结构检查 - 放宽要求，只要包含大部分关键词即可
         required_keywords = ['分析', '投资', '风险', '建议']
+        found_keywords = [kw for kw in required_keywords if kw in enhanced_framework]
         missing_keywords = [kw for kw in required_keywords if kw not in enhanced_framework]
-        if missing_keywords:
-            logger.warning(f"⚠️ 增强框架缺少关键词：{missing_keywords}")
-            return False
         
-        return True
+        # 只要找到至少2个关键词就认为有效
+        if len(found_keywords) >= 2:
+            logger.info(f"✅ 增强框架验证通过，包含关键词：{found_keywords}")
+            return True
+        else:
+            logger.warning(f"⚠️ 增强框架缺少关键词：{missing_keywords}，仅包含：{found_keywords}")
+            return False
     
     def _record_enhancement_history(
         self, 

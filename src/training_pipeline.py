@@ -236,30 +236,25 @@ class AutomatedTrainingPipeline:
         }
 
 
-class SuggestionEnhancedPipeline(AutomatedTrainingPipeline):
+class DualOptimizationPipeline(AutomatedTrainingPipeline):
     """
-    建议增强的训练管道
-    实现外层建议循环 + 内层MIPROv2深度优化
-    
-    核心思路：
-    1. 每轮使用MIPROv2进行深度优化（27次内层试验）
-    2. 提取DSPy评估建议
-    3. 将建议应用到分析框架，作为下一轮的种子
-    4. 实现真正的渐进式优化
+    双重优化管道：结合DSPy评估建议和MIPROv2优化指令
     """
     
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.suggestion_history = []  # 记录建议历史
         self.framework_evolution = []  # 记录框架演进历史
+        self.mipro_instruction_history = []  # 记录MIPROv2指令历史
         
     async def train(self, initial_prompt: str, training_data: List[Dict[str, Any]],
                    quantum_processor: Any, evaluator: Any, optimizer: Any, 
                    generator: Any, llm_client: Any = None) -> Dict[str, Any]:
         """
-        执行建议增强的训练流程
+        执行双重优化训练流程
         """
-        logger.info("🔄 开始建议增强训练流程")
+        logger.info("🚨🚨🚨 进入DualOptimizationPipeline.train方法 🚨🚨🚨")
+        logger.info("🔄 开始双重优化训练流程（DSPy评估建议 + MIPROv2优化指令）")
         
         # 初始化DSPy组件
         if self.use_dspy and llm_client:
@@ -277,6 +272,10 @@ class SuggestionEnhancedPipeline(AutomatedTrainingPipeline):
         import time
         training_start_time = time.time()
         
+        # 🔍 添加调试日志
+        logger.info(f"🔍 调试：max_iterations={self.max_iterations}, convergence_threshold={self.convergence_threshold}")
+        logger.info(f"🔍 调试：训练数据数量={len(training_data)}")
+        
         current_framework = initial_prompt  # 当前分析框架
         best_score = 0.0
         best_framework = initial_prompt
@@ -290,22 +289,32 @@ class SuggestionEnhancedPipeline(AutomatedTrainingPipeline):
             'source': 'initial'
         })
         
+        logger.info(f"🔍 调试：准备开始迭代循环，max_iterations={self.max_iterations}")
+        
         for iteration in range(self.max_iterations):
             import time
             iteration_start_time = time.time()
+            
+            # 🔍 添加调试日志
+            logger.info(f"🔍 调试：当前迭代 {iteration+1}/{self.max_iterations}")
+            logger.info(f"🔍 调试：是否需要框架增强：{iteration < self.max_iterations - 1}")
             
             logger.info(f"\n🔄 外层第{iteration+1}/{self.max_iterations}轮优化开始")
             if iteration > 0:
                 logger.info(f"📈 当前最佳分数：{best_score:.3f}")
             
             # 量子并行处理训练数据
+            logger.info("🔍 调试：开始量子并行处理...")
             processed_data = await quantum_processor.process_training_batch(training_data[:self.batch_size])
+            logger.info(f"🔍 调试：量子处理完成，处理了{len(processed_data)}个样本")
             
             # MIPROv2内层深度优化 (包含内层循环次数)
+            logger.info("🔍 调试：开始MIPROv2优化...")
             optimized_program, score = await optimizer.optimize_prompt(
                 training_data=processed_data,
                 initial_prompt=current_framework  # 🔑 关键：将当前框架作为种子
             )
+            logger.info(f"🔍 调试：MIPROv2优化完成，得分：{score:.3f}")
             
             logger.info(f"✅ 外层第{iteration+1}轮完成，得分：{score:.3f}")
             
@@ -314,63 +323,86 @@ class SuggestionEnhancedPipeline(AutomatedTrainingPipeline):
             # ================================
             if iteration < self.max_iterations - 1:  # 最后一轮不需要框架增强
                 logger.info(f"\n🔧 步骤3: 框架增强优化...")
+                logger.info(f"🔍 调试：进入框架增强分支，iteration={iteration}, max_iterations={self.max_iterations}")
                 
-                # 获取MIPROv2优化后的最终评估建议
-                dspy_suggestions = await self._get_final_evaluation_suggestions(
-                    optimized_program, training_data[:2], optimizer, current_framework
-                )
-                
-                # MIPROv2优化程序JSON路径
-                mipro_json_path = "examples/models/optimized_miprov2.json"
-                
-                # 使用框架增强器
                 try:
-                    from .framework_enhancer import FrameworkEnhancer
-                except ImportError:
+                    # 获取MIPROv2优化后的最终评估建议
+                    logger.info("🔍 调试：开始获取DSPy评估建议...")
+                    dspy_suggestions = await self._get_final_evaluation_suggestions(
+                        optimized_program, processed_data, optimizer, current_framework
+                    )
+                    logger.info(f"🔍 调试：DSPy建议长度：{len(str(dspy_suggestions))}")
+                    
+                    # 使用框架增强器
+                    logger.info("🔍 调试：开始导入框架增强器...")
                     from framework_enhancer import FrameworkEnhancer
-                enhancer = FrameworkEnhancer()
-                
-                enhanced_framework = await enhancer.enhance_framework(
-                    current_framework=current_framework,
-                    dspy_suggestions=dspy_suggestions,
-                    mipro_json_path=mipro_json_path,
-                    llm_client=llm_client,
-                    iteration=iteration
-                )
-                
-                # 记录建议历史
-                self.suggestion_history.append({
-                    'iteration': iteration + 1,
-                    'dspy_suggestions': dspy_suggestions,
-                    'score': score
-                })
-                
-                # 记录框架演进
-                self.framework_evolution.append({
-                    'iteration': iteration + 1,
-                    'framework': enhanced_framework,
-                    'length': len(enhanced_framework),
-                    'source': 'framework_enhanced',
-                    'enhancement_applied': len(enhanced_framework) != len(current_framework)
-                })
-                
-                current_framework = enhanced_framework
+                    enhancer = FrameworkEnhancer()
+                    logger.info("🔍 调试：框架增强器导入成功")
+                    
+                    # 构建MIPROv2 JSON路径
+                    mipro_json_path = "D:\\五岳编程框架\\middle-report\\examples\\models\\optimized_miprov2.json"
+                    logger.info(f"🔍 调试：MIPROv2 JSON路径：{mipro_json_path}")
+                    
+                    # 🔧 添加断点调试
+                    import pdb; pdb.set_trace()
+                    
+                    logger.info("🔍 调试：开始框架增强...")
+                    enhanced_framework, enhancement_applied = await enhancer.enhance_framework(
+                        current_framework=current_framework,
+                        dspy_suggestions=dspy_suggestions,
+                        mipro_json_path=mipro_json_path,
+                        llm_client=llm_client,
+                        iteration=iteration + 1
+                    )
+                    logger.info(f"🔍 调试：框架增强结果：{'成功' if enhancement_applied else '失败'}")
+                    
+                    if enhancement_applied:
+                        current_framework = enhanced_framework
+                        logger.info(f"✅ 框架增强成功，新框架长度：{len(current_framework)} 字符")
+                    else:
+                        logger.warning("⚠️ 框架增强失败，保持当前框架")
+                    
+                    # 记录建议历史
+                    self.suggestion_history.append({
+                        'iteration': iteration + 1,
+                        'score': score,
+                        'dspy_suggestions': dspy_suggestions,
+                        'enhancement_applied': enhancement_applied
+                    })
+                    
+                except Exception as e:
+                    logger.error(f"❌ 框架增强过程中发生错误：{e}")
+                    import traceback
+                    logger.error(f"详细错误信息：{traceback.format_exc()}")
+                    
+                    # 记录失败的建议历史
+                    self.suggestion_history.append({
+                        'iteration': iteration + 1,
+                        'score': score,
+                        'dspy_suggestions': "",
+                        'enhancement_applied': False
+                    })
+            else:
+                logger.info(f"🔍 调试：这是最后一轮（{iteration+1}/{self.max_iterations}），跳过框架增强")
             
-            # ================================
-            # 步骤5：更新最佳结果
-            # ================================
+            # 更新最佳结果
             if score > best_score:
                 best_score = score
                 best_framework = current_framework
                 best_program = optimized_program
-                logger.info(f"🎉 发现更佳框架！分数提升：{score:.3f}")
-            else:
-                logger.info(f"📊 本轮分数 {score:.3f} 未超过最佳分数 {best_score:.3f}")
+                logger.info(f"🔥 新的最佳分数：{best_score:.3f}")
             
-            # 计算本轮耗时
-            iteration_time = time.time() - iteration_start_time
+            # 记录框架演进
+            self.framework_evolution.append({
+                'iteration': iteration + 1,
+                'framework': current_framework,
+                'length': len(current_framework),
+                'source': 'enhanced' if iteration < self.max_iterations - 1 else 'final',
+                'enhancement_applied': enhancement_applied if 'enhancement_applied' in locals() else False
+            })
             
             # 记录训练历史
+            iteration_time = time.time() - iteration_start_time
             self.training_history.append({
                 'iteration': iteration + 1,
                 'average_score': score,
@@ -389,7 +421,7 @@ class SuggestionEnhancedPipeline(AutomatedTrainingPipeline):
         
         total_training_time = time.time() - training_start_time
         
-        logger.info("\n🎊 建议增强训练完成！")
+        logger.info("\n🎊 双重优化训练完成！")
         logger.info(f"📊 最终结果：")
         logger.info(f"   - 最佳分数：{best_score:.3f}")
         logger.info(f"   - 总迭代轮次：{len(self.training_history)}")
@@ -404,7 +436,8 @@ class SuggestionEnhancedPipeline(AutomatedTrainingPipeline):
             'best_program': best_program,
             'training_history': self.training_history,
             'suggestion_history': self.suggestion_history,
-            'framework_evolution': self.framework_evolution
+            'framework_evolution': self.framework_evolution,
+            'mipro_instruction_history': self.mipro_instruction_history
         }
     
     async def _get_final_evaluation_suggestions(self, optimized_program, test_data, optimizer, current_framework):
@@ -439,43 +472,3 @@ class SuggestionEnhancedPipeline(AutomatedTrainingPipeline):
         except Exception as e:
             logger.error(f"❌ 获取最终评估建议失败：{e}")
             return ""
-    
-    # 已废弃的方法 - 使用新的框架增强器替代
-    
-    # 已废弃的方法 - 使用新的框架增强器替代
-    
-    # 已废弃的方法 - 使用新的框架增强器替代
-
-
-class DualOptimizationPipeline(SuggestionEnhancedPipeline):
-    """
-    双重优化管道：结合DSPy评估建议和MIPROv2优化指令
-    """
-    
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.mipro_instruction_history = []  # 记录MIPROv2指令历史
-    
-    async def train(self, initial_prompt: str, training_data: List[Dict[str, Any]],
-                   quantum_processor: Any, evaluator: Any, optimizer: Any, 
-                   generator: Any, llm_client: Any = None) -> Dict[str, Any]:
-        """
-        执行双重优化训练流程
-        """
-        logger.info("🔄 开始双重优化训练流程（DSPy评估建议 + MIPROv2优化指令）")
-        
-        # 调用父类的训练方法
-        result = await super().train(initial_prompt, training_data, quantum_processor, evaluator, optimizer, generator, llm_client)
-        
-        # 添加MIPROv2指令历史到结果中
-        result['mipro_instruction_history'] = self.mipro_instruction_history
-        
-        logger.info(f"🎊 双重优化训练完成！")
-        logger.info(f"📊 最终结果：")
-        logger.info(f"   - 最佳分数：{result['best_score']:.3f}")
-        logger.info(f"   - 总迭代轮次：{len(result['training_history'])}")
-        logger.info(f"   - 框架演进次数：{len(result['framework_evolution'])}")
-        logger.info(f"   - 累计建议数：{sum(len(h['suggestions']) for h in result['suggestion_history'])}")
-        logger.info(f"   - MIPROv2指令数：{len(self.mipro_instruction_history)}")
-        
-        return result
