@@ -343,8 +343,8 @@ class DualOptimizationPipeline(AutomatedTrainingPipeline):
                     mipro_json_path = "D:\\五岳编程框架\\middle-report\\examples\\models\\optimized_miprov2.json"
                     logger.info(f"🔍 调试：MIPROv2 JSON路径：{mipro_json_path}")
                     
-                    # 🔧 添加断点调试
-                    import pdb; pdb.set_trace()
+                    ## 🔧 添加断点调试
+                    ##import pdb; pdb.set_trace()
                     
                     logger.info("🔍 调试：开始框架增强...")
                     enhanced_framework, enhancement_applied = await enhancer.enhance_framework(

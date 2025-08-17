@@ -80,7 +80,7 @@ async def main():
     # 量子并行处理器
     optimizer = DSPyPromptOptimizer(
         llm_client=llm_client,
-        optimization_strategy="mipro",  # 使用MIPROv2进行真正的模板优化
+        optimization_strategy="mipro",  # 使用MIPROv2
         guideline_mode="variable_free"
     )
     quantum_processor = QuantumParallelProcessor(max_samples=3, shots=50)  # 实际只有3个训练样本，9个量子比特
@@ -90,7 +90,7 @@ async def main():
     generator.set_llm_client(llm_client)
     # 使用建议增强的训练管道：外层建议循环 + 内层MIPROv2深度优化
     pipeline = DualOptimizationPipeline(
-        max_iterations=3,    # 外层3轮双重优化迭代（DSPy评估建议 + MIPROv2优化指令）
+        max_iterations=10,    # 外层3轮双重优化迭代（DSPy评估建议 + MIPROv2优化指令）
         convergence_threshold=0.85,  # 合理的收敛标准
         batch_size=3,
         use_dspy=True,  # 启用DSPy智能优化 - MIPROv2 Heavy模式

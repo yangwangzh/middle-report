@@ -666,8 +666,8 @@ class DSPyPromptOptimizer:
             )
     
     def _create_mipro_optimizer(self):
-        """创建MIPROv2优化器 - 使用auto=heavy自动配置50次优化"""
-        logger.info("🎯 配置MIPROv2优化器 (auto=heavy, 自动50次优化)")
+        """创建MIPROv2优化器 """
+        logger.info("🎯 配置MIPROv2优化器 ")
         MIPRO = getattr(dspy, 'MIPROv2', None)
         if MIPRO is None:
             logger.warning("⚠️ 未找到 MIPROv2，回退到 BootstrapFewShot")
@@ -686,8 +686,8 @@ class DSPyPromptOptimizer:
             
             # 使用auto模式 - 不能与手动参数混用！
             if 'auto' in params:
-                kwargs['auto'] = 'heavy'  # heavy模式会自动配置50次优化
-                logger.info("✅ 启用auto=heavy模式：自动配置50次内层优化")
+                kwargs['auto'] = 'medium'  # heavy模式会自动配置50次优化
+                logger.info("✅ 启用auto=medium模式")
             
             # 其他兼容参数（不与auto冲突的）
             if 'max_errors' in params:

@@ -332387,3 +332387,335 @@ graph TB
 2025-08-17 17:11:25,796 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
 2025-08-17 17:11:25,860 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.202
 2025-08-17 17:11:25,895 - dspy_evaluator - INFO - 🔀 混合评估完成: 传统=0.287, DSPy=0.202, 混合=0.253
+2025-08-17 17:19:23,835 - llm_clients - INFO - 🎯 创建LLM客户端
+2025-08-17 17:19:23,836 - llm_clients - INFO -    - 提供商: deepseek
+2025-08-17 17:19:23,836 - llm_clients - INFO -    - 环境变量LLM_PROVIDER: deepseek
+2025-08-17 17:19:23,836 - llm_clients - INFO -    - 检查DEEPSEEK环境变量:
+2025-08-17 17:19:23,836 - llm_clients - INFO -      ✅ DEEPSEEK_API_KEY: ********...73ca
+2025-08-17 17:19:23,836 - llm_clients - INFO -      ✅ DEEPSEEK_BASE_URL: https://api.deepseek.com/v1
+2025-08-17 17:19:23,837 - llm_clients - INFO - 🔧 初始化DeepSeek客户端
+2025-08-17 17:19:23,837 - llm_clients - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-17 17:19:23,837 - llm_clients - INFO -    - 模型: deepseek-chat
+2025-08-17 17:19:23,837 - llm_clients - INFO -    - API Key: 已配置
+2025-08-17 17:19:23,837 - llm_clients - INFO - ✅ DEEPSEEK客户端创建成功
+2025-08-17 17:19:23,838 - prompt_validator - INFO - 🔍 初始化提示词校验器，必需变量: 8个
+2025-08-17 17:19:23,838 - dspy_optimizer - INFO - ✅ 已配置DSPy标准接口 - DeepSeek
+2025-08-17 17:19:23,838 - dspy_optimizer - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-17 17:19:23,838 - dspy_optimizer - INFO -    - 模型: deepseek-chat
+2025-08-17 17:19:23,839 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-17 17:19:23,839 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-17 17:19:39,202 - dspy_evaluator - INFO - ✅ 已配置DSPy标准接口 - DeepSeek (评估器)
+2025-08-17 17:19:39,202 - dspy_evaluator - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-17 17:19:39,202 - dspy_evaluator - INFO -    - 模型: deepseek-chat
+2025-08-17 17:19:39,203 - dspy_evaluator - INFO - ✅ DSPy增强型评估器初始化成功
+2025-08-17 17:19:39,203 - dspy_optimizer - INFO - 🚀 初始化DSPy优化器
+2025-08-17 17:19:39,203 - dspy_optimizer - INFO -    - 优化策略: mipro
+2025-08-17 17:19:39,203 - dspy_optimizer - INFO -    - 指南模式: variable_free
+2025-08-17 17:19:39,203 - dspy_optimizer - INFO -    - AI反馈权重: 50.0%
+2025-08-17 17:19:39,203 - dspy_optimizer - INFO -    - 规则权重: 35.0%
+2025-08-17 17:19:39,203 - dspy_optimizer - INFO -    - 跟踪约束权重: 15.0%
+2025-08-17 17:19:39,203 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-17 17:19:39,203 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-17 17:19:45,797 - quantum_parallel - INFO - 🔬 量子并行处理器初始化完成: 9量子比特, 3层, 50次测量
+2025-08-17 17:19:45,802 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-17 17:19:45,802 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-17 17:19:51,065 - macro_analysis_generator - INFO - 初始化中观分析报告生成器
+2025-08-17 17:19:51,065 - macro_analysis_generator - INFO - 设置大语言模型客户端
+2025-08-17 17:19:51,065 - prompt_validator - INFO - 🔍 初始化提示词校验器，必需变量: 8个
+2025-08-17 17:19:51,065 - training_pipeline - INFO - 🚀 初始化训练管道: DSPy=启用, 校验=启用
+2025-08-17 17:19:51,083 - training_pipeline - INFO - 🚨🚨🚨 进入DualOptimizationPipeline.train方法 🚨🚨🚨
+2025-08-17 17:19:51,083 - training_pipeline - INFO - 🔄 开始双重优化训练流程（DSPy评估建议 + MIPROv2优化指令）
+2025-08-17 17:19:51,083 - training_pipeline - INFO - ✅ 使用预配置的DSPy优化器
+2025-08-17 17:19:51,085 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-08-17 17:19:51,086 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-17 17:19:56,561 - dspy_evaluator - INFO - ✅ 已配置DSPy标准接口 - DeepSeek (评估器)
+2025-08-17 17:19:56,561 - dspy_evaluator - INFO -    - API端点: https://api.deepseek.com/v1
+2025-08-17 17:19:56,561 - dspy_evaluator - INFO -    - 模型: deepseek-chat
+2025-08-17 17:19:56,566 - dspy_evaluator - INFO - ✅ DSPy增强型评估器初始化成功
+2025-08-17 17:19:56,566 - training_pipeline - INFO - ✅ DSPy组件初始化完成
+2025-08-17 17:19:56,566 - training_pipeline - INFO - 🔍 调试：max_iterations=10, convergence_threshold=0.85
+2025-08-17 17:19:56,566 - training_pipeline - INFO - 🔍 调试：训练数据数量=3
+2025-08-17 17:19:56,566 - training_pipeline - INFO - 🔍 调试：准备开始迭代循环，max_iterations=10
+2025-08-17 17:19:56,566 - training_pipeline - INFO - 🔍 调试：当前迭代 1/10
+2025-08-17 17:19:56,566 - training_pipeline - INFO - 🔍 调试：是否需要框架增强：True
+2025-08-17 17:19:56,566 - training_pipeline - INFO - 
+🔄 外层第1/10轮优化开始
+2025-08-17 17:19:56,566 - training_pipeline - INFO - 🔍 调试：开始量子并行处理...
+2025-08-17 17:19:56,566 - quantum_parallel - INFO - 🚀 开始量子并行处理 3 个训练样本...
+2025-08-17 17:19:56,632 - quantum_parallel - INFO - 🔧 开始执行量子线路: 9量子比特, 50次测量
+2025-08-17 17:19:56,636 - quantum_parallel - INFO - ✅ 量子线路执行完成，获得 512 个测量结果
+2025-08-17 17:19:56,640 - quantum_parallel - INFO - ✅ 量子并行处理完成
+2025-08-17 17:19:56,640 - training_pipeline - INFO - 🔍 调试：量子处理完成，处理了3个样本
+2025-08-17 17:19:56,640 - training_pipeline - INFO - 🔍 调试：开始MIPROv2优化...
+2025-08-17 17:19:56,640 - dspy_optimizer - INFO - 🚀 开始方案A：DSPy自动提示词优化
+2025-08-17 17:19:56,640 - dspy_optimizer - INFO -    - 核心理念: 分析框架作为输入，让DSPy自动优化
+2025-08-17 17:19:56,640 - dspy_optimizer - INFO -    - 策略: 单轮外层 + 深度内层搜索
+2025-08-17 17:19:56,641 - dspy_optimizer - INFO -    - 优化策略: mipro
+2025-08-17 17:19:56,641 - dspy_optimizer - INFO - 🎯 初始分析框架（长度=843 字符）将被DSPy优化
+2025-08-17 17:19:56,641 - dspy_optimizer - INFO - 🧱 准备方案A训练样本 -> 分析框架与公司数据分离输入
+2025-08-17 17:19:56,641 - dspy_optimizer - INFO - 🎯 方案A训练数据准备完成:
+2025-08-17 17:19:56,641 - dspy_optimizer - INFO -    · 分析框架长度: 843 字符
+2025-08-17 17:19:56,641 - dspy_optimizer - INFO -    · 公司数据字段: ['company_name', 'company_agent', 'financial_agent', 'industry_agent', 'market_agent', 'policy_agent', 'regional_agent', 'supply_chain_agent']
+2025-08-17 17:19:56,641 - dspy_optimizer - INFO -    · 每字段截断: 文本200字/结构150字（约）
+2025-08-17 17:19:56,641 - dspy_optimizer - INFO -    · DSPy将自动优化分析框架的表达方式
+2025-08-17 17:19:56,641 - dspy_optimizer - INFO - ✅ 训练样本已准备: 3 条
+2025-08-17 17:19:56,642 - dspy_optimizer - INFO - ℹ️ analyzer无signature属性，跳过注入（已通过样本注入）
+2025-08-17 17:19:56,642 - dspy_optimizer - INFO - 🎯 配置MIPROv2优化器 
+2025-08-17 17:19:56,642 - dspy_optimizer - INFO - ✅ 启用auto=medium模式
+2025-08-17 17:19:56,642 - dspy_optimizer - INFO - 🔧 执行MIPROv2优化: 3个样本
+2025-08-17 17:19:56,645 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:19:56,724 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.312
+2025-08-17 17:19:56,732 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:19:56,770 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.312
+2025-08-17 17:19:56,781 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:19:56,826 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.312
+2025-08-17 17:19:56,827 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:19:56,875 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.312
+2025-08-17 17:19:56,878 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:19:56,923 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.312
+2025-08-17 17:19:56,926 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:19:56,970 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.312
+2025-08-17 17:19:56,975 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:19:57,018 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.312
+2025-08-17 17:19:57,021 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:19:57,076 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.312
+2025-08-17 17:19:57,079 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:19:57,127 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.312
+2025-08-17 17:19:57,130 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:19:57,177 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.312
+2025-08-17 17:19:57,204 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:20:14,501 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:20:14,525 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:20:30,001 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:20:30,009 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:20:48,362 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:20:48,375 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:21:09,246 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:21:09,251 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:21:28,340 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:21:28,348 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:21:47,704 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:21:47,719 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:22:05,112 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:22:05,112 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:22:24,907 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:22:24,922 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:22:51,119 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:22:51,130 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:23:11,213 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:23:11,224 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:23:30,805 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:23:30,816 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:23:55,289 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:23:55,301 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:24:12,655 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:24:12,655 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:24:29,809 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:24:29,827 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:24:59,197 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:24:59,210 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:25:18,655 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:25:18,665 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:25:35,551 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:25:35,561 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:26:00,639 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:26:00,717 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:26:00,722 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:26:00,800 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.437
+2025-08-17 17:26:00,801 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.388
+2025-08-17 17:26:00,829 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:26:00,829 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:26:34,494 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:26:34,500 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:26:34,512 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:26:50,391 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:26:50,400 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:26:50,403 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:26:51,391 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-08-17 17:26:51,463 - dspy_evaluator - INFO - ✅ DSPy智能评估完成，总分: 0.408
+2025-08-17 17:48:19,938 - openai._base_client - INFO - Retrying request to /chat/completions in 0.470692 seconds
+2025-08-17 17:48:20,449 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:48:20,449 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:48:21,770 - openai._base_client - INFO - Retrying request to /chat/completions in 0.467052 seconds
+2025-08-17 17:48:21,770 - openai._base_client - INFO - Retrying request to /chat/completions in 0.787503 seconds
+2025-08-17 17:48:29,995 - openai._base_client - INFO - Retrying request to /chat/completions in 0.980412 seconds
+2025-08-17 17:48:29,996 - openai._base_client - INFO - Retrying request to /chat/completions in 1.589705 seconds
+2025-08-17 17:48:45,030 - openai._base_client - INFO - Retrying request to /chat/completions in 1.696406 seconds
+2025-08-17 17:48:45,041 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:48:55,225 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:48:56,256 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:49:03,236 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:49:04,230 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:49:11,090 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:49:13,080 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:49:16,356 - openai._base_client - INFO - Retrying request to /chat/completions in 0.492919 seconds
+2025-08-17 17:49:16,362 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:49:22,175 - openai._base_client - INFO - Retrying request to /chat/completions in 0.464628 seconds
+2025-08-17 17:49:22,175 - openai._base_client - INFO - Retrying request to /chat/completions in 0.946396 seconds
+2025-08-17 17:49:32,189 - openai._base_client - INFO - Retrying request to /chat/completions in 0.775298 seconds
+2025-08-17 17:49:32,190 - openai._base_client - INFO - Retrying request to /chat/completions in 1.774294 seconds
+2025-08-17 17:49:38,386 - openai._base_client - INFO - Retrying request to /chat/completions in 1.923862 seconds
+2025-08-17 17:49:38,385 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:49:44,099 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:49:45,115 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:49:50,532 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:49:51,532 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:00,568 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:02,569 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:07,012 - openai._base_client - INFO - Retrying request to /chat/completions in 0.450988 seconds
+2025-08-17 17:50:07,012 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:12,415 - openai._base_client - INFO - Retrying request to /chat/completions in 0.922856 seconds
+2025-08-17 17:50:12,415 - openai._base_client - INFO - Retrying request to /chat/completions in 0.420709 seconds
+2025-08-17 17:50:18,151 - openai._base_client - INFO - Retrying request to /chat/completions in 0.990184 seconds
+2025-08-17 17:50:18,151 - openai._base_client - INFO - Retrying request to /chat/completions in 1.945710 seconds
+2025-08-17 17:50:21,285 - dspy_evaluator - INFO - 🧠 开始DSPy智能评估...
+2025-08-17 17:50:21,285 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:29,174 - openai._base_client - INFO - Retrying request to /chat/completions in 0.402300 seconds
+2025-08-17 17:50:29,174 - openai._base_client - INFO - Retrying request to /chat/completions in 1.588195 seconds
+2025-08-17 17:50:29,174 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:36,355 - openai._base_client - INFO - Retrying request to /chat/completions in 0.797007 seconds
+2025-08-17 17:50:36,355 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:37,365 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:46,364 - openai._base_client - INFO - Retrying request to /chat/completions in 1.676897 seconds
+2025-08-17 17:50:47,381 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:48,382 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:53,850 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:53,853 - dspy_evaluator - ERROR - ❌ DSPy智能评估失败: Both structured output format and JSON mode failed. Please choose a model that supports `response_format` argument. Original error: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+2025-08-17 17:50:53,948 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:53,951 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:50:55,869 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:03,864 - openai._base_client - INFO - Retrying request to /chat/completions in 0.410396 seconds
+2025-08-17 17:51:03,864 - openai._base_client - INFO - Retrying request to /chat/completions in 0.498289 seconds
+2025-08-17 17:51:03,864 - dspy_evaluator - ERROR - ❌ DSPy智能评估失败: Both structured output format and JSON mode failed. Please choose a model that supports `response_format` argument. Original error: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+2025-08-17 17:51:04,886 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:10,458 - openai._base_client - INFO - Retrying request to /chat/completions in 0.788483 seconds
+2025-08-17 17:51:10,458 - openai._base_client - INFO - Retrying request to /chat/completions in 0.952292 seconds
+2025-08-17 17:51:12,474 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:20,475 - openai._base_client - INFO - Retrying request to /chat/completions in 1.966915 seconds
+2025-08-17 17:51:20,475 - openai._base_client - INFO - Retrying request to /chat/completions in 1.660892 seconds
+2025-08-17 17:51:20,475 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:27,877 - openai._base_client - INFO - Retrying request to /chat/completions in 0.440746 seconds
+2025-08-17 17:51:27,874 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:27,877 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:33,351 - openai._base_client - INFO - Retrying request to /chat/completions in 0.765316 seconds
+2025-08-17 17:51:34,363 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:34,363 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:44,144 - openai._base_client - INFO - Retrying request to /chat/completions in 1.905390 seconds
+2025-08-17 17:51:46,155 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:46,155 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:56,094 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:56,103 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:51:56,109 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:01,172 - openai._base_client - INFO - Retrying request to /chat/completions in 0.478207 seconds
+2025-08-17 17:52:01,172 - openai._base_client - INFO - Retrying request to /chat/completions in 0.425897 seconds
+2025-08-17 17:52:02,186 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:07,002 - openai._base_client - INFO - Retrying request to /chat/completions in 0.788013 seconds
+2025-08-17 17:52:07,002 - openai._base_client - INFO - Retrying request to /chat/completions in 0.864078 seconds
+2025-08-17 17:52:09,006 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:17,854 - openai._base_client - INFO - Retrying request to /chat/completions in 1.620425 seconds
+2025-08-17 17:52:17,854 - openai._base_client - INFO - Retrying request to /chat/completions in 1.712434 seconds
+2025-08-17 17:52:17,858 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:23,353 - openai._base_client - INFO - Retrying request to /chat/completions in 0.411417 seconds
+2025-08-17 17:52:23,353 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:23,355 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:33,374 - openai._base_client - INFO - Retrying request to /chat/completions in 0.897218 seconds
+2025-08-17 17:52:34,386 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:34,386 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:42,018 - openai._base_client - INFO - Retrying request to /chat/completions in 1.629176 seconds
+2025-08-17 17:52:44,035 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:44,035 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:49,408 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:49,425 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:49,425 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:54,788 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:54,788 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:52:59,421 - openai._base_client - INFO - Retrying request to /chat/completions in 0.455807 seconds
+2025-08-17 17:52:59,421 - openai._base_client - INFO - Retrying request to /chat/completions in 0.405676 seconds
+2025-08-17 17:53:00,433 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:53:04,818 - openai._base_client - INFO - Retrying request to /chat/completions in 0.432618 seconds
+2025-08-17 17:53:04,818 - openai._base_client - INFO - Retrying request to /chat/completions in 0.426615 seconds
+2025-08-17 17:53:09,863 - openai._base_client - INFO - Retrying request to /chat/completions in 0.889100 seconds
+2025-08-17 17:53:09,863 - openai._base_client - INFO - Retrying request to /chat/completions in 0.878851 seconds
+2025-08-17 17:53:11,869 - LiteLLM - INFO - 
+LiteLLM completion() model= deepseek-chat; provider = openai
+2025-08-17 17:53:15,284 - openai._base_client - INFO - Retrying request to /chat/completions in 0.875925 seconds
+2025-08-17 17:53:15,284 - openai._base_client - INFO - Retrying request to /chat/completions in 0.853372 seconds
+2025-08-17 17:53:20,775 - openai._base_client - INFO - Retrying request to /chat/completions in 1.698721 seconds
+2025-08-17 17:53:20,776 - openai._base_client - INFO - Retrying request to /chat/completions in 1.505865 seconds
+2025-08-17 17:53:20,779 - dspy_evaluator - ERROR - ❌ DSPy智能评估失败: Both structured output format and JSON mode failed. Please choose a model that supports `response_format` argument. Original error: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
