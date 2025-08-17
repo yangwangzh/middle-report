@@ -15,7 +15,7 @@ from quantum_parallel import QuantumParallelProcessor
 from evaluator import MacroAnalysisEvaluator
 from prompt_optimizer import PromptOptimizer
 from macro_analysis_generator import MacroAnalysisGenerator
-from training_pipeline import AutomatedTrainingPipeline, SuggestionEnhancedPipeline, DualOptimizationPipeline
+from training_pipeline import AutomatedTrainingPipeline, DualOptimizationPipeline
 from prompt_validator import PromptValidator
 from dspy_optimizer import DSPyPromptOptimizer
 from dspy_evaluator import DSPyEnhancedEvaluator
@@ -214,7 +214,7 @@ async def main():
     print("\n📈 双重优化训练结果总览:")
     print(f"✅ 最佳分数: {training_result['best_score']:.4f}")
     print(f"🔄 外层迭代次数: {len(training_result['training_history'])}")
-    print(f"💡 累计改进建议: {sum(len(h['suggestions']) for h in training_result.get('suggestion_history', []))}条")
+    print(f"💡 累计改进建议: {len(training_result.get('suggestion_history', []))}轮")
     print(f"🔧 框架演进次数: {len(training_result.get('framework_evolution', []))}")
     print(f"🧠 MIPROv2指令优化: {len(training_result.get('mipro_instruction_history', []))}次")
     print(f"📊 训练效率: {training_result['best_score']/len(training_result['training_history']):.4f} 分数提升/轮")
@@ -245,8 +245,11 @@ async def main():
         print(f"\n💡 改进建议演进历史:")
         for i, suggestion_record in enumerate(training_result['suggestion_history'], 1):
             print(f"  第{suggestion_record['iteration']}轮建议 (分数: {suggestion_record['score']:.3f}):")
-            for j, suggestion in enumerate(suggestion_record['suggestions'][:2], 1):  # 显示前2条
-                print(f"    {j}. {suggestion[:60]}...")
+            dspy_suggestions = suggestion_record.get('dspy_suggestions', '')
+            if dspy_suggestions:
+                print(f"    DSPy建议: {dspy_suggestions[:100]}...")
+            else:
+                print(f"    无具体建议")
     
     # 显示框架演进
     if 'framework_evolution' in training_result and training_result['framework_evolution']:
@@ -258,8 +261,8 @@ async def main():
             if source == 'initial':
                 print(f"  初始框架: {length} 字符")
             else:
-                applied_suggestions = evolution.get('applied_suggestions', 0)
-                print(f"  第{iteration}轮增强: {length} 字符 (应用{applied_suggestions}条建议)")
+                enhancement_applied = evolution.get('enhancement_applied', False)
+                print(f"  第{iteration}轮增强: {length} 字符 (增强{'成功' if enhancement_applied else '失败'})")
     
     # 7. 使用优化后提示词生成最终报告
     print("\n🎯 使用优化提示词生成最终中观分析报告...")
