@@ -15,7 +15,7 @@ from quantum_parallel import QuantumParallelProcessor
 from evaluator import MacroAnalysisEvaluator
 from prompt_optimizer import PromptOptimizer
 from macro_analysis_generator import MacroAnalysisGenerator
-from training_pipeline import AutomatedTrainingPipeline
+from training_pipeline import AutomatedTrainingPipeline, SuggestionEnhancedPipeline, DualOptimizationPipeline
 from prompt_validator import PromptValidator
 from dspy_optimizer import DSPyPromptOptimizer
 from dspy_evaluator import DSPyEnhancedEvaluator
@@ -88,10 +88,10 @@ async def main():
     
     generator = MacroAnalysisGenerator()
     generator.set_llm_client(llm_client)
-    # 增加迭代次数到50次，提高收敛阈值，启用DSPy和变量校验
-    pipeline = AutomatedTrainingPipeline(
-        max_iterations=1,    # MIPROv2单轮深度优化即可，避免过度拟合
-        convergence_threshold=0.60,  # 合理的收敛标准
+    # 使用建议增强的训练管道：外层建议循环 + 内层MIPROv2深度优化
+    pipeline = DualOptimizationPipeline(
+        max_iterations=3,    # 外层3轮双重优化迭代（DSPy评估建议 + MIPROv2优化指令）
+        convergence_threshold=0.85,  # 合理的收敛标准
         batch_size=3,
         use_dspy=True,  # 启用DSPy智能优化 - MIPROv2 Heavy模式
         use_validation=True,  # 启用变量完整性校验
@@ -195,9 +195,10 @@ async def main():
     - 禁止输出 Markdown/代码块/列表/JSON，仅为连续自然段文本。
     """
     
-    # 4. 执行训练
-    print("\n🎯 开始深度训练（最多50轮迭代）...")
+    # 4. 执行建议增强训练
+    print("\n🎯 开始建议增强训练（外层3轮 × 内层27次MIPROv2试验）...")
     print(f"📊 训练配置：量子样本数={quantum_processor.max_samples}, 特征量子比特数={quantum_processor.feature_qubits}, 总量子比特数={quantum_processor.total_qubits}, 评估维度=7项, 批次大小={pipeline.batch_size}")
+    print(f"🔄 核心特色：每轮MIPROv2深度优化 → 提取改进建议 → 应用到分析框架 → 下轮优化")
     
     training_result = await pipeline.train(
         initial_prompt=initial_prompt,
@@ -209,10 +210,13 @@ async def main():
         llm_client=llm_client  # 传递LLM客户端给DSPy组件
     )
     
-    # 5. 展示训练结果
-    print("\n📈 训练结果总览:")
+    # 5. 展示双重优化训练结果
+    print("\n📈 双重优化训练结果总览:")
     print(f"✅ 最佳分数: {training_result['best_score']:.4f}")
-    print(f"🔄 实际迭代次数: {len(training_result['training_history'])}")
+    print(f"🔄 外层迭代次数: {len(training_result['training_history'])}")
+    print(f"💡 累计改进建议: {sum(len(h['suggestions']) for h in training_result.get('suggestion_history', []))}条")
+    print(f"🔧 框架演进次数: {len(training_result.get('framework_evolution', []))}")
+    print(f"🧠 MIPROv2指令优化: {len(training_result.get('mipro_instruction_history', []))}次")
     print(f"📊 训练效率: {training_result['best_score']/len(training_result['training_history']):.4f} 分数提升/轮")
     
     print("\n📝 优化后的最佳提示词:")
@@ -232,12 +236,30 @@ async def main():
     # 显示训练历史趋势
     print(f"\n📈 分数演进历史:")
     history = training_result['training_history']
-    for i, record in enumerate(history[:5]):  # 显示前5轮
-        print(f"  第{record['iteration']}轮: {record['average_score']:.4f}")
-    if len(history) > 10:
-        print("  ...")
-        for record in history[-3:]:  # 显示最后3轮
-            print(f"  第{record['iteration']}轮: {record['average_score']:.4f}")
+    for record in history:
+        suggestions_count = record.get('suggestions_count', 0)
+        print(f"  第{record['iteration']}轮: {record['average_score']:.4f} (应用{suggestions_count}条建议)")
+    
+    # 显示建议历史
+    if 'suggestion_history' in training_result and training_result['suggestion_history']:
+        print(f"\n💡 改进建议演进历史:")
+        for i, suggestion_record in enumerate(training_result['suggestion_history'], 1):
+            print(f"  第{suggestion_record['iteration']}轮建议 (分数: {suggestion_record['score']:.3f}):")
+            for j, suggestion in enumerate(suggestion_record['suggestions'][:2], 1):  # 显示前2条
+                print(f"    {j}. {suggestion[:60]}...")
+    
+    # 显示框架演进
+    if 'framework_evolution' in training_result and training_result['framework_evolution']:
+        print(f"\n🔧 分析框架演进历史:")
+        for evolution in training_result['framework_evolution']:
+            iteration = evolution['iteration']
+            length = evolution['length']
+            source = evolution['source']
+            if source == 'initial':
+                print(f"  初始框架: {length} 字符")
+            else:
+                applied_suggestions = evolution.get('applied_suggestions', 0)
+                print(f"  第{iteration}轮增强: {length} 字符 (应用{applied_suggestions}条建议)")
     
     # 7. 使用优化后提示词生成最终报告
     print("\n🎯 使用优化提示词生成最终中观分析报告...")
@@ -309,15 +331,17 @@ async def main():
     except Exception as e:
         print(f"   DSPy演示跳过: {e}")
     
-    print("\n✅ 安徽广信农化训练流程演示完成!")
+    print("\n✅ 安徽广信农化双重优化训练流程演示完成!")
     print(f"🚀 训练成果：从初始提示词到优化提示词，质量提升 {(training_result['best_score']-0.5)*100:.1f}%")
-    print(f"🎯 新特性：变量校验 + DSPy智能优化 + 混合评估")
+    print(f"🎯 新特性：双重优化策略 = DSPy评估建议 + MIPROv2优化指令")
+    print(f"💡 核心创新：外层双重建议循环 × 内层27次MIPROv2试验 = 全方位渐进式优化")
     
     # 显示系统升级摘要
     print(f"\n🔧 系统升级摘要:")
     print(f"   ✅ 变量完整性校验: 确保提示词不丢失关键信息")
     print(f"   ✅ DSPy智能优化: 结构化提示词工程和智能评估")
     print(f"   ✅ 混合评估机制: 传统评估 + AI评估双重保障")
+    print(f"   ✅ 双重优化管道: DSPy评估建议 + MIPROv2指令优化")
     print(f"   ✅ 增强型训练管道: 集成所有新功能的端到端流程")
 
 

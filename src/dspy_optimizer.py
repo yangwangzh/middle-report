@@ -470,8 +470,6 @@ class DSPyPromptOptimizer:
         logger.info(f"🚀 开始方案A：DSPy自动提示词优化")
         logger.info(f"   - 核心理念: 分析框架作为输入，让DSPy自动优化")
         logger.info(f"   - 策略: 单轮外层 + 深度内层搜索")
-        logger.info(f"   - 示例数量: 20个bootstrap + 15个labeled")
-        logger.info(f"   - 候选数量: 50个程序候选")
         logger.info(f"   - 优化策略: {self.optimization_strategy}")
         
         # 分析框架种子（将作为输入字段供DSPy优化）
@@ -532,7 +530,7 @@ class DSPyPromptOptimizer:
         
         # 生成对比报告
         original_output = await self._generate_with_prompt(seed_guideline, test_input)
-        optimized_output = await self._generate_with_optimized_program(optimized_program, test_input)
+        optimized_output = await self._generate_with_optimized_program(optimized_program, test_input, seed_guideline)
         
         # 分析优化效果
         output_changed = optimized_output != original_output
@@ -899,7 +897,7 @@ class DSPyPromptOptimizer:
             scores = []
             for data in training_data:
                 input_data = data.get('input_data', {})
-                generated_text = await self._generate_with_optimized_program(optimized_program, input_data)
+                generated_text = await self._generate_with_optimized_program(optimized_program, input_data, self.last_seed_guideline)
                 template_text = data.get('template', '')
                 evaluation_result = self.dspy_evaluator.evaluate_hybrid(
                     generated_text, template_text
@@ -910,11 +908,16 @@ class DSPyPromptOptimizer:
             logger.error(f"❌ 评估优化程序失败: {e}")
             return 0.5
     
-    async def _generate_with_optimized_program(self, optimized_program, input_data: Dict[str, Any]) -> str:
+    async def _generate_with_optimized_program(self, optimized_program, input_data: Dict[str, Any], analysis_framework: str = None) -> str:
         """使用MIPROv2优化后的程序生成文本"""
         try:
             # 按照DSPy的标准方式调用优化程序
             company_data_text = self._format_input_data(input_data)
+            
+            # 使用传入的分析框架，如果没有则回退到last_seed_guideline
+            current_analysis_framework = analysis_framework or self.last_seed_guideline or DEFAULT_PROMPT
+            logger.debug(f"🎯 使用分析框架长度：{len(current_analysis_framework)} 字符")
+            logger.debug(f"🎯 分析框架来源：{'传入参数' if analysis_framework else 'last_seed_guideline' if self.last_seed_guideline else 'DEFAULT_PROMPT'}")
             
             # 使用优化程序的forward方法
             if hasattr(optimized_program, 'analyzer'):
@@ -923,7 +926,7 @@ class DSPyPromptOptimizer:
                 # 根据我们的signature调用
                 if hasattr(analyzer, 'forward'):
                     result = analyzer.forward(
-                        analysis_framework=self.last_seed_guideline or DEFAULT_PROMPT,
+                        analysis_framework=current_analysis_framework,
                         company_data=company_data_text
                     )
                     
@@ -937,7 +940,7 @@ class DSPyPromptOptimizer:
                         
             # 如果上述方法失败，尝试直接调用程序
             result = optimized_program(
-                analysis_framework=self.last_seed_guideline or DEFAULT_PROMPT,
+                analysis_framework=current_analysis_framework,
                 company_data=company_data_text
             )
             

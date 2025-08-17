@@ -423,14 +423,11 @@ class DSPyEnhancedEvaluator(MacroAnalysisEvaluator):
             total_score = sum(final_scores[key] * weights[key] for key in weights)
             final_scores['total_score'] = total_score
             
-            # 添加改进建议
-            improvement_suggestions = []
+            # 添加改进建议 - 直接使用原始文本，不解析
+            improvement_suggestions = ""
             if hasattr(prediction, 'improvement_suggestions'):
-                suggestions_text = prediction.improvement_suggestions
-                # 简单解析建议列表
-                if isinstance(suggestions_text, str):
-                    suggestions = [s.strip() for s in suggestions_text.split('\n') if s.strip()]
-                    improvement_suggestions.extend(suggestions)
+                improvement_suggestions = prediction.improvement_suggestions
+                logger.debug(f"🔍 建议原始文本: {improvement_suggestions}")
             
             # 添加总体评估
             overall_assessment = ""
